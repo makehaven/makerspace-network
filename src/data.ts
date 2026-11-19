@@ -74,7 +74,7 @@ export const CAPABILITY_DOMAINS: { id: string; label: string }[] = [
   { id: 'print', label: 'Print' },
   { id: 'craft', label: 'Craft' },
   { id: 'media', label: 'Media' },
-  { id: 'repair', label: 'Repair' },
+  { id: 'repair', label: 'Repair and reuse' },
   { id: 'science', label: 'Science' },
 ];
 

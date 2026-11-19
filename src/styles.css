@@ -537,6 +537,15 @@ details.form-card > summary { cursor: pointer; }
 .std-score { margin-left: auto; font-size: 0.86rem; color: var(--ink-3); font-variant-numeric: tabular-nums; }
 .chip { font-size: 0.74rem; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--ink-2); }
 .chip.critical { border-color: #b42318; color: #b42318; }
+.listing-diff td:first-child { white-space: nowrap; width: 1%; }
+.diff-list > div { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: baseline; margin-bottom: 6px; }
+.diff-tag { font-size: 0.74rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; min-width: 3.6em; }
+.diff-tag.add, .chip.add { color: var(--accent); }
+.chip.add { border-color: var(--accent); background: var(--accent-soft); }
+.diff-tag.drop, .chip.drop { color: var(--flag); }
+.chip.drop { border-color: var(--flag); background: var(--flag-soft); text-decoration: line-through; }
+.diff-kept summary { cursor: pointer; color: var(--ink-2); font-size: 0.85rem; }
+.diff-kept { color: var(--ink-2); font-size: 0.85rem; }
 .std-text { margin: 6px 0 10px; font-weight: 500; color: var(--ink); }
 .std-anchors { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
 .std-anchor { display: flex; gap: 8px; text-align: left; align-items: flex-start; padding: 9px 10px; border-radius: 10px;
@@ -841,3 +850,10 @@ details.form-card > summary { cursor: pointer; }
 .area-fields legend { font-weight: 600; padding: 0 6px 0 0; }
 .area-fields .muted.small { font-size: 0.85rem; margin: 8px 0 4px; }
 .other-equipment { font-size: 0.92rem; color: var(--ink-2); margin-top: 6px; }
+.edit-listing { font-size: 0.86rem; color: var(--ink-3); margin: 10px 0 0; }
+.space-status { list-style: none; padding: 0; margin: 8px 0 0; }
+.space-status li { padding: 8px 0; border-top: 1px solid var(--line); }
+.space-status li:first-child { border-top: 0; }
+.space-status .status { font-size: 0.86rem; color: var(--ink-2); margin-top: 2px; }
+.space-status .status.todo { color: var(--flag); font-weight: 600; }
+.manage-links { font-size: 0.86rem; margin: 8px 0 0; }

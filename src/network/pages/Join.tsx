@@ -11,7 +11,9 @@ import {
 } from '../db';
 import { can } from '../capabilities';
 import { PendingInvitations } from './Invitations';
-import { getListingSubmission, getSpaceMetrics, reportingYear } from '../spaceData';
+import { METRIC_SECTIONS, getListingSubmission, getSpaceMetrics, reportingYear } from '../spaceData';
+import { getAssessment } from '../standardsData';
+import { FRAMEWORK } from '../../standards/framework';
 import { eventsForSpace, setEventPartner } from '../db';
 import { FUNCTIONS, PARTNER_TYPES, PageLink, SignIn, StatusPill, partnerTypeLabel, roleLabel } from './shared';
 
@@ -497,6 +499,46 @@ function Profile({ onJoinAnother }: { onJoinAnother: () => void }) {
   );
 }
 
+const shortDay = (iso: string) => new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+
+/** The three things a space's staff look after, each with where it stands, so
+ *  the next thing to do is the one that says "not started". */
+function SpaceStatus({ spaceId }: { spaceId: string }) {
+  const year = reportingYear();
+  const [st, setSt] = useState<{ listing: string; annual: string; standards: string } | null>(null);
+  useEffect(() => {
+    const quiet = <T,>(p: Promise<T>) => p.catch(() => undefined);
+    Promise.all([quiet(getListingSubmission(spaceId)), quiet(getSpaceMetrics(spaceId, year)), quiet(getAssessment(spaceId))]).then(([l, m, a]) => {
+      const fields = METRIC_SECTIONS.reduce((n, sec) => n + sec.fields.length, 0);
+      const answered = m ? Object.keys(m.metrics ?? {}).length + (m.untracked?.length ?? 0) : 0;
+      const scored = a ? Object.keys(a.answers ?? {}).length : 0;
+      setSt({
+        listing: l === undefined ? '' : !l ? 'Not reviewed yet: check what the directory says about you'
+          : l.status === 'merged' ? `In the directory, last updated ${shortDay(l.updated_at)}`
+          : `Sent ${shortDay(l.updated_at)}, waiting for the steward to merge`,
+        annual: m === undefined ? '' : !m ? 'Not started' : `${Math.min(answered, fields)} of ${fields} answered, saved ${shortDay(m.updated_at)}`,
+        standards: a === undefined ? '' : !a ? 'Not started' : `${scored} of ${FRAMEWORK.standards.length} answered`,
+      });
+    });
+  }, [spaceId, year]);
+  const rows: [string, string, Record<string, string>, string | undefined][] = [
+    ['Public listing', 'What the directory says about you', { space: spaceId }, st?.listing],
+    [`${year} annual data`, 'Members, square feet, staff, finances. Private; published only in totals', { space: spaceId, tab: 'annual' }, st?.annual],
+    ['Standards self-assessment', 'For your own improvement; stays with your staff', { space: spaceId, tab: 'standards' }, st?.standards],
+  ];
+  return (
+    <ul className="space-status">
+      {rows.map(([title, what, params, status]) => (
+        <li key={title}>
+          <PageLink page="space-data" params={params}><strong>{title}</strong></PageLink>
+          <span className="muted"> · {what}</span>
+          {status && <div className={status.startsWith('Not') ? 'status todo' : 'status'}>{status}</div>}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export function MembershipCard({ m, spaceName, compact = false }: { m: Membership & { id: string }; spaceName: string; compact?: boolean }) {
   const s = useSession();
   const [functions, setFunctions] = useState(m.functions);
@@ -517,17 +559,14 @@ export function MembershipCard({ m, spaceName, compact = false }: { m: Membershi
       {m.status === 'active' && STAFF_ROLES.includes(m.role) && spaceById(m.space_id) && (
         <div className="manage">
           <h4>Manage {spaceName}</h4>
-          <p className="muted" style={{ margin: 0 }}>The space itself: the network's annual data (members, square feet, staff, finances), your Standards self-assessment (private to your staff), the public listing, and who is connected to it.</p>
-          <div className="btn-row">
-            <PageLink className="btn" page="space-data" params={{ space: m.space_id, tab: 'annual' }}>Annual data — members, sq ft, finances</PageLink>
-            <PageLink className="btn ghost" page="space-data" params={{ space: m.space_id, tab: 'standards' }}>Standards self-assessment</PageLink>
-            <PageLink className="btn ghost" page="space-data" params={{ space: m.space_id }}>Public listing</PageLink>
+          <SpaceStatus spaceId={m.space_id} />
+          <p className="manage-links">
+            <PageLink page="space" params={{ space: m.space_id }}>See the public page</PageLink>
             {m.role === 'space_admin' && <>
-              <PageLink className="btn ghost" page="steward" params={{ tab: 'people' }}>People &amp; requests</PageLink>
-              <PageLink className="btn ghost" page="steward" params={{ tab: 'invitations' }}>Invite colleagues</PageLink>
+              {' · '}<PageLink page="steward" params={{ tab: 'people' }}>People &amp; requests</PageLink>
+              {' · '}<PageLink page="steward" params={{ tab: 'invitations' }}>Invite colleagues</PageLink>
             </>}
-            <PageLink className="btn ghost" page="space" params={{ space: m.space_id }}>Public page</PageLink>
-          </div>
+          </p>
           <SpaceEvents spaceId={m.space_id} spaceName={spaceName} />
         </div>
       )}

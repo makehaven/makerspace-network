@@ -395,7 +395,7 @@ function ListingsTab() {
   return (
     <div style={{ marginTop: 14 }}>
       <p className="muted">
-        A space's staff answer their listing under Your space; it reaches the public directory once it is
+        A space's staff send their listing from "Update this listing" on its page or their space card in My network; it reaches the public directory once it is
         merged into <code>data/spaces/&lt;id&gt;.json</code> with the space as the source. Ask Claude to merge a
         submission, or make the change as a pull request, then mark it merged here.
       </p>
@@ -437,11 +437,11 @@ function ListingDiff({ sub, onMerged }: { sub: ListingSubmission & { id: string 
       </div>
       {changes.length === 0 ? <p className="muted">Nothing differs from the record on file.</p> : (
         <div className="scroll-x">
-          <table className="data">
-            <thead><tr><th>Field</th><th>On file</th><th>They say</th></tr></thead>
+          <table className="data listing-diff">
+            <thead><tr><th>Field</th><th>Change</th></tr></thead>
             <tbody>
               {changes.map((k) => (
-                <tr key={k}><td>{LISTING_LABELS[k]}</td><td className="muted">{say(k, onFile[k])}</td><td><strong>{say(k, theirs[k])}</strong></td></tr>
+                <tr key={k}><td>{LISTING_LABELS[k]}</td><td><FieldChange k={k} was={onFile[k]} now={theirs[k]} say={say} /></td></tr>
               ))}
             </tbody>
           </table>
@@ -452,6 +452,47 @@ function ListingDiff({ sub, onMerged }: { sub: ListingSubmission & { id: string 
           <button className="btn ghost small" onClick={async () => { await markListingMerged(sub.id); await onMerged(); }}>Mark merged</button>
         </div>
       )}
+    </div>
+  );
+}
+
+/** One changed field, shown as the difference rather than both versions in
+ *  full: lists become what was added and what was dropped, with the unchanged
+ *  remainder folded away; a blank answer is shown as blank, not as a request
+ *  to delete everything on file. */
+function FieldChange({ k, was, now, say }: {
+  k: keyof ListingAnswers; was: unknown; now: unknown; say: (k: keyof ListingAnswers, v: unknown) => string;
+}) {
+  const blank = (v: unknown) => v === null || v === undefined || v === '' || (Array.isArray(v) && !v.length);
+  const kept = (items: unknown[]) => items.length > 0 && (
+    <details className="diff-kept"><summary>{items.length} unchanged</summary>{say(k, items)}</details>
+  );
+  if (blank(now)) {
+    const n = Array.isArray(was) ? was.length : 0;
+    return (
+      <div>
+        <span className="muted">Left blank. On file: </span>
+        {n > 3 ? kept(was as unknown[]) : <span className="muted">{say(k, was)}</span>}
+      </div>
+    );
+  }
+  if (Array.isArray(was) || Array.isArray(now)) {
+    const a = (Array.isArray(was) ? was : []) as unknown[];
+    const b = (Array.isArray(now) ? now : []) as unknown[];
+    const added = b.filter((x) => !a.includes(x));
+    const dropped = a.filter((x) => !b.includes(x));
+    return (
+      <div className="diff-list">
+        {added.length > 0 && <div><span className="diff-tag add">Adds</span>{added.map((x) => <span key={String(x)} className="chip add">{say(k, [x])}</span>)}</div>}
+        {dropped.length > 0 && <div><span className="diff-tag drop">Drops</span>{dropped.map((x) => <span key={String(x)} className="chip drop">{say(k, [x])}</span>)}</div>}
+        {kept(a.filter((x) => b.includes(x)))}
+      </div>
+    );
+  }
+  return (
+    <div>
+      {!blank(was) && <><s className="muted">{say(k, was)}</s> → </>}
+      <strong>{say(k, now)}</strong>
     </div>
   );
 }

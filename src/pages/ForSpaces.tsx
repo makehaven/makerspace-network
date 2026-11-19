@@ -73,8 +73,9 @@ export default function ForSpaces() {
           work once, expire, and only work for the email address they were sent to.
         </p>
         <p className="notice info">
-          After you claim your listing, edit it under Your space and send it. The steward reviews
-          changes before they appear in the directory.
+          After you claim your listing, edit it from <strong>Update this listing</strong> on your
+          space's page in the directory, or from your space's card in <strong>My network</strong>.
+          The steward reviews changes before they appear in the directory.
         </p>
 
         <h2>Add a space that is missing</h2>
@@ -88,7 +89,7 @@ export default function ForSpaces() {
           The{' '}
           <a href={href('standards')}
              onClick={(e) => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); navigate('standards'); }}>Standards of Excellence</a>{' '}
-          let you assess how well your space is run against 84 standards. Find it in My network.
+          let you assess how well your space is run against 84 standards. Find it on your space's card in My network.
           Only your staff see the answers; the network sees a summary only if you share it.
         </p>
         <p className="muted" style={{ fontSize: '0.86rem' }}>
