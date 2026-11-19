@@ -35,10 +35,38 @@
   "capabilities": [
     "waterjet",
     "metalworking_machine",
-    "welding_mig_tig",
     "woodworking_machine",
     "three_d_printing_fdm",
-    "laser_cutting"
+    "laser_cutting",
+    "wood_turning",
+    "cnc_router",
+    "cnc_mill",
+    "sheet_metal",
+    "embroidery_machine",
+    "electronics_bench",
+    "vinyl_cutting",
+    "large_format_printing"
+  ],
+  "key_machines": [
+    "table_saw",
+    "bandsaw",
+    "jointer",
+    "planer",
+    "wood_lathe",
+    "cnc_router_full_sheet",
+    "manual_mill",
+    "metal_lathe",
+    "cnc_mill",
+    "brake_shear",
+    "waterjet",
+    "embroidery_machine",
+    "soldering_stations",
+    "oscilloscope",
+    "fdm_printers",
+    "laser_cutter",
+    "vinyl_cutter",
+    "large_format_printer",
+    "heat_press"
   ],
   "sources": [
     {
@@ -64,6 +92,12 @@
       "url": "https://www.stamfordcocreate.com/firstbuild/",
       "retrieved": "2026-11-18",
       "note": "Own page: 'Whether you are a maker, tinkerer, or just curious, stop in'; FirstBuild hours as recorded in hours_note; tools are reserved online, '(certification may be required)' for some metal shop tools; 47 John Street, Stamford 06902. Open to the public also stated by the CT steward (J.R. Logan), 2026-11-18."
+    },
+    {
+      "system": "space_website",
+      "url": "https://www.stamfordcocreate.com/firstbuild/",
+      "retrieved": "2026-11-18",
+      "note": "Own equipment lists, read 2026-11-18: SawStop table saw, bandsaw, jointer, planer, lathe, ShopBot 4×8 CNC router; Bridgeport mill, metal lathe, Tormach MX1100 CNC mill, finger brake, waterjet; CNC embroidery machine, soldering, oscilloscope, Bambu printers, Universal laser, US Cutter and Cricut, Canon large-format printer, heat press. The metal and fabrication lists say they \"include, but are not limited to\" these."
     }
   ],
   "verification": {
@@ -76,10 +110,10 @@
       "membership_models",
       "monthly_cost_usd",
       "minor_policy",
-      "capabilities are inferred from prose on the superseded Google Site and are not confirmed",
       "cocreate.firstbuild.com now serves a certificate for wpengine.com; stamfordcocreate.com is used instead — confirm the canonical address",
       "membership terms and under-18 policy are not published; hours are on stamfordcocreate.com/firstbuild",
-      "the access model is read from published opening hours; whether those hours are staffed is not stated"
+      "the access model is read from published opening hours; whether those hours are staffed is not stated",
+      "welding was listed by the old directory but no welder is on the space's own page, so it is removed until confirmed"
     ]
   }
 }

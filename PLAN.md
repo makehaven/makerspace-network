@@ -142,6 +142,13 @@ Three things it has to do, in order of why anyone asked for it:
       old ways-to-use list is split into how people get access, who may use
       it, and (moved to annual data) who pays. Old values are deprecated, not
       removed, and records were migrated
+- [x] Key machines (2026-11-18, enums 0.9.0): depth in each making area is
+      shown by which of a short list of machines a space has (jointer,
+      planer, TIG, serger, oscilloscope…), not by basic/equipped/full shop,
+      which is deprecated. The listing form asks per area, with optional
+      "other notable equipment" and square feet; the directory ranks spaces
+      by key machines within the chosen area and lists them on the cards.
+      Seven spaces were filled in from their own equipment pages
 - [x] Meetings: a steward turns a roster filter into a meeting with a frozen
       invitation list; invitees answer and add it to their calendar on the
       People page; the steward records attendance and sees how many spaces

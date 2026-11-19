@@ -23,6 +23,7 @@ export const VOCAB = {
   MembershipModel: index('MembershipModel'),
   Eligibility: index('Eligibility'),
   CapabilityLevel: index('CapabilityLevel'),
+  KeyMachine: index('KeyMachine'),
   TaxStatus: index('TaxStatus'),
   MinorPolicy: index('MinorPolicy'),
   VerificationStatus: index('VerificationStatus'),
@@ -32,6 +33,32 @@ export const VOCAB = {
 export const CAPABILITIES = enums.Capability ?? [];
 export const ACCESS_MODELS = enums.AccessModel ?? [];
 export const SPACE_KINDS = enums.SpaceKind ?? [];
+export const KEY_MACHINES = enums.KeyMachine ?? [];
+
+/** The six making areas the directory is browsed by, and which capability
+ *  domains each covers. Art & craft takes in print and media, because a screen
+ *  printer or a podcast studio is found by someone looking for craft. */
+export const MAKING_AREAS: { id: string; label: string; domains: string[] }[] = [
+  { id: 'woodworking', label: 'Wood', domains: ['woodworking'] },
+  { id: 'metalworking', label: 'Metal', domains: ['metalworking'] },
+  { id: 'textiles', label: 'Textiles', domains: ['textiles'] },
+  { id: 'electronics', label: 'Electronics', domains: ['electronics'] },
+  { id: 'digital_fabrication', label: 'Digital fabrication', domains: ['digital_fabrication'] },
+  { id: 'craft', label: 'Art & craft', domains: ['craft', 'print', 'media'] },
+];
+
+/** The key machines a space has in one area, in the vocabulary's order. */
+export const keyMachinesIn = (s: Space, area: string): EnumEntry[] => {
+  const have = new Set(s.key_machines ?? []);
+  return KEY_MACHINES.filter((m) => have.has(m.id) && (m.areas ?? []).includes(area));
+};
+
+/** Whether a space does anything in an area: a key machine there, or a capability in one of its domains. */
+export const inArea = (s: Space, area: string): boolean => {
+  const domains = MAKING_AREAS.find((a) => a.id === area)?.domains ?? [area];
+  return keyMachinesIn(s, area).length > 0
+    || (s.capabilities ?? []).some((id) => domains.includes(VOCAB.Capability.get(id)?.domain ?? ''));
+};
 
 /** Human label for a vocabulary id, falling back to the raw id so an unmapped
  *  value is visible rather than silently blank. */

@@ -6,7 +6,7 @@
 
 import { useEffect, useState } from 'react';
 import { useSession } from '../session';
-import { CAPABILITIES, CAPABILITY_DOMAINS, VOCAB, spaceById } from '../../data';
+import { CAPABILITIES, CAPABILITY_DOMAINS, KEY_MACHINES, MAKING_AREAS, VOCAB, spaceById } from '../../data';
 import { STAFF_ROLES } from '../model';
 import { getListingSubmission, listingFromRecord, submitListing, upgradeListing, type ListingAnswers, type ListingSubmission } from '../spaceData';
 import { PageLink, SignIn } from './shared';
@@ -137,18 +137,29 @@ export function ListingEditor({ spaceId, canEdit, load, submit }: {
 
   if (!f) return <p>{msg ?? 'Loading…'}</p>;
   const set = (patch: Partial<ListingAnswers>) => { setF({ ...f, ...patch }); setMsg(null); setDirty(true); };
+  const machineCap = (m: string) => VOCAB.KeyMachine.get(m)?.capability;
   const toggle = (key: 'capabilities' | 'membership_models', id: string, on: boolean) => {
     const next: Partial<ListingAnswers> = { [key]: on ? [...(f[key] ?? []), id] : (f[key] ?? []).filter((x) => x !== id) };
-    // A capability taken away takes its level with it.
-    if (key === 'capabilities' && !on && f.capability_levels?.[id]) {
-      const { [id]: _gone, ...rest } = f.capability_levels;
-      next.capability_levels = rest;
-    }
+    // Taking a capability away takes away the machines that imply it.
+    if (key === 'capabilities' && !on) next.key_machines = (f.key_machines ?? []).filter((m) => machineCap(m) !== id);
     set(next);
   };
-  const setLevel = (id: string, level: string) => {
-    const { [id]: _old, ...rest } = f.capability_levels ?? {};
-    set({ capability_levels: level ? { ...rest, [id]: level } : rest });
+  // A machine implies its capability, so ticking one ticks that too.
+  const toggleMachine = (id: string, on: boolean) => {
+    const cap = machineCap(id);
+    set({
+      key_machines: on ? [...(f.key_machines ?? []), id] : (f.key_machines ?? []).filter((x) => x !== id),
+      ...(on && cap && !f.capabilities?.includes(cap) ? { capabilities: [...(f.capabilities ?? []), cap] } : {}),
+    });
+  };
+  const capCheck = (c: { id: string; label: string }) => {
+    const on = !!f.capabilities?.includes(c.id);
+    return (
+      <label key={c.id} className={`check ${on ? 'on' : ''}`}>
+        <input type="checkbox" checked={on} onChange={(e) => toggle('capabilities', c.id, e.target.checked)} />
+        {c.label}
+      </label>
+    );
   };
 
   return (
@@ -170,38 +181,50 @@ export function ListingEditor({ spaceId, canEdit, load, submit }: {
         <input maxLength={300} value={f.summary ?? ''} onChange={(e) => set({ summary: e.target.value })} /></label>
 
       <h3>What can people make here?</h3>
-      <div className="notice info level-key">
-        <p style={{ margin: '0 0 6px' }}>Tick what you have, then say how much of it, if you like:</p>
-        <ul>{options('CapabilityLevel').map((o) => <li key={o.id}><strong>{o.label}</strong>: {o.description}</li>)}</ul>
-      </div>
-      {CAPABILITY_DOMAINS.map((d) => {
-        const caps = CAPABILITIES.filter((c) => (c as { domain?: string }).domain === d.id);
-        if (!caps.length) return null;
+      <p className="muted">
+        Tick the key machines you have in each area. They show how far a space goes in that area,
+        and the directory lists spaces with more of them first. Nobody is expected to have them all.
+      </p>
+      {MAKING_AREAS.map((a) => {
+        const machines = KEY_MACHINES.filter((m) => (m.areas ?? []).includes(a.id));
+        const implied = new Set(machines.map((m) => m.capability));
+        const saidByMachine = new Set((f.key_machines ?? []).map(machineCap));
+        // Capabilities no key machine stands for, like hand tools or PCB making, and any
+        // capability ticked before the machine lists existed that no ticked machine says yet.
+        const caps = CAPABILITIES.filter((c) => a.domains.includes(c.domain ?? '')
+          && (!implied.has(c.id) || (f.capabilities?.includes(c.id) && !saidByMachine.has(c.id))));
         return (
-          <div key={d.id}>
-            <h4>{d.label}</h4>
+          <fieldset key={a.id} className="area-fields">
+            <legend>{a.label}</legend>
             <div className="checks">
-              {caps.map((c) => {
-                const on = !!f.capabilities?.includes(c.id);
+              {machines.map((m) => {
+                const on = !!f.key_machines?.includes(m.id);
                 return (
-                  <span key={c.id} className={`check-with-level ${on ? 'on' : ''}`}>
-                    <label className={`check ${on ? 'on' : ''}`}>
-                      <input type="checkbox" checked={on} onChange={(e) => toggle('capabilities', c.id, e.target.checked)} />
-                      {c.label}
-                    </label>
-                    {on && (
-                      <select className="level" aria-label={`How much ${c.label}`} value={f.capability_levels?.[c.id] ?? ''} onChange={(e) => setLevel(c.id, e.target.value)}>
-                        <option value="">How much?</option>
-                        {options('CapabilityLevel').map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}
-                      </select>
-                    )}
-                  </span>
+                  <label key={m.id} className={`check ${on ? 'on' : ''}`}>
+                    <input type="checkbox" checked={on} onChange={(e) => toggleMachine(m.id, e.target.checked)} />
+                    {m.label}
+                  </label>
                 );
               })}
             </div>
-          </div>
+            {caps.length > 0 && <>
+              <p className="muted small">Also:</p>
+              <div className="checks">{caps.map(capCheck)}</div>
+            </>}
+          </fieldset>
         );
       })}
+      {CAPABILITY_DOMAINS.filter((d) => !MAKING_AREAS.some((a) => a.domains.includes(d.id))).map((d) => (
+        <fieldset key={d.id} className="area-fields">
+          <legend>{d.label}</legend>
+          <div className="checks">{CAPABILITIES.filter((c) => c.domain === d.id).map(capCheck)}</div>
+        </fieldset>
+      ))}
+      <label className="field"><span>Other notable equipment <span className="muted">(optional)</span></span>
+        <input maxLength={500} value={f.other_equipment ?? ''} placeholder="e.g. English wheel, injection moulder, robot combat arena"
+          onChange={(e) => set({ other_equipment: e.target.value })} /></label>
+      <label className="field"><span>Size in square feet <span className="muted">(optional)</span></span>
+        <NumberInput value={f.square_feet} onChange={(v) => set({ square_feet: v })} /></label>
 
       <h3>Access and cost</h3>
       <label className="field"><span>How members get in</span>

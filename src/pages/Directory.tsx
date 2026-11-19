@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { Region, Space } from '../types';
-import { spacesIn, label, CAPABILITIES, CAPABILITY_DOMAINS, ACCESS_MODELS, institutionalAccess } from '../data';
+import { spacesIn, label, CAPABILITIES, CAPABILITY_DOMAINS, ACCESS_MODELS, MAKING_AREAS, institutionalAccess, inArea, keyMachinesIn } from '../data';
 import { href, navigate } from '../App';
 import RegionMap from '../components/RegionMap';
 import Logo from '../components/Logo';
 import WorkshopPhoto from '../components/WorkshopPhoto';
 import PhotoSlideshow from '../components/PhotoSlideshow';
-import MakingIcon, { MAKING_CATEGORIES } from '../components/MakingIcon';
+import MakingIcon from '../components/MakingIcon';
 import { useUrlFilters, setQueryValues } from '../useUrlFilters';
 
 type Facet = 'county' | 'capability' | 'access' | 'flags';
@@ -70,10 +70,11 @@ const whyBelow = (s: Space): string => {
 /** `skip` lets a facet count itself against everything *except* its own
  *  selections, so the numbers beside each checkbox stay useful. */
 function matches(s: Space, f: Filters, skip?: Facet): boolean {
-  if (f.domain && !(s.capabilities ?? []).some((id) => CAPABILITIES.some((c) => c.id === id && c.domain === f.domain))) return false;
+  if (f.domain && !inArea(s, f.domain)) return false;
   if (f.q) {
-    const hay = [s.name, s.summary, s.address?.locality, s.address?.county,
-                 ...(s.capabilities ?? []).map((c) => label('Capability', c))]
+    const hay = [s.name, s.summary, s.address?.locality, s.address?.county, s.other_equipment,
+                 ...(s.capabilities ?? []).map((c) => label('Capability', c)),
+                 ...(s.key_machines ?? []).map((m) => label('KeyMachine', m))]
       .join(' ').toLowerCase();
     if (!hay.includes(f.q.toLowerCase())) return false;
   }
@@ -129,7 +130,11 @@ const SHORT_CAPABILITY: Record<string, string> = {
 };
 function Card({ s, domain = '' }: { s: Space; domain?: string }) {
   const ops = s.operations ?? {};
-  const caps = [...(s.capabilities ?? [])].sort((a, b) => Number(CAPABILITIES.some((c) => c.id === b && c.domain === domain)) - Number(CAPABILITIES.some((c) => c.id === a && c.domain === domain)));
+  const domains = MAKING_AREAS.find((a) => a.id === domain)?.domains ?? [domain];
+  const caps = [...(s.capabilities ?? [])].sort((a, b) => Number(CAPABILITIES.some((c) => c.id === b && domains.includes(c.domain ?? ''))) - Number(CAPABILITIES.some((c) => c.id === a && domains.includes(c.domain ?? ''))));
+  // Browsing one area, the card lists that area's key machines: how deep the
+  // space goes there, in things a visitor could check.
+  const machines = domain ? keyMachinesIn(s, domain) : [];
   const where = [s.address?.locality, s.address?.county && `${s.address.county} County`]
     .filter(Boolean).join(' · ');
 
@@ -150,12 +155,17 @@ function Card({ s, domain = '' }: { s: Space; domain?: string }) {
             {ops.monthly_cost_usd?.min !== undefined && (
               <span className="fact"><span className="k">From</span> ${ops.monthly_cost_usd.min}/mo</span>
             )}
+            {ops.square_feet !== undefined && <span className="fact">{ops.square_feet.toLocaleString('en-US')} sq ft</span>}
             {ops.public_access === true && <span className="fact">Open to non-members</span>}
             {institutionalAccess(s) === 'restricted' && <span className="fact restricted">Own students and staff only</span>}
             {institutionalAccess(s) === 'unconfirmed' && <span className="fact restricted">Public access not confirmed</span>}
           </div>
 
-          {caps.length > 0 && (
+          {machines.length > 0 ? (
+            <div className="tags key-machines" aria-label="Key machines">
+              {machines.map((m) => <span className="tag on" key={m.id} title={m.label}>{m.short ?? m.label}</span>)}
+            </div>
+          ) : caps.length > 0 && (
             <div className="tags">
               {caps.slice(0, 3).map((c) => <span className="tag" key={c}>{SHORT_CAPABILITY[c] ?? label('Capability', c)}</span>)}
               {caps.length > 3 && <span className="tag more">+{caps.length - 3} more</span>}
@@ -196,7 +206,9 @@ export default function Directory({ region }: { region: Region }) {
       return { ...p, [k]: next };
     });
 
-  const results = all.filter((s) => matches(s, f));
+  // Within one area, the spaces with more of its key machines come first.
+  const depth = (s: Space) => (f.domain ? keyMachinesIn(s, f.domain).length : 0);
+  const results = all.filter((s) => matches(s, f)).sort((a, b) => depth(b) - depth(a));
   const countIn = (facet: Facet, pred: (s: Space) => boolean) =>
     all.filter((s) => matches(s, f, facet) && pred(s)).length;
 
@@ -311,7 +323,7 @@ export default function Directory({ region }: { region: Region }) {
 
       <div className="wrap directory-body" id="spaces">
         <div className="making-categories" role="group" aria-label="Explore by activity">
-          {MAKING_CATEGORIES.filter((d) => CAPABILITIES.some((c) => c.domain === d.id && presentCaps.has(c.id))).map((d) =>
+          {MAKING_AREAS.filter((d) => all.some((s) => inArea(s, d.id))).map((d) =>
             <button key={d.id} aria-pressed={f.domain === d.id} onClick={() => set('domain', f.domain === d.id ? '' : d.id)}>
               <MakingIcon domain={d.id} /><span>{d.label}</span>
             </button>)}
@@ -351,6 +363,11 @@ export default function Directory({ region }: { region: Region }) {
               </span>
               {active && <button className="clear" onClick={() => setF(empty)}>Clear filters</button>}
             </div>
+            {f.domain && results.length > 0 && (
+              <p className="tier-note">
+                Spaces listing more of the key {MAKING_AREAS.find((a) => a.id === f.domain)?.label.toLowerCase()} machines come first.
+              </p>
+            )}
 
             {results.length === 0 ? (
               <div className="notice info">

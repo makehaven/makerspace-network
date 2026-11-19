@@ -121,7 +121,7 @@ test('activity filters work by keyboard, persist, and leave mobile search access
   await textiles.focus(); await page.keyboard.press('Enter');
   await expect(textiles).toHaveAttribute('aria-pressed', 'true');
   await expect(page).toHaveURL(/domain=textiles/);
-  await expect(page.locator('.space-list-card').filter({ hasText: 'MakeHaven' })).toContainText('Sewing and textiles');
+  await expect(page.locator('.space-list-card').filter({ hasText: 'MakeHaven' }).locator('.key-machines')).toContainText('Longarm');
   await expect(page.locator('.space-list-card').filter({ hasText: 'Danbury Makerspace' })).toHaveCount(0);
   await page.reload();
   await expect(textiles).toHaveAttribute('aria-pressed', 'true');
@@ -160,7 +160,7 @@ test('a Google photo replaces the initial; any other address is ignored', async 
   await expect(account.locator('.avatar')).toHaveText('J');
 });
 
-test('the listing reads old access answers in the new terms and records how much of each capability', async ({ page }) => {
+test('the listing reads old access answers in the new terms and records key machines', async ({ page }) => {
   // Keep it off Google's servers; module paths containing "firebase" must still load.
   await page.route(/^https:\/\/[^/]*(googleapis|gstatic|firebaseapp)\.com\//, (r) => r.abort());
   await page.goto('/test/browser/network-flow.html?view=listing');
@@ -170,19 +170,54 @@ test('the listing reads old access answers in the new terms and records how much
   await expect(page.getByText('Monthly membership')).toHaveCount(0);
   await expect(page.getByText('Sponsored / corporate funded')).toHaveCount(0);
   await expect(page.getByRole('radio', { name: /Only an affiliated group/ })).toBeChecked();
-  // A level per ticked capability, explained once above the list.
-  await expect(page.getByText('For bike repair: a bag of tools.', { exact: false })).toBeVisible();
-  await page.getByLabel('How much Woodshop — table saw, jointer, planer, bandsaw').selectOption('full_shop');
-  await page.getByLabel('How much 3D printing — FDM').selectOption('basic');
-  // Unticking a capability takes its level with it.
-  await page.getByRole('checkbox', { name: '3D printing — FDM' }).uncheck();
-  await expect(page.getByLabel('How much 3D printing — FDM')).toHaveCount(0);
+  // No how-much levels any more: key machines per area instead.
+  await expect(page.getByText('For bike repair: a bag of tools.', { exact: false })).toHaveCount(0);
+  const metal = page.getByRole('group', { name: 'Metal', exact: true });
+  await metal.getByRole('checkbox', { name: 'TIG welder' }).check();
+  // The capability a machine implies isn't asked again; sending includes it.
+  await expect(metal.getByRole('checkbox', { name: 'Welding — MIG, TIG, stick or gas' })).toHaveCount(0);
+  // An old capability tick stays visible until a ticked machine says it.
+  const wood = page.getByRole('group', { name: 'Wood', exact: true });
+  await expect(wood.getByRole('checkbox', { name: /^Woodshop/ })).toBeChecked();
+  await wood.getByRole('checkbox', { name: 'Jointer', exact: true }).check();
+  await expect(wood.getByRole('checkbox', { name: /^Woodshop/ })).toHaveCount(0);
+  // A machine in two areas is one answer, shown in both.
+  await page.getByRole('group', { name: 'Wood', exact: true }).getByRole('checkbox', { name: 'Full-sheet CNC router (4×8)' }).check();
+  await expect(page.getByRole('group', { name: 'Digital fabrication', exact: true }).getByRole('checkbox', { name: 'Full-sheet CNC router (4×8)' })).toBeChecked();
+  await page.getByLabel(/Other notable equipment/).fill('English wheel');
+  await page.getByLabel(/Size in square feet/).fill('6000');
   await page.getByRole('button', { name: 'Send listing' }).click();
   await expect.poll(() => page.evaluate(() => (window as any).__sent)).toBeTruthy();
   const sent = await page.evaluate(() => (window as any).__sent);
-  expect(sent.capability_levels).toEqual({ woodworking_machine: 'full_shop' });
+  expect(sent.key_machines.sort()).toEqual(['cnc_router_full_sheet', 'jointer', 'tig_welder']);
+  expect(sent.capabilities.sort()).toEqual(['cnc_router', 'three_d_printing_fdm', 'welding_mig_tig', 'woodworking_machine']);
+  expect(sent.other_equipment).toBe('English wheel');
+  expect(sent.square_feet).toBe(6000);
+  expect(sent.capability_levels).toBeUndefined();
   expect(sent.membership_models.sort()).toEqual(['free_access', 'membership']);
   expect(sent.eligibility).toBe('affiliated_only');
+});
+
+test('browsing one area ranks spaces by its key machines and lists them on the cards', async ({ page }) => {
+  await page.goto('/?region=us-ct');
+  await page.getByRole('button', { name: 'Metal', exact: true }).click();
+  const cards = page.locator('.space-list-card');
+  // MakeHaven lists all ten key metal machines, MakerspaceCT nine.
+  await expect(cards.nth(0)).toContainText('MakeHaven');
+  await expect(cards.nth(1)).toContainText('MakerspaceCT');
+  await expect(cards.nth(1)).toContainText('28,000 sq ft');
+  await expect(cards.nth(1).locator('.key-machines')).toContainText('TIG');
+  await expect(cards.nth(1).locator('.key-machines')).not.toContainText('Waterjet');
+  await expect(page.getByText('Spaces listing more of the key metal machines come first.')).toBeVisible();
+  // Equipment outside the lists is searchable, not a filter.
+  await page.getByRole('button', { name: 'Clear filters', exact: true }).click();
+  await page.getByRole('searchbox', { name: 'Search spaces' }).fill('English wheel');
+  await expect(cards).toHaveCount(1);
+  await expect(cards.first()).toContainText('MakerspaceCT');
+  // The space's page lists its key machines by area, then anything else.
+  await page.goto('/?page=space&space=wallingford-collaboratory');
+  await expect(page.locator('.cap-domain', { hasText: 'Textiles' })).toContainText('Longarm quilter');
+  await expect(page.locator('.other-equipment')).toContainText('needle felting machine');
 });
 
 

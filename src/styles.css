@@ -836,13 +836,8 @@ details.form-card > summary { cursor: pointer; }
 .annual-num .num-error { order: 10; flex-basis: 100%; margin-top: 0; }
 .annual-num input { flex: 1 1 0; width: auto; min-width: 0; }
 
-/* Capability levels: a checked capability carries a small "how much" choice. */
-.check-with-level { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; max-width: 100%; }
-.check-with-level .check { flex: 0 1 auto; }
-.check-with-level select.level {
-  width: auto; flex: 0 0 auto; font-size: 0.85rem; padding: 6px 10px; border-radius: 999px;
-  border: 1px solid var(--accent); background: var(--accent-soft); color: var(--ink);
-}
-.level-key ul { margin: 0; padding-left: 18px; }
-.level-key li { margin-bottom: 2px; }
-.tag .tag-level { opacity: 0.75; font-weight: 500; }
+/* Key machines: the listing form groups them by making area. */
+.area-fields { border: 0; border-top: 1px solid var(--line); padding: 12px 0 4px; margin: 0; min-width: 0; }
+.area-fields legend { font-weight: 600; padding: 0 6px 0 0; }
+.area-fields .muted.small { font-size: 0.85rem; margin: 8px 0 4px; }
+.other-equipment { font-size: 0.92rem; color: var(--ink-2); margin-top: 6px; }

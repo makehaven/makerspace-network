@@ -30,10 +30,12 @@
   "capabilities": [
     "three_d_printing_fdm",
     "laser_cutting",
-    "cnc_router",
-    "jewelry",
-    "textiles_sewing"
+    "cnc_router"
   ],
+  "key_machines": [
+    "laser_cutter"
+  ],
+  "other_equipment": "Shapeoko 5 Pro 4×4 CNC router",
   "sources": [
     {
       "system": "ct_google_site",
@@ -52,6 +54,12 @@
       "url": "https://www.fcmakers.org/",
       "retrieved": "2026-08-29",
       "note": "Own site (fcmakers.com now redirects here): 3 Belden Ave, Norwalk; Open Nights every Tuesday at 7pm; info@fcmakers.org."
+    },
+    {
+      "system": "space_website",
+      "url": "https://www.fcmakers.org/workshops",
+      "retrieved": "2026-11-18",
+      "note": "Own workshops page: laser, Shapeoko 5 Pro CNC router, 3D printing (Bambu Studio). Its woodshop, electronics bench and art area are named without machines."
     }
   ],
   "verification": {
@@ -64,8 +72,9 @@
       "membership_models",
       "monthly_cost_usd",
       "minor_policy",
-      "capabilities are inferred from prose on the superseded Google Site and are not confirmed",
-      "membership prices, member access hours and under-18 policy are not published on their site"
+      "membership prices, member access hours and under-18 policy are not published on their site",
+      "the old directory listed jewelry and sewing; the space's own site names neither, so they are removed until confirmed",
+      "the woodshop names no machines"
     ]
   }
 }

@@ -405,12 +405,12 @@ function ListingsTab() {
 }
 
 const LISTING_LABELS: Record<keyof ListingAnswers, string> = {
-  summary: 'Summary', capabilities: 'What people can make', capability_levels: 'How much of each', access_model: 'Access', public_access: 'Open to non-members',
+  summary: 'Summary', capabilities: 'What people can make', key_machines: 'Key machines', other_equipment: 'Other notable equipment', square_feet: 'Square feet', access_model: 'Access', public_access: 'Open to non-members',
   membership_models: 'How people get access', eligibility: 'Who can use it', monthly_cost_min: 'Monthly cost from', monthly_cost_max: 'Monthly cost up to',
   day_pass_usd: 'Day pass', minor_policy: 'Young people', hours_note: 'Hours', email: 'Email', phone: 'Phone', notes: 'Note to the steward',
 };
 const VOCAB_FOR: Partial<Record<keyof ListingAnswers, keyof typeof VOCAB>> = {
-  capabilities: 'Capability', access_model: 'AccessModel', membership_models: 'MembershipModel', eligibility: 'Eligibility', minor_policy: 'MinorPolicy',
+  capabilities: 'Capability', key_machines: 'KeyMachine', access_model: 'AccessModel', membership_models: 'MembershipModel', eligibility: 'Eligibility', minor_policy: 'MinorPolicy',
 };
 
 function ListingDiff({ sub, onMerged }: { sub: ListingSubmission & { id: string }; onMerged: () => Promise<unknown> }) {
@@ -418,10 +418,6 @@ function ListingDiff({ sub, onMerged }: { sub: ListingSubmission & { id: string 
   const theirs = upgradeListing(sub.listing);
   const say = (k: keyof ListingAnswers, v: unknown): string => {
     if (v === null || v === undefined || v === '' || (Array.isArray(v) && !v.length)) return '—';
-    if (k === 'capability_levels') {
-      const e = Object.entries(v as Record<string, string>);
-      return e.length ? e.map(([c, l]) => `${label('Capability', c)}: ${label('CapabilityLevel', l)}`).join('; ') : '—';
-    }
     const voc = VOCAB_FOR[k];
     if (Array.isArray(v)) return v.map((x) => (voc ? label(voc, x) : x)).join(', ');
     if (typeof v === 'boolean') return v ? 'Yes' : 'No';

@@ -14,8 +14,10 @@ const now = () => new Date().toISOString();
 export interface ListingAnswers {
   summary?: string;
   capabilities?: string[];
-  /** Capability id → CapabilityLevel id, for those the space rated. */
-  capability_levels?: Record<string, string>;
+  /** KeyMachine ids. Each implies its capability, which the form ticks too. */
+  key_machines?: string[];
+  other_equipment?: string;
+  square_feet?: number | null;
   access_model?: string;
   public_access?: boolean | null;
   membership_models?: string[];
@@ -49,7 +51,9 @@ export function upgradeListing(l: ListingAnswers): ListingAnswers {
   };
   const models = [...new Set(old.map((m) => (m in map ? map[m] : m)).filter((m): m is string => !!m))];
   const eligibility = l.eligibility || (old.includes('free_gated') ? 'affiliated_only' : old.includes('free_open') ? 'anyone' : '');
-  return { ...l, membership_models: models, eligibility, capability_levels: l.capability_levels ?? {} };
+  // Enums 0.9.0 replaced how-much levels with key machines; an old answer's levels are dropped.
+  const { capability_levels: _levels, ...rest } = l as ListingAnswers & { capability_levels?: unknown };
+  return { ...rest, membership_models: models, eligibility, key_machines: l.key_machines ?? [], other_equipment: l.other_equipment ?? '', square_feet: l.square_feet ?? null };
 }
 
 /** Start from what the directory already says, so people correct rather than retype. */
@@ -58,7 +62,9 @@ export function listingFromRecord(s?: Space): ListingAnswers {
   return {
     summary: s?.summary ?? '',
     capabilities: s?.capabilities ?? [],
-    capability_levels: s?.capability_levels ?? {},
+    key_machines: s?.key_machines ?? [],
+    other_equipment: s?.other_equipment ?? '',
+    square_feet: o.square_feet ?? null,
     access_model: o.access_model ?? '',
     public_access: o.public_access ?? null,
     membership_models: o.membership_models ?? [],

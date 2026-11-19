@@ -7,12 +7,15 @@
     "us-ct"
   ],
   "address": {
+    "street": "200 North Main St.",
+    "locality": "Wallingford",
     "county": "New Haven",
     "region": "CT",
+    "postal_code": "06492",
     "country": "US"
   },
   "contact": {
-    "website": "https://wallingfordlibrary.org"
+    "website": "https://www.wallingfordlibrary.org/collaboratory"
   },
   "sources": [
     {
@@ -26,14 +29,24 @@
       "url": "https://www.wallingfordlibrary.org/events/feed/ical?program_types%5B125%5D=125",
       "retrieved": "2026-11-18",
       "note": "Public events feed: Wallingford Public Library calendar, program type 'Collaboratory'; also carries library closings. Read nightly for the Events listing (Community Calendar, ct-makerspaces)."
+    },
+    {
+      "system": "space_website",
+      "url": "https://www.wallingfordlibrary.org/collaboratory",
+      "retrieved": "2026-11-18",
+      "note": "Own page: \"our 2,400-square-foot makerspace, digital media lab, and coworking space\" at 200 North Main St., Wallingford, CT 06492. Embroidery and longarm are booked by appointment; laser, 3D printing and posters by request form."
+    },
+    {
+      "system": "space_website",
+      "url": "https://www.wallingfordlibrary.org/collaboratory-equipment",
+      "retrieved": "2026-11-18",
+      "note": "Own equipment list: 3D printer, CNC machine (a Carvera), Cricut Maker, Silhouette cutters, embroidery machines, fabric printer, heat presses, laser cutter, longarm quilting machine, music production, needle felting machine, pattern projector, popup studio, poster printer, serger, sewing machines, sublimation printer, photo and video editing."
     }
   ],
   "verification": {
     "status": "imported",
-    "verified_on": "2026-08-29",
+    "verified_on": "2026-11-18",
     "gaps": [
-      "the directory's link for this space no longer resolves; the website recorded here is the library's current domain and has not been checked for a Collaboratory page",
-      "street address",
       "coordinates",
       "email",
       "phone",
@@ -41,11 +54,39 @@
       "membership_models",
       "monthly_cost_usd",
       "minor_policy",
-      "capabilities",
-      "whether use is restricted to Wallingford library card holders"
+      "whether use is restricted to Wallingford library card holders",
+      "embroidery machines need one-to-one staff training; the page does not say what else does"
     ]
   },
   "endpoints": {
     "ical": "https://www.wallingfordlibrary.org/events/feed/ical?program_types%5B125%5D=125"
+  },
+  "capabilities": [
+    "computer_workstations",
+    "textiles_sewing",
+    "embroidery_machine",
+    "three_d_printing_fdm",
+    "laser_cutting",
+    "vinyl_cutting",
+    "cnc_router",
+    "large_format_printing",
+    "audio_recording"
+  ],
+  "key_machines": [
+    "sewing_machines",
+    "serger",
+    "embroidery_machine",
+    "longarm_quilter",
+    "fdm_printers",
+    "laser_cutter",
+    "vinyl_cutter",
+    "desktop_cnc",
+    "large_format_printer",
+    "heat_press",
+    "media_studio"
+  ],
+  "other_equipment": "Fabric printer, needle felting machine, pattern projector, bookbinding machine, button makers, digitisation",
+  "operations": {
+    "square_feet": 2400
   }
 }
