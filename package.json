@@ -21,6 +21,8 @@
     "test:inbound": "npm --prefix functions run build && sh test/with-event-env.sh firebase emulators:exec --only firestore,functions --project makerspace-net \"node --test test/inbound.test.mjs\"",
     "test:standards": "node --test test/standards.test.mjs",
     "test:events": "npm --prefix functions run build && node --test test/events.test.mjs",
+    "test:sso": "npm --prefix functions run build && node --test test/space-sign-in.test.mjs",
+    "test:sso:e2e": "npm --prefix functions run build && sh test/with-event-env.sh firebase emulators:exec --only auth,firestore,functions --project makerspace-net \"node --test test/space-sign-in-e2e.test.mjs\"",
     "test:events:rules": "firebase emulators:exec --only firestore,storage --project makerspace-net \"node --test test/event-rules.test.mjs\"",
     "test:events:e2e": "npm --prefix functions run build && sh test/with-event-env.sh firebase emulators:exec --only auth,firestore,functions,storage --project makerspace-net \"node --test test/events-e2e.test.mjs\"",
     "test:events:browser": "playwright test --config test/browser/playwright.config.ts"

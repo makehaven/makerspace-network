@@ -1,6 +1,7 @@
 # Sign in with your space
 
-Status: **spec, not built.** Written 2026-11-19. MakeHaven is the first provider.
+Status: **built, not yet live** (2026-11-19). MakeHaven is the first provider.
+See **Turning it on** for the steps that remain.
 This is the "Join with your space's account" item in PLAN.md.
 
 A member of a makerspace clicks **Sign in with MakeHaven**. They sign in on
@@ -65,16 +66,18 @@ taxonomy is configuration for that space.
 
 The same steps as Nexus, so one Drupal OAuth consumer configuration serves both.
 
-1. The maker clicks **Sign in with MakeHaven**. It sits on the sign-in card (for
-   providers whose space is in the current region) and on MakeHaven's member
-   dashboard, which links to `?page=sso&provider=makehaven`.
+1. The maker clicks **Member of MakeHaven? Sign in with MakeHaven** on the
+   sign-in card. Someone already signed in uses **Connect your MakeHaven
+   account** on My network. (A link from MakeHaven's own member dashboard is
+   for later.)
 2. The browser makes a PKCE verifier and goes to MakeHaven's `/oauth/authorize`
    with the scopes `openid email profile maker_profile`. MakeHaven shows its
    consent screen.
-3. MakeHaven redirects back to `?page=sso-callback`. The browser posts the code
-   and verifier to a Function, `spaceSignIn`.
-4. `spaceSignIn`:
-   1. Exchanges the code using the stored client secret.
+3. MakeHaven redirects back to `https://makerspace.network/?page=sso-callback`.
+   The browser checks the `state`, then posts the code and verifier to the
+   `ssoExchange` Function (`/api/sso/exchange`).
+4. `ssoExchange`:
+   1. Exchanges the code, with the client secret if the provider has one.
    2. Calls the userinfo endpoint.
    3. Finds the account (see **Linking**).
    4. Writes the link record.
@@ -97,8 +100,8 @@ dedup tiers.
    For a provider with `trust_email: false`, refuse and say: *"You already have an
    account here. Sign in the usual way, then connect MakeHaven from My network."*
    Otherwise any space's server could sign in as anyone whose email it claims.
-3. **New.** Create the Firebase user, then a `people/{uid}` record, as the
-   ordinary sign-in does.
+3. **New.** Create the Firebase user. As with Google or an email link, no
+   `people/{uid}` record is made until the person joins a space.
 
 **Conflict.** If the external id is already linked to a *different* uid, stop
 and say so plainly. Never relink silently, as in Nexus.
@@ -129,6 +132,10 @@ is gated by a **new scope, `maker_profile`**, so each consumer only receives
 what it asked for:
 - **Nexus** keeps asking for `entrepreneurship`: ventures and employer.
 - **The network** asks for `maker_profile`: the maker block and membership status.
+
+As built, a token **without** `maker_profile` gets exactly the old response,
+whatever its other scopes. So Nexus cannot lose anything it reads today, even if
+its registration never listed `entrepreneurship`.
 
 | Key | Scope | Source on MakeHaven | Notes |
 |---|---|---|---|
@@ -176,10 +183,15 @@ without them**. The rules already make `makers/{uid}` the owner's to write.
 | `visibility` | (always `community`) | Never `public` by default. Being public is the maker's own choice. |
 | `review` | Function sets `approved` | Only when `member_status` is `active`. Otherwise the usual `pending`. |
 
-A term the crosswalk doesn't know is dropped, not guessed at. The editor
-shows it as *"From MakeHaven, no match here: Culinary & Brewing"*, so the
-maker sees what didn't carry over. The Function also logs unknown ids, so the
-crosswalk can be fixed when MakeHaven adds a term.
+A term the crosswalk has never seen is dropped, not guessed at. The editor
+shows it as *"From MakeHaven, with no match here: Kite building"*, so the maker
+sees what didn't carry over. A term mapped to `[]` (Culinary & Brewing, say)
+was looked at and deliberately carries nothing, so it is not listed. When
+MakeHaven adds a term, add it to `config/identity-providers/makehaven.json` and
+re-run the register script.
+
+The draft stays in the browser tab until the profile is created, so leaving the
+page first does not lose it. Signing out clears it.
 
 ## Privacy and consent
 
@@ -195,39 +207,67 @@ crosswalk can be fixed when MakeHaven adds a term.
 - **Disconnecting** (My network → Connected accounts) deletes the link. MakeHaven
   can also revoke the consumer, which stops future sign-ins and nothing else.
 
-## Work, by side
+## What was built
 
-**MakeHaven (`entrepreneurship_api`):**
-- Add the `maker_profile` scope (config entity, like `entrepreneurship`).
-- Return the `entrepreneurship` block only with that scope, and the `maker` block
-  plus `member_status` only with `maker_profile`.
-  Check first that Nexus's registered scopes include `entrepreneurship`, so
-  nothing it reads today disappears.
-- Add `email_verified`.
-- Update the README with the never-sent list.
-- Add the network's redirect URIs to a consumer: prod, `localhost:5173`.
+**MakeHaven** (`entrepreneurship_api`, branch `maker-profile-scope`, 281418a;
+site config b1583c12f0):
+- The `maker_profile` scope. It is created by
+  `entrepreneurship_api_post_update_add_maker_profile_scope()`, with its UUID
+  pinned to `config/simple_oauth.oauth2_scope.maker_profile.yml`.
+- The scope-dependent response, the `maker` block, `member_status`,
+  `member_since` and `email_verified`.
+- The README's scope table and never-sent list.
+- Run against a real member record on local: the shape comes back as expected.
 
 **Network:**
-- `identity_providers` and `identity_links`, with rules: providers Functions-only;
-  links readable by the owner and stewards, Functions-only writes.
-- `spaceSignIn` and `connectSpaceAccount` Functions. Lift the PKCE, exchange
-  and userinfo code from Nexus's `oidcExchangeToken` rather than rewriting it.
-- `?page=sso` and `?page=sso-callback`.
-- The provider button on the sign-in card.
-- The draft banner and the "no match here" note in the maker editor.
-- The "Member of MakeHaven" mark on maker pages.
-- Connected accounts on My network.
-- Emulator tests:
-  - first link creates an account and draft;
-  - second sign-in reuses it;
-  - email link with `trust_email` true;
-  - refusal with `trust_email` false;
-  - conflict;
-  - lapsed member loses the mark;
-  - the owner cannot write `identity_links` or `review`.
+- **Functions** (`functions/src/spaceSignIn.ts`, decisions in
+  `spaceSignInLogic.ts`): `ssoProviders`, `ssoExchange` and `ssoUnlink`, behind
+  `/api/sso/*`.
+- **The trigger:** `makerCreated` gives the mark and skips review for a vouched
+  member.
+- **Rules:** `identity_links` is readable by its owner and stewards and written
+  by no client. `identity_providers` is readable by no client. A maker can't
+  write `member_of`.
+- **Browser:** `src/network/spaceSignIn.ts` does the PKCE. The sign-in card has
+  the button, `?page=sso-callback` is the return page, the editor shows the
+  draft banner, maker pages show the mark, and My network has
+  **Your makerspace accounts**.
+- **Configuration:** `config/identity-providers/makehaven.json` holds the
+  endpoints and crosswalk, no secrets. `scripts/register-identity-provider.mjs`
+  writes it to Firestore.
+- **Tests:**
+  - `npm run test:sso`: crosswalk targets exist, all 35 terms covered, and the
+    draft and linking decisions.
+  - `npm run test:sso:e2e`: the real Functions against a stand-in OAuth server,
+    with the ten cases above, plus a wrong return address, a bad verifier and a
+    refused code.
+  - Rules tests in `test/event-rules.test.mjs`.
+- **Walk-through:** done in the browser against the emulator. Sign in → draft
+  → save → "Member of MakeHaven" on the public page, with no moderation wait.
 
-**Nexus:** nothing needed. Optionally, read `email_verified` before its tier-2
-email link.
+## Turning it on
+
+In this order. Nothing is visible on the site until step 4.
+
+1. **MakeHaven:** push the `entrepreneurship_api` branch, merge it, bump
+   `composer.lock`, deploy to Dev, then Test. Run `drush updb` (it creates the
+   scope), then check that `/api/entrepreneurship/me` with a Nexus token returns
+   the same response as before. Promote to Live only after a person has
+   reviewed Test.
+2. **MakeHaven admin:** create an OAuth consumer for the network. Grant type:
+   Authorization Code with PKCE. Scopes: `openid email profile maker_profile`.
+   Redirect URI: exactly `https://makerspace.network/?page=sso-callback`. Note
+   the client id, and the secret if it has one.
+3. **Network:** grant the Functions' service account *Service Account Token
+   Creator* on itself, which `createCustomToken` needs in production. Then
+   deploy Functions, Hosting (for the `/api/sso` rewrites) and the rules.
+4. **Register** (a steward):
+   `node scripts/register-identity-provider.mjs config/identity-providers/makehaven.json --client-id <id> [--client-secret <secret>]`.
+   The button appears as soon as this is written. `--disable` takes it away
+   again.
+
+**Nexus:** nothing needed. Optionally, it could read `email_verified` before
+its tier-2 email link.
 
 ## Appendix: MakeHaven crosswalk
 

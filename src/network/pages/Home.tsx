@@ -15,6 +15,7 @@ import { getListingSubmission, getSpaceMetrics, listListingSubmissions, reportin
 import { spaceById } from '../../data';
 import { PageLink, SignIn, stewardRegionIds } from './shared';
 import { MembershipCard } from './Join';
+import { disconnectSpace, spaceProviders, startSpaceSignIn, type SpaceProvider } from '../spaceSignIn';
 import { api, type EventDoc, type EventStats } from '../../events/model';
 import type { MakerDoc } from '../../makers/model';
 import { profileScore, profileSteps } from '../../../functions/src/makerLogic';
@@ -214,6 +215,8 @@ export default function Home() {
 
         {s.memberships.filter((m) => !runs(m)).map((m) => <MembershipCard key={m.id} m={m} spaceName={spaceName(m)} compact />)}
 
+        <ConnectedSpaces uid={uid!} />
+
         <p className="muted home-foot">
           {s.user?.email}
           {' · '}<PageLink page="join">{s.memberships.length ? 'Your account, or connect another space' : 'Connect to a makerspace or organisation'}</PageLink>
@@ -222,5 +225,45 @@ export default function Home() {
         </p>
       </>}
     </div>
+  );
+}
+
+/** Accounts at a makerspace this person signs in with (docs/SPACE-SIGN-IN.md).
+ *  Absent entirely when no space offers it. */
+function ConnectedSpaces({ uid }: { uid: string }) {
+  const [rows, setRows] = useState<{ p: SpaceProvider; status: string | null; linked: boolean }[] | null>(null);
+  const [busy, setBusy] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const load = async () => {
+    const ps = await spaceProviders();
+    setRows(await Promise.all(ps.map(async (p) => {
+      const d = await quiet(getDoc(doc(db, 'identity_links', `${uid}~${p.id}`)), null);
+      return { p, linked: !!d?.exists(), status: (d?.get('member_status') as string | null | undefined) ?? null };
+    })));
+  };
+  useEffect(() => { void load(); }, [uid]); // eslint-disable-line react-hooks/exhaustive-deps
+  if (!rows?.length) return null;
+  return (
+    <section className="card form-card home-card">
+      <h2>Your makerspace accounts</h2>
+      <p className="muted" style={{ marginTop: 0 }}>Sign in here with your makerspace's own account, and show other makers your membership.</p>
+      {rows.map(({ p, linked, status }) => (
+        <div key={p.id} className="btn-row" style={{ alignItems: 'center', marginTop: 8 }}>
+          {linked ? <>
+            <span><strong>{p.display_name}</strong> · connected{status === 'active' ? ', membership confirmed' : status === 'pending' ? ', membership pending' : ', no active membership'}</span>
+            <button className="btn ghost small" disabled={busy === p.id} onClick={async () => {
+              setBusy(p.id); setError(null);
+              try { await disconnectSpace(p.id); await load(); } catch (e) { setError(e instanceof Error ? e.message : String(e)); }
+              setBusy(null);
+            }}>{busy === p.id ? 'Disconnecting…' : 'Disconnect'}</button>
+          </> : (
+            <button className="btn ghost small" disabled={!!busy} onClick={() => { setBusy(p.id); void startSpaceSignIn(p, 'connect', '/?page=home'); }}>
+              {busy === p.id ? `Going to ${p.display_name}…` : `Connect your ${p.display_name} account`}
+            </button>
+          )}
+        </div>
+      ))}
+      {error && <p className="error" role="alert">{error}</p>}
+    </section>
   );
 }

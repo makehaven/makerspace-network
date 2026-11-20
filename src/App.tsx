@@ -16,7 +16,7 @@ import { useHint } from './authHint';
 // The people layer (join, people, steward) needs Firebase. It is loaded only
 // when one of those pages is opened, so the public directory stays static.
 const NetworkPages = lazy(() => import('./network/NetworkPages'));
-const NETWORK_PAGES = new Set(['join', 'people', 'steward', 'groups', 'group', 'space-data', 'event-admin', 'maker-edit', 'home']);
+const NETWORK_PAGES = new Set(['join', 'people', 'steward', 'groups', 'group', 'space-data', 'event-admin', 'maker-edit', 'home', 'sso-callback']);
 // An event's public page needs Firestore but no sign-in, so unlike the pages
 // above it stays on the regional host instead of being handed to the apex.
 const EventsPage = lazy(() => import('./events/EventsPage'));

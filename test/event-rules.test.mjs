@@ -335,3 +335,33 @@ test('the name must be the space\'s real name, and the id must match', async () 
   await assertFails(setDoc(doc(user('sparkadmin'), 'event_partners', 'ev~other'), partner()));
   await assertFails(setDoc(doc(user('sparkadmin'), 'event_partners', 'nope~spark'), partner({ event_id: 'nope' })));
 });
+
+// ---------- sign in with your space (docs/SPACE-SIGN-IN.md) ----------
+const link = (o = {}) => ({ uid: 'riley', provider_id: 'makehaven', space_id: 'makehaven', external_id: '42', refs: [], email: 'riley@example.org',
+  member_status: 'active', checked_at: T, linked_at: T, scopes: ['openid'], consent_text_hash: 'x', ...o });
+const seedLink = (o) => env.withSecurityRulesDisabled((ctx) => setDoc(doc(ctx.firestore(), 'identity_links', `${(o?.uid ?? 'riley')}~makehaven`), link(o)));
+
+test('"Member of …" is the space\'s word: a maker can neither claim it nor change it', async () => {
+  await assertFails(setDoc(doc(user('riley'), 'makers', 'riley'), maker({ member_of: { makehaven: T } })));
+  await seedMaker('riley', { member_of: { makehaven: T } });
+  const db = user('riley');
+  await assertFails(updateDoc(doc(db, 'makers', 'riley'), { member_of: { makehaven: '2099-01-01T00:00:00.000Z' }, updated_at: T }));
+  await assertFails(updateDoc(doc(db, 'makers', 'riley'), { member_of: { spark: T }, updated_at: T }));
+  // ...and having it does not stop them editing what they say.
+  await assertSucceeds(updateDoc(doc(db, 'makers', 'riley'), { bio: 'I weld', updated_at: T }));
+});
+test('a space sign-in link: its owner and stewards read it, nobody writes it from a browser', async () => {
+  await seedLink();
+  await assertSucceeds(getDoc(doc(user('riley'), 'identity_links', 'riley~makehaven')));
+  await assertSucceeds(getDoc(doc(user('ct'), 'identity_links', 'riley~makehaven')));
+  await assertFails(getDoc(doc(user('peer'), 'identity_links', 'riley~makehaven')));
+  await assertFails(getDoc(doc(anon(), 'identity_links', 'riley~makehaven')));
+  await assertFails(setDoc(doc(user('riley'), 'identity_links', 'riley~makehaven'), link({ member_status: 'active', checked_at: '2099-01-01T00:00:00.000Z' })));
+  await assertFails(setDoc(doc(user('peer'), 'identity_links', 'peer~makehaven'), link({ uid: 'peer' })));
+  await assertFails(deleteDoc(doc(user('riley'), 'identity_links', 'riley~makehaven')));
+});
+test('provider records, with their client secrets, are readable by nobody', async () => {
+  await env.withSecurityRulesDisabled((ctx) => setDoc(doc(ctx.firestore(), 'identity_providers', 'makehaven'), { client_secret: 's', status: 'active' }));
+  for (const db of [anon(), user('riley'), user('ct')]) await assertFails(getDoc(doc(db, 'identity_providers', 'makehaven')));
+  await assertFails(getDocs(collection(user('ct'), 'identity_providers')));
+});

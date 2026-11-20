@@ -9,6 +9,7 @@ import { useUrlFilters, setQueryValues } from '../useUrlFilters';
 import { SPACES } from '../data';
 import { href } from '../App';
 import { profileScore } from '../../functions/src/makerLogic';
+import { markIsFresh } from '../../functions/src/spaceSignInShared';
 import { DISCIPLINES, LOOKING_FOR, OPEN_TO, wordFor, type MakerDoc, type WorkDoc } from './model';
 
 const EDIT_URL = 'https://makerspace.network/?page=maker-edit';
@@ -153,6 +154,11 @@ function MakerProfile({ id }: { id: string }) {
             {space && <>{maker.town ? ' · ' : ''}Makes at <a href={href('space', { space: space.id })}>{space.name}</a></>}
           </p>
           <div className="tags" style={{ marginTop: 10 }}>
+            {/* The space's own word, from its sign-in, not the maker's (docs/SPACE-SIGN-IN.md). */}
+            {Object.entries(maker.member_of ?? {}).filter(([, at]) => markIsFresh(at)).map(([id]) => {
+              const sp = SPACES.find((x) => x.id === id);
+              return sp ? <span key={id} className="pill ok" title={`${sp.name} confirmed this membership when they last signed in`}>Member of {sp.name}</span> : null;
+            })}
             {attended.map((e) => <span key={e.id} className="pill ok">Attended {e.title}</span>)}
           </div>
         </div>

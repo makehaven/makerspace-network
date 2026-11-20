@@ -39,6 +39,8 @@ rules_version = '2';
 //   event_codes/{ev~CODE}     comp and sponsor codes; stewards only
 //   event_finance/{id}        the budget behind an event; stewards only
 //   makers/{uid}              a maker's self-described profile; work/ beneath it (GOVERNANCE §Makers)
+//   identity_links/{uid~prov} a person's sign-in through their own makerspace; owner and stewards read (SPACE-SIGN-IN)
+//   identity_providers, sso_rate_limits  Function-only (default deny)
 //   event_locks, event_rate_limits, event_registration_secrets  Function-only (default deny)
 //   audit/{id}                append-only
 
@@ -837,6 +839,15 @@ service cloud.firestore {
       allow read, write: if convenes(eventRegion());
     }
 
+    // ---------- sign in with your space (docs/SPACE-SIGN-IN.md) ----------
+    // identity_providers hold endpoints, a client secret and a crosswalk, and no
+    // client reads them (the default deny below covers them). A link is the
+    // owner's to see and a steward's to check; only the sign-in Function writes it.
+    match /identity_links/{id} {
+      allow read: if signedIn() && (resource.data.uid == uid() || isSteward() || isNetworkAdmin());
+      allow write: if false;
+    }
+
     // ---------- makers (docs/GOVERNANCE.md §Makers) ----------
     // Separate from the roster on purpose. Anyone may say they are a maker, so
     // nothing here makes a person "verified" or opens the roster to them.
@@ -852,7 +863,7 @@ service cloud.firestore {
       function shape() {
         return d().keys().hasOnly(['display_name', 'headline', 'bio', 'town', 'state', 'home_space_id', 'disciplines', 'open_to', 'looking_for',
                                    'website', 'instagram', 'contact_email', 'visibility', 'review', 'events', 'cover_url', 'work_count', 'work_pending',
-                                   'created_at', 'updated_at'])
+                                   'member_of', 'created_at', 'updated_at'])
           && d().display_name is string && d().display_name.size() > 0 && d().display_name.size() <= 120
           && d().headline is string && d().headline.size() <= 140
           && d().bio is string && d().bio.size() <= 2000
@@ -872,6 +883,8 @@ service cloud.firestore {
       allow read: if mine() || moderatesMakers() || makerVisible(resource.data);
       allow create: if mine() && emailVerified() && shape()
         && d().review == 'pending' && d().events.size() == 0 && d().cover_url == null && d().work_count == 0 && d().work_pending == 0
+        // "Member of …" is a space's word, written by the sign-in Function, never the maker's.
+        && !('member_of' in d())
         && isIso(d().created_at);
       // A person edits what they say. What the network says about them is not theirs to write.
       allow update: if (mine() && shape()

@@ -10,6 +10,7 @@ import { PageLink, SignIn } from './shared';
 import { US_STATES } from '../model';
 import { DISCIPLINES, LOOKING_FOR, OPEN_TO, blankMaker, type MakerDoc, type Visibility, type WorkDoc } from '../../makers/model';
 import { eventProfileDraft } from '../../makers/eventDraft';
+import { clearSpaceDraft, peekSpaceDraft } from '../spaceSignIn';
 import { EMPTY_ANSWERS, type Answers } from '../../events/model';
 import { profileScore, profileSteps, safeWebUrl } from '../../../functions/src/makerLogic';
 
@@ -73,6 +74,7 @@ export default function MakerEdit() {
   const [site, setSite] = useState('');
   const [eventDraft, setEventDraft] = useState<{ name: string; answers: Answers } | null>(null);
   const [draftNotice, setDraftNotice] = useState('');
+  const [spaceDraft, setSpaceDraft] = useState<{ name: string; unmatched: string[] } | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
 
   const loadWork = async (u: string) => {
@@ -89,7 +91,18 @@ export default function MakerEdit() {
         setM(data); setExists(true); setSite(data.website ?? '');
         await loadWork(uid);
       } else {
-        setM(blankMaker(s.person?.name ?? s.user?.displayName ?? '', iso()));
+        const blank = blankMaker(s.person?.name ?? s.user?.displayName ?? '', iso());
+        // Just signed in through their makerspace: start from what they told it.
+        const fromSpace = peekSpaceDraft();
+        if (fromSpace) {
+          const known = (list: { id: string }[], v: string[]) => v.filter((x) => list.some((o) => o.id === x));
+          const { unmatched, ...d } = fromSpace.draft;
+          setM({ ...blank, ...d, disciplines: known(DISCIPLINES, d.disciplines), open_to: known(OPEN_TO, d.open_to), looking_for: known(LOOKING_FOR, d.looking_for) });
+          setSite(d.website ?? '');
+          setSpaceDraft({ name: fromSpace.name, unmatched });
+        } else {
+          setM(blank);
+        }
       }
     })().catch((e) => setError(String(e)));
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -120,10 +133,11 @@ export default function MakerEdit() {
       const instagram = m.instagram?.trim().replace(/^@/, '').replace(/^https?:\/\/(www\.)?instagram\.com\//, '').replace(/\/$/, '') || null;
       const next = { ...m, website, instagram, contact_email: m.contact_email?.trim() || null, updated_at: iso() };
       if (exists) {
-        const { review: _r, events: _e, cover_url: _c, work_count: _w, work_pending: _p, created_at: _a, ...mine } = next;
+        const { review: _r, events: _e, cover_url: _c, work_count: _w, work_pending: _p, created_at: _a, member_of: _mo, ...mine } = next;
         await updateDoc(doc(db, 'makers', uid), mine);
       } else {
         await setDoc(doc(db, 'makers', uid), next);
+        clearSpaceDraft();
         setExists(true);
       }
       setM(next); setSaved(true); setBusy(false);
@@ -176,6 +190,12 @@ export default function MakerEdit() {
       {s.status === 'signed_in' && m && !needsVerify && (
         <>
           {draftNotice && <p className="notice" role="status">{draftNotice}</p>}
+          {spaceDraft && !exists && (
+            <section className="notice info" role="status">
+              <p style={{ marginTop: 0 }}><strong>Filled in from your {spaceDraft.name} profile.</strong> Check it, change anything, then save. Nothing is shown to anyone until you do.</p>
+              {spaceDraft.unmatched.length > 0 && <p style={{ marginBottom: 0 }} className="muted">From {spaceDraft.name}, with no match here (tick what fits below): {spaceDraft.unmatched.join(', ')}.</p>}
+            </section>
+          )}
           {eventDraft && <section className="card form-card">
             <h2>Start with your event introduction</h2>
             <p>{eventDraft.name} · {eventDraft.answers.town || 'Town not yet added'}</p>
@@ -187,7 +207,7 @@ export default function MakerEdit() {
             }}>Use these details in my draft</button>
             <button className="linkish" style={{ marginLeft: 16 }} onClick={() => setEventDraft(null)}>Start without these</button>
           </section>}
-          {exists && m.review === 'pending' && <p className="notice info">Thanks. A person takes a quick look at new profiles before others can see them. Anyone with an event ticket skips this.</p>}
+          {exists && m.review === 'pending' && <p className="notice info">Thanks. A person takes a quick look at new profiles before others can see them. Anyone with an event ticket, or whose makerspace signed them in, skips this.</p>}
           {m.review === 'hidden' && <p className="notice">A moderator has hidden this profile. Reply to any email from us, or write to info@makehaven.org, to talk about it.</p>}
           {facts && (
             <div className="card form-card">

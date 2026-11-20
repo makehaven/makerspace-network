@@ -136,6 +136,27 @@
           }
         },
         {
+          "source": "/api/sso/providers",
+          "function": {
+            "functionId": "ssoProviders",
+            "region": "us-central1"
+          }
+        },
+        {
+          "source": "/api/sso/exchange",
+          "function": {
+            "functionId": "ssoExchange",
+            "region": "us-central1"
+          }
+        },
+        {
+          "source": "/api/sso/unlink",
+          "function": {
+            "functionId": "ssoUnlink",
+            "region": "us-central1"
+          }
+        },
+        {
           "source": "**",
           "destination": "/index.html"
         }

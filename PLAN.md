@@ -175,9 +175,9 @@ Three things it has to do, in order of why anyone asked for it:
 - [ ] "Join with your space's account" — OIDC against a space's own member
       system, reusing Nexus's `makehaven-sso-plan.md` flow, so members arrive
       verified instead of waiting for a space admin to confirm each one.
-      MakeHaven first. Spec written: docs/SPACE-SIGN-IN.md (extends the
-      contract Nexus and MakeHaven's entrepreneurship_api already share; adds
-      a maker_profile scope and drafts the maker profile from MakeHaven's)
+      MakeHaven first. Built 2026-11-19, not live: docs/SPACE-SIGN-IN.md
+      §Turning it on (MakeHaven module deploy, OAuth consumer, Functions
+      deploy, register). Grants no roster role; a member is not staff
 - [ ] Rate limits on messages and proposals before opening sign-up to members
 
 Once this exists the Standards tool can save an assessment against a space

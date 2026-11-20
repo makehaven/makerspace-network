@@ -857,3 +857,5 @@ details.form-card > summary { cursor: pointer; }
 .space-status .status { font-size: 0.86rem; color: var(--ink-2); margin-top: 2px; }
 .space-status .status.todo { color: var(--flag); font-weight: 600; }
 .manage-links { font-size: 0.86rem; margin: 8px 0 0; }
+.space-signin { margin-top: 10px; }
+.space-signin .small-print { font-size: 0.8rem; margin: 4px 0 0; }

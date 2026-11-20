@@ -208,7 +208,9 @@ Rules refuse those fields from the owner, and Functions set them.
 **Moderation is one person's quick look, and is designed to stay that way.** Each
 photo waits until approved. A new profile also waits, unless it belongs to someone
 with a confirmed ticket at the same verified address, on the reasoning that someone
-who paid to come is unlikely to be spam. Text edits after approval are not re-held.
+who paid to come is unlikely to be spam. Someone whose own makerspace signs them in and
+confirms an active membership skips it too, and their profile shows "Member of"
+that space for as long as the space keeps confirming it (docs/SPACE-SIGN-IN.md). Text edits after approval are not re-held.
 A moderator can hide anyone, and buying a ticket does not undo that. Every profile
 carries a report link. The queue is Steward tools → Makers, with an email to the
 region's public address when something arrives. J.R. Logan moderates for now; any steward
