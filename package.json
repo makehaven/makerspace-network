@@ -23,6 +23,7 @@
     "test:annual-import": "node --test test/annual-import.test.mjs",
     "test:assistant": "npm --prefix functions run build && node --test test/assistant.test.mjs",
     "test:assistant:e2e": "npm --prefix functions run build && sh test/with-event-env.sh firebase emulators:exec --only auth,firestore,functions --project makerspace-net \"node --test test/assistant-e2e.test.mjs\"",
+    "test:basics": "npm --prefix functions run build && node --test test/basics.test.mjs",
     "test:out-of-region": "npm --prefix functions run build && sh test/with-event-env.sh firebase emulators:exec --only auth,firestore,functions --project makerspace-net \"node --test test/out-of-region.test.mjs\"",
     "test:events": "npm --prefix functions run build && node --test test/events.test.mjs",
     "test:sso": "npm --prefix functions run build && node --test test/space-sign-in.test.mjs",

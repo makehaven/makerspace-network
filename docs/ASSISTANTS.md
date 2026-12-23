@@ -16,6 +16,8 @@ People connect it at `/?page=assistant`, linked from the annual data form.
 | `my_spaces` | Spaces this person answers for, and how full each recent year is |
 | `get_annual_data` | Every question for a year: definition, answer on file, its source, last year's answer |
 | `save_annual_data` | Save some answers. The rest stay as they are |
+| `get_basics` | The 12 basics (first section of the Standards, version 2 draft) and the space's answers |
+| `save_basics` | Save answers the person has agreed to; changing one on file needs `replace` |
 
 It cannot read people, send anything, change the public listing, or delete a year.
 
@@ -34,6 +36,11 @@ It cannot read people, send anything, change the public listing, or delete a yea
   handed back next time, which is what makes a refresh repeatable.
 - **Organisation totals only.** The instructions forbid names and pay.
 
+- **The basics are the space's own business.** `space_basics` is closed to every
+  browser, stewards and network admins included. The form on the Standards tab
+  goes through `/api/assistant`, so both use the check in `functions/src/basics.ts`.
+  The wording lives there too: change the text, keep the key.
+
 ## Signing in
 
 OAuth 2.1 for public clients: PKCE, codes that work once, one-hour access
@@ -50,7 +57,7 @@ assistant, add its callback address there.** Apps on the person's own computer
 warns people to allow only what they started.
 
 Function-only collections, closed by the default deny: `assistant_codes`,
-`assistant_grants`, `assistant_sources`, `assistant_changes`.
+`assistant_grants`, `assistant_sources`, `assistant_changes`, `space_basics`.
 
 ## Deploying
 

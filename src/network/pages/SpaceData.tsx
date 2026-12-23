@@ -13,6 +13,7 @@ import { getListingSubmission, listingFromRecord, submitListing, upgradeListing,
 import { PageLink, SignIn } from './shared';
 import StandardsAssessment from './StandardsAssessment';
 import AnnualData from './AnnualData';
+import Basics from './Basics';
 import NumberInput from './NumberInput';
 
 const options = (vocab: keyof typeof VOCAB) => [...VOCAB[vocab].values()].filter((v) => v.id !== 'unknown' && !v.deprecated);
@@ -103,7 +104,10 @@ export default function SpaceData({ spaceId }: { spaceId?: string }) {
             {listed && seen.has('listing') && <div role="tabpanel" hidden={tab !== 'listing'}><ListingForm spaceId={space.id} canEdit={!!mine} /></div>}
             {seen.has('annual') && <div role="tabpanel" hidden={tab !== 'annual'}><AnnualData spaceId={space.id} canEdit={!!mine} name={space.name} /></div>}
             {seen.has('standards') && <div role="tabpanel" hidden={tab !== 'standards'}>{mine
-              ? <StandardsAssessment spaceId={space.id} canEdit />
+              ? <><Basics spaceId={space.id} />
+                <h2 style={{ marginTop: 34 }}>The longer self-assessment</h2>
+                <p className="muted">Optional. The first version of the Standards, for spaces that want to go further now. It is being revised.</p>
+                <StandardsAssessment spaceId={space.id} canEdit /></>
               : <p className="notice">A space's self-assessment is private to its staff. Stewards only see a summary if the space shares one.</p>}</div>}
           </>
         )}

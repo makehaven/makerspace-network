@@ -106,8 +106,8 @@ test('refreshing rotates the token', async () => {
 test('figures are read, saved with their sources, and readable by the form', async () => {
   const t = await tokens('jo');
   await use(t.access_token, async (c, call) => {
-    assert.deepEqual((await c.listTools()).tools.map((x) => x.name), ['my_spaces', 'get_annual_data', 'save_annual_data']);
-    assert.equal((await c.listPrompts()).prompts.length, 1);
+    assert.deepEqual((await c.listTools()).tools.map((x) => x.name), ['my_spaces', 'get_annual_data', 'save_annual_data', 'get_basics', 'save_basics']);
+    assert.equal((await c.listPrompts()).prompts.length, 2);
     assert.match((await c.getPrompt({ name: 'update_annual_data', arguments: {} })).messages[0].content.text, new RegExp(`${LAST}, then ${YEAR}`));
     assert.match(c.getInstructions(), /Never guess/);
     assert.deepEqual((await call('my_spaces')).spaces.map((s) => s.space_id), ['makehaven'], 'a pending role does not count');

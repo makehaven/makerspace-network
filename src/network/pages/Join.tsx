@@ -57,7 +57,8 @@ export default function Join({ spaceId }: { spaceId?: string }) {
         )}
         {s.status === 'signed_in' && !(invited > 0 && !s.person && !joining) && (!s.person || joining || (spaceId && !s.memberships.some((m) => m.space_id === spaceId)))
           ? <JoinForm presetSpaceId={spaceId} onDone={() => { setJoining(false); void s.refresh(); }} />
-          : s.status === 'signed_in' && <Profile onJoinAnother={() => setJoining(true)} />}
+          // Someone invited who has no profile yet has only the invitation to answer.
+          : s.status === 'signed_in' && s.person && <Profile onJoinAnother={() => setJoining(true)} />}
       </div>
     </>
   );
@@ -199,7 +200,7 @@ function JoinForm({ presetSpaceId, onDone }: { presetSpaceId?: string; onDone: (
         ) : (
           <p>
             You're listed at <strong>{spaceName}</strong> as a contact, waiting for confirmation by{' '}
-            {outcome.reason === 'proposed' ? "the network admin. Once your makerspace is accepted you become its admin, and can answer its numbers and connect an AI assistant"
+            {outcome.reason === 'proposed' ? "the network admin. Once your makerspace is accepted you become its admin, and can answer its numbers and connect an AI assistant. We'll email you"
               : outcome.reason === 'already_claimed' ? "the space's existing admin or the steward"
               : "the space's admin or the regional steward"}. You'll get meeting invitations once confirmed.
           </p>
@@ -576,7 +577,7 @@ export function MembershipCard({ m, spaceName, compact = false }: { m: Membershi
       {m.status === 'pending' && (
         <p className="muted">{m.role === 'partner'
           ? "Once a steward confirms you, you'll appear to other verified people and receive meeting invitations."
-          : m.space_id.startsWith('proposed-') ? 'The network admin is checking your makerspace. Once it is accepted you can answer its numbers and connect an AI assistant. Come back here to see; the site doesn\'t email you.'
+          : m.space_id.startsWith('proposed-') ? 'The network admin is checking your makerspace. Once it is accepted you can answer its numbers and connect an AI assistant. We\'ll email you.'
           : "Once the space's admin or the steward confirms you, you'll appear to other verified people and receive meeting invitations."}</p>
       )}
 

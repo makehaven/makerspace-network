@@ -27,7 +27,7 @@ export default function Assistant() {
   if (s.status === 'loading' || (s.status === 'signed_in' && !names)) return <div className="wrap" style={{ paddingTop: 40 }}><p>Loading…</p></div>;
   if (s.status === 'signed_out') return (
     <div className="wrap narrow" style={{ paddingTop: 30, paddingBottom: 50 }}>
-      <SignIn context="organisation" why="Sign in to connect an AI assistant to your makerspace's annual data." />
+      <SignIn context="organisation" why="Sign in to connect an AI assistant to your makerspace's annual data and basics." />
     </div>
   );
   // The same people who can fill in the form. The server checks again.
@@ -87,12 +87,13 @@ function Allow({ q, spaces, call, go, email }: { q: URLSearchParams; spaces: { n
   };
   return (
     <div className="card form-card">
-      <h1>{known ? `Let ${app} update your annual data?` : 'Let an app on this computer update your annual data?'}</h1>
+      <h1>{known ? `Let ${app} work on your makerspace's answers?` : 'Let an app on this computer work on your makerspace\'s answers?'}</h1>
       {email && <p className="muted">Signed in as {email}</p>}
       <p>For {spaces.map((s) => s.name).join(', ')}, it will be able to:</p>
       <ul>
         <li>read the annual data on file, finances included</li>
         <li>save figures to it, without you typing them in</li>
+        <li>read and save your answers to the 12 basics, the start of the Standards</li>
       </ul>
       <p>It can't see member records, change your public listing, or do anything else here. What it reads goes to the company that runs it.</p>
       <p><strong>Only continue if you started this yourself</strong>{known ? ` in ${app}` : ', in an app you trust, just now'}.</p>
@@ -121,8 +122,8 @@ function Connections({ q, spaces, call }: { q: URLSearchParams; spaces: { id: st
       <div className="card form-card">
         <h1>Connect an AI assistant</h1>
         <p>
-          Your assistant can fill in {spaces.map((s) => s.name).join(' and ')}'s annual data from your own records, and refresh it
-          when you ask. It works best when it can also reach where your figures live, such as your accounting, membership system or spreadsheets.
+          Your assistant can fill in {spaces.map((s) => s.name).join(' and ')}'s annual data from your own records, and go through
+          the 12 basics with you. It works best when it can also reach where your figures live, such as your accounting, membership system or spreadsheets.
         </p>
         <ol>
           <li>
@@ -132,11 +133,11 @@ function Connections({ q, spaces, call }: { q: URLSearchParams; spaces: { id: st
               <span role="status">{copied ? 'Copied' : ''}</span></p>
           </li>
           <li><p>It sends you back here to allow it.</p></li>
-          <li><p>Ask it: <strong>“Update our makerspace's annual data.”</strong></p></li>
+          <li><p>Ask it: <strong>“Update our makerspace's annual data.”</strong> Then: <strong>“Go through the 12 basics with me.”</strong></p></li>
         </ol>
         <p className="muted">
           It saves blanks and estimates by itself, and asks you before changing a confirmed answer. Everything it saves shows on
-          your <PageLink page="space-data" params={{ space: spaces[0].id, tab: 'annual' }}>annual data form</PageLink>.
+          your <PageLink page="space-data" params={{ space: spaces[0].id, tab: 'annual' }}>annual data form</PageLink> and <PageLink page="space-data" params={{ space: spaces[0].id, tab: 'standards' }}>the basics</PageLink>.
           What it reads goes to the company that runs it. Some assistants need a paid plan to add a connector.
         </p>
       </div>

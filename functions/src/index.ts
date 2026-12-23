@@ -188,3 +188,4 @@ export { eventRegister, eventManage, eventMine, eventInterest, eventSponsor, eve
 export { makerCreated, makerDeleted, makerWorkChanged } from './makers';
 export { ssoProviders, ssoExchange, ssoUnlink } from './spaceSignIn';
 export { assistant } from './assistant';
+export { spaceNotice } from './spaceNotice';

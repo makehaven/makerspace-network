@@ -51,8 +51,8 @@ before(async () => {
   const [host, port] = process.env.FIRESTORE_EMULATOR_HOST.split(':');
   env = await initializeTestEnvironment({ projectId: 'makerspace-net', firestore: { host, port: Number(port), rules: readFileSync(new URL('../firestore.rules', import.meta.url), 'utf8') } });
   await env.clearFirestore();
+  for (const u of (await getAuth().listUsers()).users) await getAuth().deleteUser(u.uid);
   for (const [uid, email] of [['tn', 'director@example-works.org'], ['other', 'someone@example-works.org']]) {
-    await getAuth().deleteUser(uid).catch(() => undefined);
     await getAuth().createUser({ uid, email, emailVerified: true });
   }
   await admin.doc('stewardships/boss').set({ region_ids: ['us-ct'], network_admin: true, granted_by: 'boss', created_at: t });
@@ -79,6 +79,7 @@ test('while waiting, an assistant gets nothing', async () => {
   assert.deepEqual((await c.call('my_spaces')).spaces ?? [], []);
   assert.ok((await c.call('save_annual_data', { space_id: SPACE, year: 2025, answers: { membersEnd: { value: 640, source: 's' } } })).error);
   assert.equal((await admin.doc(`space_metrics/${SPACE}~2025`).get()).exists, false);
+  assert.ok((await c.call('save_basics', { space_id: SPACE, answers: { board: { answer: 'in_place' } } })).error);
   await c.close();
 });
 
@@ -109,6 +110,24 @@ test('accepted, an assistant saves for it, and for no other space', async () => 
   assert.ok((await c.call('get_annual_data', { space_id: 'ct-space', year: 2025 })).error);
   assert.ok((await c.call('save_annual_data', { space_id: 'ct-space', year: 2025, answers: { membersEnd: { value: 1, source: 's' } } })).error);
   assert.equal((await admin.doc('space_metrics/ct-space~2025').get()).get('metrics').membersEnd, 640);
+  await c.close();
+});
+
+test('accepted, an assistant answers the basics, privately and for no other space', async () => {
+  const c = await connect('tn');
+  assert.equal((await c.call('get_basics', { space_id: SPACE })).basics.length, 12);
+  const r = await c.call('save_basics', { space_id: SPACE, answers: { board: { answer: 'in_place', our_way: 'City council oversight' }, money: { answer: 'planned' } } });
+  assert.deepEqual([r.saved.length, r.still_blank.length], [2, 10]);
+  assert.equal((await c.call('save_basics', { space_id: SPACE, answers: { money: { answer: 'in_place' } } })).needs_confirmation.length, 1);
+  assert.equal((await admin.doc(`space_basics/${SPACE}`).get()).get('answers').money.answer, 'planned');
+  assert.equal((await c.call('save_basics', { space_id: SPACE, answers: { money: { answer: 'in_place' } }, replace: ['money'] })).saved.length, 1);
+  assert.equal((await c.call('my_spaces')).spaces[0].basics_answered, 2);
+  assert.ok((await c.call('get_basics', { space_id: 'ct-space' })).error);
+  assert.ok((await c.call('save_basics', { space_id: 'ct-space', answers: { board: { answer: 'not_yet' } } })).error);
+  for (const db of [asker(), boss()]) {
+    await assertFails(getDoc(doc(db, 'space_basics', SPACE)));
+    await assertFails(setDoc(doc(db, 'space_basics', SPACE), { answers: {} }));
+  }
   await c.close();
 });
 

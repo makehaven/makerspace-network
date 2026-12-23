@@ -905,3 +905,9 @@ details.form-card > summary { cursor: pointer; }
 .terms dt { font-weight: 600; }
 .terms dd { margin: 0; color: var(--ink-2); }
 @media (max-width: 640px) { .terms > div { grid-template-columns: 1fr; } }
+
+/* The 12 basics */
+.basic { border: 0; border-top: 1px solid var(--line, #ddd); margin: 0; padding: 14px 0 10px; min-width: 0; }
+.basic legend { float: left; width: 100%; font-weight: 700; padding: 0 0 4px; }
+.basic legend + * { clear: both; }
+.basic p { margin: 0 0 8px; }

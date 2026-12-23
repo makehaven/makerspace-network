@@ -371,7 +371,7 @@ function AcceptControl({ space, asker, onAccepted }: {
       <button className="btn small" disabled={busy} onClick={async () => {
         if (!window.confirm(`Accept "${space.name}"? ${who} becomes its admin and can answer its annual data. Check first that this person works there.`)) return;
         setBusy(true); setErr(null);
-        try { await acceptSpace(s.user!.uid, space, asker, asker.person!); await onAccepted(`Accepted ${space.name}. Let ${asker.person!.name} know; the site doesn't email them.`); }
+        try { await acceptSpace(s.user!.uid, space, asker, asker.person!); await onAccepted(`Accepted ${space.name}. ${asker.person!.name} gets an email saying so.`); }
         catch (e) { setErr(e instanceof Error ? e.message : String(e)); }
         setBusy(false);
       }}>{busy ? 'Accepting…' : 'Accept'}</button>
