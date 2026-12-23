@@ -71,12 +71,13 @@ export function navigate(page: string, params: Record<string, string> = {}) {
   const region = q.get('region');
   const next = new URLSearchParams();
   if (region) next.set('region', region);
-  if (page !== 'directory') next.set('page', page);
+  if (page !== 'directory' && !peerGroup(page)) next.set('page', page);
   for (const [k, v] of Object.entries(params)) next.set(k, v);
   const qs = next.toString();
   // Always return to the site root — an achievement's permanent path must not
-  // become a base that other links hang off.
-  window.history.pushState({}, '', qs ? `/?${qs}` : '/');
+  // become a base that other links hang off. A group has its own short address.
+  const path = peerGroup(page) ? `/${page}` : '/';
+  window.history.pushState({}, '', qs ? `${path}?${qs}` : path);
   window.dispatchEvent(new PopStateEvent('popstate'));
   window.scrollTo(0, 0);
 }
@@ -87,10 +88,11 @@ export const href = (page: string, params: Record<string, string> = {}) => {
   const next = new URLSearchParams();
   const region = q.get('region');
   if (region) next.set('region', region);
-  if (page !== 'directory') next.set('page', page);
+  if (page !== 'directory' && !peerGroup(page)) next.set('page', page);
   for (const [k, v] of Object.entries(params)) next.set(k, v);
   const qs = next.toString();
-  return qs ? `/?${qs}` : '/';
+  const path = peerGroup(page) ? `/${page}` : '/';
+  return qs ? `${path}?${qs}` : path;
 };
 
 function Link({ page, params, children, className, label }: { page: string; params?: Record<string, string>; children: React.ReactNode; className?: string; label?: string }) {
@@ -101,7 +103,7 @@ function Link({ page, params, children, className, label }: { page: string; para
     || (page === 'makers' && here === 'maker')
     || (page === 'directory' && here === 'space')
     || (page === 'events' && here === 'event')
-    || (page === 'for-spaces' && (['people', 'groups', 'group', 'steward', 'event-admin'].includes(here) || !!peerGroup(here)));
+    || (page === 'for-spaces' && ['people', 'groups', 'group', 'steward', 'event-admin'].includes(here));
   return (
     <a
       href={href(page, params)}
@@ -166,6 +168,7 @@ export default function App() {
             {SHOW_MAKERS_DIRECTORY && <Link page="makers">Meet makers</Link>}
             <Link page="events">Events</Link>
             <Link page="for-spaces">For makerspaces</Link>
+            <Link page="large-makerspaces">Large makerspaces</Link>
             <AccountLink />
           </nav>
         </div>

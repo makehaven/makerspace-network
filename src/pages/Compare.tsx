@@ -1,7 +1,7 @@
 // What the network asks a makerspace for once a year, and what it gives back.
 // Open to anyone, with no sign-in: a director should know both before being
 // asked for an email address. Shown at /large-makerspaces, as that group's own
-// page; nothing else on the site links here yet.
+// page, and linked from the menu.
 
 import { CORE_FIELDS, METRIC_SECTIONS, ALL_FIELDS, reportingYear } from '../network/annualQuestions';
 import { MIN_PEERS, summarize, type Metrics } from '../network/compare';
