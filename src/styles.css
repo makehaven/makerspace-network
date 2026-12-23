@@ -868,3 +868,40 @@ details.form-card > summary { cursor: pointer; }
 .manage-links { font-size: 0.86rem; margin: 8px 0 0; }
 .space-signin { margin-top: 10px; }
 .space-signin .small-print { font-size: 0.8rem; margin: 4px 0 0; }
+
+/* ---------- comparing a space with its peers ---------- */
+.compare-page { padding-top: 26px; }
+.compare-page h2 { margin: 38px 0 10px; }
+.compare-page h2:first-child { margin-top: 0; }
+.compare-page ul { padding-left: 20px; }
+.compare-page li + li { margin-top: 8px; }
+.compare-page .hero .btn-row, .hero .btn-row { margin-bottom: 0; }
+.ask-steps { padding-left: 22px; margin: 0; }
+.more-questions { margin-top: 14px; }
+.more-questions summary { cursor: pointer; font-weight: 600; color: var(--accent); padding: 8px 0; }
+.compare h3 { margin: 22px 0 0; }
+.compare-key { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 14px 0 0; font-size: 0.9rem; color: var(--ink-2); }
+.compare-key span { display: inline-flex; align-items: center; gap: 7px; }
+.k-dot, .compare-strip .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 2px var(--paper); }
+.k-band { width: 22px; height: 8px; border-radius: 4px; background: color-mix(in srgb, var(--accent) 45%, var(--paper)); }
+.k-mid { width: 2px; height: 16px; background: var(--accent-2); }
+.compare-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 18px; padding: 14px 0; border-top: 1px solid var(--line); }
+.compare h3 + .compare-row { margin-top: 10px; }
+.compare-name span { display: block; font-size: 0.86rem; }
+.compare-you { text-align: right; font-variant-numeric: tabular-nums; }
+.compare-you strong { font-size: 1.12rem; }
+.compare-you .muted { display: block; font-size: 0.86rem; }
+.compare-strip { grid-column: 1 / -1; position: relative; height: 24px; margin: 6px 6px 0; }
+.compare-strip::before { content: ''; position: absolute; inset: 11px 0 auto; height: 2px; background: var(--line); }
+.compare-strip > span { position: absolute; top: 50%; }
+.compare-strip .band { height: 8px; border-radius: 4px; transform: translateY(-50%); background: color-mix(in srgb, var(--accent) 45%, var(--paper)); }
+.compare-strip .mid { width: 2px; height: 18px; transform: translate(-50%, -50%); background: var(--accent-2); }
+.compare-strip .dot { transform: translate(-50%, -50%); }
+.compare-range { grid-column: 1 / -1; margin: 0; font-size: 0.86rem; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+
+/* Definitions */
+.terms { margin: 0; }
+.terms > div { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 4px 24px; padding: 12px 0; border-top: 1px solid var(--line); }
+.terms dt { font-weight: 600; }
+.terms dd { margin: 0; color: var(--ink-2); }
+@media (max-width: 640px) { .terms > div { grid-template-columns: 1fr; } }

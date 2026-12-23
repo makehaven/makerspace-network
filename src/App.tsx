@@ -8,6 +8,8 @@ import About from './pages/About';
 import Achievements from './pages/Achievements';
 import Home from './pages/Home';
 import ForSpaces from './pages/ForSpaces';
+import Compare from './pages/Compare';
+import { peerGroup } from './peerGroups';
 import AchievementDetail from './pages/AchievementDetail';
 import { ACHIEVEMENTS } from './data';
 import FeedbackButton from './components/FeedbackButton';
@@ -34,6 +36,8 @@ type Route = { page: string; id?: string; achievement?: string; version?: number
 const ACHIEVEMENT_PATH = /^\/achievements\/([a-z0-9-]+)\/v(\d+)\/?$/;
 // Events get a short path too, because it goes on flyers and in other people's emails.
 const EVENT_PATH = /^\/events\/([a-z0-9-]+)\/?$/;
+// Said aloud on calls and pasted into emails, so each group has a short address.
+const GROUP_PATH = /^\/([a-z0-9-]+)\/?$/;
 const EVENT_ALIASES: Record<string, string> = { '/bonanza': 'maker-bonanza-2027', '/bonanza/': 'maker-bonanza-2027' };
 
 const parse = (): Route => {
@@ -41,6 +45,8 @@ const parse = (): Route => {
   if (m) return { page: 'achievement', achievement: m[1], version: Number(m[2]) };
   const ev = EVENT_ALIASES[window.location.pathname] ?? EVENT_PATH.exec(window.location.pathname)?.[1];
   if (ev) return { page: 'event', event: ev };
+  const pg = peerGroup(GROUP_PATH.exec(window.location.pathname)?.[1]);
+  if (pg) return { page: pg.id };
   const q = new URLSearchParams(window.location.search);
   return { page: q.get('page') ?? 'directory', id: q.get('space') ?? undefined, event: q.get('event') ?? undefined, maker: q.get('maker') ?? undefined };
 };
@@ -95,7 +101,7 @@ function Link({ page, params, children, className, label }: { page: string; para
     || (page === 'makers' && here === 'maker')
     || (page === 'directory' && here === 'space')
     || (page === 'events' && here === 'event')
-    || (page === 'for-spaces' && ['people', 'groups', 'group', 'steward', 'event-admin'].includes(here));
+    || (page === 'for-spaces' && (['people', 'groups', 'group', 'steward', 'event-admin'].includes(here) || !!peerGroup(here)));
   return (
     <a
       href={href(page, params)}
@@ -143,6 +149,7 @@ export default function App() {
     document.title =
       route.page === 'directory' && region
         ? `${region.name} Makerspaces — Makerspace Network`
+        : peerGroup(route.page) ? `${peerGroup(route.page)!.name} — Makerspace Network`
         : 'Makerspace Network';
   }, [route, region]);
 
@@ -158,7 +165,7 @@ export default function App() {
             <Link page="directory">Find a space</Link>
             {SHOW_MAKERS_DIRECTORY && <Link page="makers">Meet makers</Link>}
             <Link page="events">Events</Link>
-            <Link page="for-spaces">For organisers</Link>
+            <Link page="for-spaces">For makerspaces</Link>
             <AccountLink />
           </nav>
         </div>
@@ -168,6 +175,7 @@ export default function App() {
         {route.page === 'directory' && (region ? <Directory region={region} /> : <Home />)}
         {route.page === 'space' && route.id && <SpacePage id={route.id} />}
         {route.page === 'for-spaces' && <ForSpaces />}
+        {peerGroup(route.page) && <Compare group={peerGroup(route.page)} />}
         {route.page === 'standards' && <Standards />}
         {route.page === 'achievements' && <Achievements />}
         {route.page === 'achievement' && (() => {

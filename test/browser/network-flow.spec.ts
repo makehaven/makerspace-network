@@ -46,13 +46,13 @@ test('navigation and sign-in explain maker, organiser, invitation and event jour
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/?page=home');
   const nav = page.getByRole('navigation', { name: 'Main navigation' });
-  for (const name of ['Find a space', 'Events', 'For organisers', 'Sign in']) await expect(nav.getByRole('link', { name, exact: true })).toBeVisible();
+  for (const name of ['Find a space', 'Events', 'For makerspaces', 'Sign in']) await expect(nav.getByRole('link', { name, exact: true })).toBeVisible();
   await expect(page.getByText('Use any email address you check regularly.')).toBeVisible();
   await expect(page.getByLabel('Email address')).toHaveAttribute('autocomplete', 'email');
   await expect(page.getByText('Your network account is free.', { exact: false })).toBeVisible();
   await page.screenshot({ path: '/tmp/network-signin-mobile.png', fullPage: true });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
-  await nav.getByRole('link', { name: 'For organisers' }).click();
+  await nav.getByRole('link', { name: 'For makerspaces' }).click();
   await expect(page.getByRole('link', { name: 'Space and partner roster', exact: true })).toBeVisible();
   await page.goto('/?page=join');
   await expect(page.getByText('If your space or organisation gives you an email address,', { exact: false })).toBeVisible();
