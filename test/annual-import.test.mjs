@@ -2,7 +2,8 @@
 // Run: node --test test/annual-import.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { buildPrompt, parseReply } from '../functions/src/annualLogic.ts';
+import { buildPrompt, METRIC_SECTIONS, parseReply } from '../functions/src/annualLogic.ts';
+import { ALL_FIELDS } from '../src/network/annualQuestions.ts';
 
 const F = [
   { key: 'structure', label: 'Legal structure', kind: 'choice', choices: ['For-profit', 'Institution-based'], core: true },
@@ -54,4 +55,15 @@ test('refuses another year, a missing year and a reply with no answers', () => {
   assert.match(read({ membersEnd: 5 }, 2024), /2024/);
   assert.match(parseReply('{"answers":{"membersEnd":5}}', F, 2025), /which year/);
   assert.equal(typeof parseReply('Sorry, I need more information.', F, 2025), 'string');
+});
+
+test('the form asks what the public page says it asks', () => {
+  const asked = Object.fromEntries(METRIC_SECTIONS.flatMap((s) => s.fields).map((f) => [f.key, f]));
+  for (const p of ALL_FIELDS) {
+    const f = asked[p.key];
+    if (!f) continue; // on the page but not asked yet
+    assert.ok(f.label.startsWith(p.label), p.key);
+    assert.ok(f.hint?.startsWith(p.define), p.key);
+    assert.equal(!!f.core, !!p.core, p.key);
+  }
 });
