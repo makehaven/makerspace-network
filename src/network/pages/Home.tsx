@@ -92,12 +92,12 @@ export default function Home() {
 
       // Annual data each staffed space hasn't started for the last full year.
       const year = reportingYear();
-      const unanswered = await Promise.all(staffAt.filter((m) => spaceById(m.space_id)).map(async (m) => {
+      const unanswered = await Promise.all(staffAt.map(async (m) => {
         const got = await quiet(getSpaceMetrics(m.space_id, year), {} as object | null);
         return got ? null : m;
       }));
       for (const m of unanswered) {
-        if (m) list.push({ key: `annual-${m.space_id}`, text: `Answer ${year} annual data for ${spaceById(m.space_id)?.name}`, page: 'space-data', params: { space: m.space_id, tab: 'annual' } });
+        if (m) list.push({ key: `annual-${m.space_id}`, text: `Answer ${year} annual data for ${spaceById(m.space_id)?.name ?? nameOf.get(m.space_id) ?? 'your makerspace'}`, page: 'space-data', params: { space: m.space_id, tab: 'annual' } });
       }
 
       // A listing nobody at the space has looked over yet: it was filled in from public sources.
@@ -112,6 +112,12 @@ export default function Home() {
         const all = await quiet(listMembershipsVisibleTo({ uid, networkAdmin: !!s.stewardship?.network_admin, regionIds: s.stewardship?.region_ids ?? [], adminSpaceIds: adminAt }), [] as WithId<Membership>[]);
         const waiting = all.filter((m) => m.status === 'pending').length;
         if (waiting) list.push({ key: 'pending', text: `${waiting} ${waiting === 1 ? 'person is' : 'people are'} waiting for confirmation`, page: 'steward', params: { tab: 'people' } });
+      }
+
+      // Makerspaces people added themselves, waiting to be accepted.
+      if (s.stewardship?.network_admin) {
+        const n = index.filter((x) => x.proposed && x.kind !== 'partner').length;
+        if (n) list.push({ key: 'proposed', text: `${n} new ${n === 1 ? 'makerspace' : 'makerspaces'} to accept`, page: 'steward', params: { tab: 'spaces' } });
       }
 
       if (steward) {
@@ -147,7 +153,7 @@ export default function Home() {
   const spaceName = (m: Membership) => spaceById(m.space_id)?.name ?? names.get(m.space_id)
     ?? m.space_id.replace(/^(proposed|partner)-/, '').replace(/-/g, ' ');
   // Someone who runs a space signed in mostly to look after it, so it comes first.
-  const runs = (m: Membership) => m.status === 'active' && STAFF_ROLES.includes(m.role) && !!spaceById(m.space_id);
+  const runs = (m: Membership) => m.status === 'active' && STAFF_ROLES.includes(m.role);
   const nextStep = maker ? profileSteps(maker).find((x) => !x.done && x.key !== 'event') : null;
 
   if (s.status === 'signed_in' && next) return <div className="wrap" style={{ paddingTop: 40 }}><p>Taking you back…</p></div>;

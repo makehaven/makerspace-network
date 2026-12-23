@@ -199,7 +199,7 @@ function JoinForm({ presetSpaceId, onDone }: { presetSpaceId?: string; onDone: (
         ) : (
           <p>
             You're listed at <strong>{spaceName}</strong> as a contact, waiting for confirmation by{' '}
-            {outcome.reason === 'proposed' ? 'the network admin, who will also add the space to the directory'
+            {outcome.reason === 'proposed' ? "the network admin. Once your makerspace is accepted you become its admin, and can answer its numbers and connect an AI assistant"
               : outcome.reason === 'already_claimed' ? "the space's existing admin or the steward"
               : "the space's admin or the regional steward"}. You'll get meeting invitations once confirmed.
           </p>
@@ -266,7 +266,7 @@ function JoinForm({ presetSpaceId, onDone }: { presetSpaceId?: string; onDone: (
             </ul>
           )}
           <p className="muted" style={{ marginTop: 10 }}>
-            Not listed? The directory only covers Connecticut so far, but you can join from anywhere.{' '}
+            Not listed? The public directory only covers Connecticut so far, but a makerspace anywhere can join.{' '}
             <button type="button" className="linkish" onClick={() => setProposing(true)}>Add your space</button>
           </p>
           <p className="muted">
@@ -306,7 +306,7 @@ function JoinForm({ presetSpaceId, onDone }: { presetSpaceId?: string; onDone: (
           <p className="muted">
             {mode === 'partner'
               ? <>You'll be a pending partner until the network admin confirms the organisation and you.{' '}</>
-              : <>You'll be a pending contact until the network admin adds the space to the directory.{' '}</>}
+              : <>You'll be a pending contact until the network admin accepts your makerspace. Then you become its admin and can answer its numbers.{' '}</>}
             <button type="button" className="linkish" onClick={() => setProposing(false)}>{mode === 'partner' ? 'Pick a listed organisation instead' : 'Pick a listed space instead'}</button></p>
         </div>
       )}
@@ -522,7 +522,8 @@ function SpaceStatus({ spaceId }: { spaceId: string }) {
     });
   }, [spaceId, year]);
   const rows: [string, string, Record<string, string>, string | undefined][] = [
-    ['Public listing', 'What the directory says about you', { space: spaceId }, st?.listing],
+    // Only spaces in the directory have a public listing to look after.
+    ...(spaceById(spaceId) ? [['Public listing', 'What the directory says about you', { space: spaceId }, st?.listing] as [string, string, Record<string, string>, string | undefined]] : []),
     [`${year} annual data`, 'Members, square feet, staff, finances. Private; published only in totals', { space: spaceId, tab: 'annual' }, st?.annual],
     ['Standards self-assessment', 'For your own improvement; stays with your staff', { space: spaceId, tab: 'standards' }, st?.standards],
   ];
@@ -556,23 +557,26 @@ export function MembershipCard({ m, spaceName, compact = false }: { m: Membershi
         <StatusPill status={m.status} />
         {m.state && <span className="muted">{stateName(m.state)}</span>}
       </div>
-      {m.status === 'active' && STAFF_ROLES.includes(m.role) && spaceById(m.space_id) && (
+      {m.status === 'active' && STAFF_ROLES.includes(m.role) && (
         <div className="manage">
           <h4>Manage {spaceName}</h4>
           <SpaceStatus spaceId={m.space_id} />
           <p className="manage-links">
-            <PageLink page="space" params={{ space: m.space_id }}>See the public page</PageLink>
+            {spaceById(m.space_id)
+              ? <PageLink page="space" params={{ space: m.space_id }}>See the public page</PageLink>
+              : <PageLink page="assistant">Connect an AI assistant</PageLink>}
             {m.role === 'space_admin' && <>
               {' · '}<PageLink page="steward" params={{ tab: 'people' }}>People &amp; requests</PageLink>
               {' · '}<PageLink page="steward" params={{ tab: 'invitations' }}>Invite colleagues</PageLink>
             </>}
           </p>
-          <SpaceEvents spaceId={m.space_id} spaceName={spaceName} />
+          {spaceById(m.space_id) && <SpaceEvents spaceId={m.space_id} spaceName={spaceName} />}
         </div>
       )}
       {m.status === 'pending' && (
         <p className="muted">{m.role === 'partner'
           ? "Once a steward confirms you, you'll appear to other verified people and receive meeting invitations."
+          : m.space_id.startsWith('proposed-') ? 'The network admin is checking your makerspace. Once it is accepted you can answer its numbers and connect an AI assistant. Come back here to see; the site doesn\'t email you.'
           : "Once the space's admin or the steward confirms you, you'll appear to other verified people and receive meeting invitations."}</p>
       )}
 

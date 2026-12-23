@@ -6,6 +6,7 @@
 import { useEffect, useState } from 'react';
 import { appName } from '../../../functions/src/assistantShared';
 import { spaceById } from '../../data';
+import { listSpaceIndex } from '../db';
 import { useSession } from '../session';
 import { PageLink, SignIn } from './shared';
 
@@ -17,7 +18,13 @@ type Call = (body: Record<string, unknown>) => Promise<Reply>;
 
 export default function Assistant() {
   const s = useSession();
-  if (s.status === 'loading') return <div className="wrap" style={{ paddingTop: 40 }}><p>Loading…</p></div>;
+  // A space outside the directory's regions has its name only in the index.
+  const [names, setNames] = useState<Map<string, string> | null>(null);
+  useEffect(() => {
+    if (s.status !== 'signed_in') return;
+    listSpaceIndex().then((xs) => setNames(new Map(xs.filter((x) => x.kind !== 'partner').map((x) => [x.id, x.name])))).catch(() => setNames(new Map()));
+  }, [s.status]);
+  if (s.status === 'loading' || (s.status === 'signed_in' && !names)) return <div className="wrap" style={{ paddingTop: 40 }}><p>Loading…</p></div>;
   if (s.status === 'signed_out') return (
     <div className="wrap narrow" style={{ paddingTop: 30, paddingBottom: 50 }}>
       <SignIn context="organisation" why="Sign in to connect an AI assistant to your makerspace's annual data." />
@@ -25,7 +32,7 @@ export default function Assistant() {
   );
   // The same people who can fill in the form. The server checks again.
   const spaces = s.memberships.filter((m) => m.status === 'active' && (m.role === 'space_admin' || m.role === 'space_editor'))
-    .map((m) => ({ id: m.space_id, name: spaceById(m.space_id)?.name })).filter((x): x is { id: string; name: string } => !!x.name);
+    .map((m) => ({ id: m.space_id, name: spaceById(m.space_id)?.name ?? names?.get(m.space_id) })).filter((x): x is { id: string; name: string } => !!x.name);
   const call: Call = async (body) => {
     const res = await fetch('/api/assistant', {
       method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${await s.user!.getIdToken()}` }, body: JSON.stringify(body),

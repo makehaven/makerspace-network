@@ -34,7 +34,8 @@ const nothing = (): Pending => ({ keys: new Set(), caps: false, untracked: false
 /** Everything a save needs, including whose and which space's, so a stale closure cannot misfile it. */
 type Answers = { spaceId: string; uid: string; year: number; m: Record<string, MetricValue>; caps: string[]; untracked: string[]; estimated: string[] };
 
-export default function AnnualData({ spaceId, canEdit }: { spaceId: string; canEdit: boolean }) {
+/** `name` is for a space that isn't in the public directory. */
+export default function AnnualData({ spaceId, canEdit, name }: { spaceId: string; canEdit: boolean; name?: string }) {
   const s = useSession();
   const space = spaceById(spaceId);
   const [year, setYear] = useState(reportingYear());
@@ -174,8 +175,8 @@ export default function AnnualData({ spaceId, canEdit }: { spaceId: string; canE
   );
   const ask = (title: string, id = slug(title)) => {
     const link = `https://makerspace.network/?page=space-data&space=${spaceId}&tab=annual&section=${id}`;
-    const body = `Could you fill in the "${title}" part of our makerspace network data for ${year}? It takes a few minutes and saves as you go.\n\n${link}\n\nYou'll need to sign in with your ${space?.name ?? 'space'} email address. If it asks, join ${space?.name ?? 'our space'} as staff.\n\nThe figures are private to our staff and the network steward; the network only ever publishes totals across spaces.`;
-    return `mailto:?subject=${encodeURIComponent(`${space?.name ?? 'Our space'} — network data: ${title}`)}&body=${encodeURIComponent(body)}`;
+    const body = `Could you fill in the "${title}" part of our makerspace network data for ${year}? It takes a few minutes and saves as you go.\n\n${link}\n\n${space ? `You'll need to sign in with your ${space.name} email address. If it asks, join ${space.name} as staff.` : `You'll need an invitation first: I can send one from "Invite colleagues" on our space card.`}\n\nThe figures are private to our staff and the network steward; the network only ever publishes totals across spaces.`;
+    return `mailto:?subject=${encodeURIComponent(`${space?.name ?? name ?? 'Our space'} — network data: ${title}`)}&body=${encodeURIComponent(body)}`;
   };
 
   return (

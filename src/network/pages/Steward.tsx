@@ -8,7 +8,7 @@ import { REGIONS, SPACES, VOCAB, label, spaceById } from '../../data';
 import { listListingSubmissions, listingFromRecord, markListingMerged, upgradeListing, type ListingAnswers, type ListingSubmission } from '../spaceData';
 import {
   listMembershipsVisibleTo, listRoster, loadPeople, listSpaceIndex, setMembership, setSizeTier, syncSpaceIndex,
-  listStewardships, findPersonByEmail, grantStewardship, addPartnerOrg, addGroupMembers, listGroups, mergeOrganisation,
+  listStewardships, findPersonByEmail, grantStewardship, addPartnerOrg, addGroupMembers, listGroups, mergeOrganisation, acceptSpace,
 } from '../db';
 import { normalizeUrl, stateName, US_STATES, type Group, type Membership, type PartnerType, type Person, type SpaceIndex, type Stewardship, type SizeTier, type SpaceRole } from '../model';
 import { MakersReviewTab } from './MakerEdit';
@@ -278,6 +278,10 @@ function SpacesTab() {
                 <tr key={sp.id} className={n < 2 && !sp.proposed && sp.kind !== 'partner' ? 'warn-row' : ''}>
                   <td><strong>{sp.name}</strong>{sp.proposed && <span className="pill flag" style={{ marginLeft: 6 }}>proposed</span>}<br />
                       <span className="muted">{sp.city}{sp.website ? ` · ${sp.website.replace(/^https?:\/\//, '')}` : ''}</span>
+                      {sp.proposed && sp.kind !== 'partner' && s.stewardship?.network_admin && (
+                        <AcceptControl space={sp} asker={rows?.find((r) => r.space_id === sp.id && r.person_id === sp.proposed_by)}
+                                       onAccepted={async (msg) => { setMsg(msg); await reload(); }} />
+                      )}
                       {sp.proposed && s.stewardship?.network_admin && (
                         <MergeControl from={sp} options={list.filter((x) => !x.proposed && (x.kind ?? 'makerspace') === (sp.kind ?? 'makerspace'))}
                                       onMerged={async (msg) => { setMsg(msg); await reload(); }} />
@@ -349,6 +353,30 @@ function PartnerForm({ onAdded }: { onAdded: () => Promise<void> }) {
       {msg && <p className="muted">{msg}</p>}
       <div className="btn-row"><button className="btn">Add organisation</button></div>
     </form>
+  );
+}
+
+/** A makerspace someone added while joining, usually from outside the directory's regions. */
+function AcceptControl({ space, asker, onAccepted }: {
+  space: SpaceIndex & { id: string }; asker?: Row; onAccepted: (msg: string) => Promise<void>;
+}) {
+  const s = useSession();
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+  if (!asker?.person) return null;
+  const who = `${asker.person.name} (${asker.person.email})`;
+  return (
+    <div className="merge">
+      <span className="muted">Added by {who}</span>
+      <button className="btn small" disabled={busy} onClick={async () => {
+        if (!window.confirm(`Accept "${space.name}"? ${who} becomes its admin and can answer its annual data. Check first that this person works there.`)) return;
+        setBusy(true); setErr(null);
+        try { await acceptSpace(s.user!.uid, space, asker, asker.person!); await onAccepted(`Accepted ${space.name}. Let ${asker.person!.name} know; the site doesn't email them.`); }
+        catch (e) { setErr(e instanceof Error ? e.message : String(e)); }
+        setBusy(false);
+      }}>{busy ? 'Accepting…' : 'Accept'}</button>
+      {err && <span className="error">{err}</span>}
+    </div>
   );
 }
 

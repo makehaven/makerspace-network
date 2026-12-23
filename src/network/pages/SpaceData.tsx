@@ -7,6 +7,7 @@
 import { useEffect, useState } from 'react';
 import { useSession } from '../session';
 import { CAPABILITIES, CAPABILITY_DOMAINS, KEY_MACHINES, MAKING_AREAS, VOCAB, spaceById } from '../../data';
+import { getSpaceIndex } from '../db';
 import { STAFF_ROLES } from '../model';
 import { getListingSubmission, listingFromRecord, submitListing, upgradeListing, type ListingAnswers, type ListingSubmission } from '../spaceData';
 import { PageLink, SignIn } from './shared';
@@ -37,13 +38,24 @@ export default function SpaceData({ spaceId }: { spaceId?: string }) {
     s.refresh().finally(() => setFresh(true));
   }, [s.status, fresh]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  if (s.status === 'loading' || (s.status === 'signed_in' && !fresh)) return <div className="wrap" style={{ paddingTop: 40 }}><p>Loading…</p></div>;
+  // A member space outside the directory's regions: no public listing to edit,
+  // but it answers the annual data and the Standards like any other.
+  const listed = !!spaceId && !!spaceById(spaceId);
+  const [outside, setOutside] = useState<{ id: string; name: string } | null | undefined>(undefined);
+  useEffect(() => {
+    if (s.status !== 'signed_in' || !spaceId || listed) return;
+    getSpaceIndex(spaceId).then((x) => setOutside(x && x.kind !== 'partner' ? { id: spaceId, name: x.name } : null)).catch(() => setOutside(null));
+  }, [s.status, spaceId, listed]);
+  useEffect(() => { if (outside && tab === 'listing') show('annual'); }, [outside]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  if (s.status === 'loading' || (s.status === 'signed_in' && (!fresh || (!!spaceId && !listed && outside === undefined)))) return <div className="wrap" style={{ paddingTop: 40 }}><p>Loading…</p></div>;
   if (s.status === 'signed_out') return <div className="wrap narrow" style={{ paddingTop: 30 }}><SignIn context="organisation" /></div>;
 
-  const space = spaceId ? spaceById(spaceId) : undefined;
+  const record = spaceId ? spaceById(spaceId) : undefined;
+  const space = record ?? outside ?? undefined;
   const mine = s.memberships.find((m) => m.space_id === spaceId && m.status === 'active' && STAFF_ROLES.includes(m.role));
   const steward = !!s.stewardship && (s.stewardship.network_admin
-    || (!!space?.region_ids?.[0] && s.stewardship.region_ids.includes(space.region_ids[0])));
+    || (!!record?.region_ids?.[0] && s.stewardship.region_ids.includes(record.region_ids[0])));
   const here = s.memberships.find((m) => m.space_id === spaceId);
   // Where a colleague sent by "Ask a colleague" should come back to after joining.
   const q = new URLSearchParams(window.location.search);
@@ -84,12 +96,12 @@ export default function SpaceData({ spaceId }: { spaceId?: string }) {
         {space && (mine || steward) && (
           <>
             <div className="tabs" role="tablist">
-              <button role="tab" aria-selected={tab === 'listing'} className={tab === 'listing' ? 'on' : ''} onClick={() => show('listing')}>Public listing</button>
+              {listed && <button role="tab" aria-selected={tab === 'listing'} className={tab === 'listing' ? 'on' : ''} onClick={() => show('listing')}>Public listing</button>}
               <button role="tab" aria-selected={tab === 'annual'} className={tab === 'annual' ? 'on' : ''} onClick={() => show('annual')}>Annual data — members, sq ft, finances</button>
               <button role="tab" aria-selected={tab === 'standards'} className={tab === 'standards' ? 'on' : ''} onClick={() => show('standards')}>Standards self-assessment</button>
             </div>
-            {seen.has('listing') && <div role="tabpanel" hidden={tab !== 'listing'}><ListingForm spaceId={space.id} canEdit={!!mine} /></div>}
-            {seen.has('annual') && <div role="tabpanel" hidden={tab !== 'annual'}><AnnualData spaceId={space.id} canEdit={!!mine} /></div>}
+            {listed && seen.has('listing') && <div role="tabpanel" hidden={tab !== 'listing'}><ListingForm spaceId={space.id} canEdit={!!mine} /></div>}
+            {seen.has('annual') && <div role="tabpanel" hidden={tab !== 'annual'}><AnnualData spaceId={space.id} canEdit={!!mine} name={space.name} /></div>}
             {seen.has('standards') && <div role="tabpanel" hidden={tab !== 'standards'}>{mine
               ? <StandardsAssessment spaceId={space.id} canEdit />
               : <p className="notice">A space's self-assessment is private to its staff. Stewards only see a summary if the space shares one.</p>}</div>}

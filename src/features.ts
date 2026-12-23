@@ -6,7 +6,7 @@
 export const SHOW_MAKERS_DIRECTORY = false;
 
 /** Spaces outside the directory's regions can be added, answer the annual
- *  questions and compare. Needs firestore.rules and the join changes released
- *  first; until then the public pages take a name instead of sending a
- *  director into a form that cannot finish. */
-export const JOIN_FROM_ANYWHERE = false;
+ *  questions and connect an assistant, once a network admin accepts them. When
+ *  false, the public pages take a name instead of sending a director into the
+ *  join form. */
+export const JOIN_FROM_ANYWHERE = true;

@@ -292,6 +292,18 @@ export async function setMembership(actor: string, m: WithId<Membership>, person
   await audit(actor, 'membership_changed', { membership: m.id, ...patch });
 }
 
+/** Accept a makerspace someone added while joining: it becomes a full member
+ *  space and the person who added it becomes its admin. Claimed in the same
+ *  step, so a colleague with a matching email can't take the admin role first.
+ *  The space goes last: if anything before it fails, it still reads as waiting. */
+export async function acceptSpace(actor: string, space: SpaceIndex & { id: string }, m: WithId<Membership>, person: Person | null) {
+  // A free-mail or social address as the "website" must not let its users join by email domain.
+  const domain = space.domain && !isCommonEmailDomain(space.domain) && person?.email_domain === space.domain ? space.domain : null;
+  await setMembership(actor, m, person, space.name, { role: 'space_admin', status: 'active' });
+  await updateDoc(doc(db, 'spaces_index', space.id), { proposed: false, claimed: true, domain, updated_at: now() });
+  await audit(actor, 'space_accepted', { space_id: space.id, admin: m.person_id });
+}
+
 /** Merge a duplicate organisation (usually one someone proposed while joining)
  *  into the real one. Each person's membership is re-filed under the real
  *  organisation with the same role and status — a pending request stays
