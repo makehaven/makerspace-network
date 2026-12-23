@@ -269,3 +269,50 @@ test('the directory photo is a slideshow you can step through, and it stays put 
   await expect(show.locator('figcaption')).toHaveText('Welding at MakeHaven, New Haven');
   await expect(show.locator('.slide.on img')).toHaveAttribute('src', '/photos/makehaven-welding.webp');
 });
+
+test('an assistant reply is checked before it reaches the annual data form', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/test/browser/network-flow.html?view=annual-import');
+  await page.getByText('Paste answers from an AI assistant instead').click();
+  const paste = page.getByLabel("Paste the assistant's reply");
+  await paste.fill('{"year": 2024, "answers": {"membersEnd": 5}}');
+  await page.getByRole('button', { name: 'Check the answers' }).click();
+  await expect(page.getByRole('alert')).toContainText('2024');
+  await paste.fill('Here you go:\n```json\n{"year": 2025, "answers": {"membersEnd": {"value": 120}, "expenses": {"value": 500000, "source": "P&L 2025"}, "revEarned": {"value": 0.7}, "nope": 1}}\n```');
+  await page.getByRole('button', { name: 'Check the answers' }).click();
+  // An answer on file, and a doubtful one, wait for the person to tick them.
+  await expect(page.getByRole('checkbox', { name: /Active paying members/ })).not.toBeChecked();
+  await expect(page.getByText('Replaces your current answer: 100')).toBeVisible();
+  await expect(page.getByRole('checkbox', { name: /Earned income/ })).not.toBeChecked();
+  await expect(page.getByText('Source given: P&L 2025')).toBeVisible();
+  await expect(page.getByText(/“nope”/)).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  await page.screenshot({ path: test.info().outputPath('annual-import.png'), fullPage: true });
+  await page.getByRole('button', { name: 'Add 1 answer' }).click();
+  const sent = await page.evaluate(() => (window as any).__sent);
+  expect(sent.map((a: any) => [a.field.key, a.value])).toEqual([['expenses', 500000]]);
+  await expect(page.getByText('Added 1 answer to the form below.')).toBeVisible();
+});
+
+test('connecting an assistant says what it can do, and can be undone', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const url = '/test/browser/network-flow.html?view=assistant';
+  await page.goto(url);
+  await expect(page.getByText('https://makerspace.network/mcp')).toBeVisible();
+  await page.screenshot({ path: test.info().outputPath('assistant.png'), fullPage: true });
+  await page.getByRole('button', { name: 'Disconnect' }).click();
+  await expect(page.getByText('Nothing connected yet.')).toBeVisible();
+
+  const ask = (r: string) => page.goto(`${url}&client_id=x&state=s1&redirect_uri=${encodeURIComponent(r)}`);
+  await ask('https://claude.ai/api/mcp/auth_callback');
+  await expect(page.getByRole('heading', { name: 'Let Claude update your annual data?' })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  await page.screenshot({ path: test.info().outputPath('assistant-allow.png'), fullPage: true });
+  await page.getByRole('button', { name: "Don't allow" }).click();
+  expect(await page.evaluate(() => (window as any).__to)).toContain('error=access_denied');
+  await page.getByRole('button', { name: 'Allow', exact: true }).click();
+  await expect.poll(() => page.evaluate(() => (window as any).__to)).toContain('code=x');
+  await ask('https://evil.example/cb');
+  await expect(page.getByRole('alert')).toContainText('Nothing was shared');
+  await expect(page.getByRole('button', { name: 'Allow', exact: true })).toHaveCount(0);
+});

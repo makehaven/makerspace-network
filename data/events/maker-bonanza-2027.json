@@ -9,9 +9,9 @@
   ],
   "status": "draft",
   "region_id": "us-ct",
-  "date_label": "Friday, January 22, 2027",
-  "starts_at": "2027-01-22T14:00:00.000Z",
-  "ends_at": "2027-01-22T23:00:00.000Z",
+  "date_label": "Friday, March 5, 2027 (tentative)",
+  "starts_at": "2027-03-05T14:00:00.000Z",
+  "ends_at": "2027-03-05T23:00:00.000Z",
   "location": "ClimateHaven and MakeHaven, 770 Chapel Street, New Haven",
   "hosts": [
     {
@@ -52,7 +52,7 @@
       "id": "general",
       "name": "General admission",
       "description": "",
-      "price_cents": 6000,
+      "price_cents": 7500,
       "limit": null,
       "requires_code": false,
       "attestation": null
@@ -70,7 +70,7 @@
       "id": "member",
       "name": "Makerspace member",
       "description": "A third off for members of our partner makerspaces, with your space's code.",
-      "price_cents": 4000,
+      "price_cents": 5000,
       "limit": null,
       "requires_code": true,
       "attestation": null
@@ -131,7 +131,7 @@
     }
   ],
   "terms_version": "2026-11-18",
-  "terms": "Organisers. Maker Bonanza is led by Redwood Endeavors, Inc., a 501(c)(3) non-profit organization.\n\nTickets. Tickets are sold by MakeHaven, a partner makerspace, which handles the event's money. You can refund your own paid ticket from the link in your email until the end of January 4, 2027, when the catering count is set. After that there are no refunds, but you can transfer your ticket to someone else from the same link.\n\nYour information. Your name, email and registration answers are seen by the organisers, MakeHaven and Redwood Endeavors, and are used to run this event and to send you logistics about it. We share them with Redwood Endeavors for this event, and Redwood Endeavors may follow up with you about it. Anything beyond that is your choice, using the opt-ins on this form, which you can change at any time from the link in your email. Sponsors do not receive attendee contact details.\n\nPhotos. Photos from the event will be posted to social media and may be used to promote MakeHaven, Makerspace Network and future events. You may ask not to be photographed during the event, and you may ask in writing for material featuring your likeness to be removed.\n\nParticipation. You must be 18 or older. Sessions are discussion, light crafting and teaching; no heavy machinery is used. Any assistance is given on a best-effort basis with no guarantee on any work. MakeHaven can take no responsibility for damage to property or person. You are responsible for your own safety and actions, and you agree to follow all safety instructions and signage.\n\nConduct. Treat people with respect. Harassment, discrimination and threatening behaviour are not welcome, and organisers may ask anyone to leave, without a refund. Raise any concern with an organiser on the day, or by replying to your confirmation email.",
+  "terms": "Organisers. Maker Bonanza is led by Redwood Endeavors, Inc., a 501(c)(3) non-profit organization.\n\nTickets. Tickets are sold by MakeHaven, a partner makerspace, which handles the event's money. You can refund your own paid ticket from the link in your email until the end of February 15, 2027, when the catering count is set. After that there are no refunds, but you can transfer your ticket to someone else from the same link.\n\nYour information. Your name, email and registration answers are seen by the organisers, MakeHaven and Redwood Endeavors, and are used to run this event and to send you logistics about it. We share them with Redwood Endeavors for this event, and Redwood Endeavors may follow up with you about it. Anything beyond that is your choice, using the opt-ins on this form, which you can change at any time from the link in your email. Sponsors do not receive attendee contact details.\n\nPhotos. Photos from the event will be posted to social media and may be used to promote MakeHaven, Makerspace Network and future events. You may ask not to be photographed during the event, and you may ask in writing for material featuring your likeness to be removed.\n\nParticipation. You must be 18 or older. Sessions are discussion, light crafting and teaching; no heavy machinery is used. Any assistance is given on a best-effort basis with no guarantee on any work. MakeHaven can take no responsibility for damage to property or person. You are responsible for your own safety and actions, and you agree to follow all safety instructions and signage.\n\nConduct. Treat people with respect. Harassment, discrimination and threatening behaviour are not welcome, and organisers may ask anyone to leave, without a refund. Raise any concern with an organiser on the day, or by replying to your confirmation email.",
   "statement_descriptor": "MAKER BONANZA",
   "payment_host": "makehaven",
   "notify_email": "sponsorship@makehaven.org",
@@ -175,6 +175,10 @@
       "where": "J.R. Logan, 2026-11-05"
     },
     {
+      "what": "Date moved from January 22 to March 5, 2027, tentative; refund cutoff moved to February 15 to keep the same 18-day lead",
+      "where": "J.R. Logan, 2026-12-22"
+    },
+    {
       "what": "Times, 9am to 6pm Eastern (may be adjusted)",
       "where": "J.R. Logan, 2026-11-18"
     },
@@ -183,8 +187,8 @@
       "where": "climatehaven.tech social image, 2026-11-18; see public/sponsors/README.md"
     },
     {
-      "what": "Prices: general $60, partner members $40 (no cap; about 50 expected), scholarship $25 released in batches of 10",
-      "where": "J.R. Logan, 2026-11-18, after a break-even review against the brief's $8,150 budget and the board's $5,000 loss limit"
+      "what": "Prices: general $75, partner members $50 (no cap; about 50 expected), scholarship $25 released in batches of 10",
+      "where": "J.R. Logan, 2026-12-18, raised from $60 and $40 set 2026-11-18"
     },
     {
       "what": "Terms reviewed and approved as written",
@@ -200,5 +204,5 @@
     }
   ],
   "gaps": [],
-  "refund_until": "2027-01-05T05:00:00.000Z"
+  "refund_until": "2027-02-16T05:00:00.000Z"
 }

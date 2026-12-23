@@ -577,6 +577,15 @@ details.form-card > summary { cursor: pointer; }
 .annual-opts { display: flex; gap: 14px; align-items: center; margin-top: 6px; font-size: 0.85rem; color: var(--ink-3); }
 .annual-opts label { display: inline-flex; gap: 5px; align-items: center; cursor: pointer; }
 .annual .radios.compact { margin: 0; }
+.annual-import ol { padding-left: 22px; }
+.annual-import li { margin-bottom: 18px; }
+.annual-import textarea { width: 100%; }
+.annual-prompt { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 320px; overflow-y: auto; font-size: 0.84rem;
+  padding: 12px; border: 1px solid var(--line); border-radius: 8px; }
+.assistant-list { list-style: none; padding: 0; }
+.assistant-list li { display: flex; flex-wrap: wrap; gap: 4px 16px; justify-content: space-between; padding: 10px 0; border-top: 1px solid var(--line); }
+.annual-check { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-top: 1px solid var(--line); cursor: pointer; }
+.annual-check input { margin-top: 5px; flex: none; }
 @media (max-width: 640px) { .annual-row { grid-template-columns: 1fr; } }
 
 .merge { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 6px; font-size: 0.86rem; }

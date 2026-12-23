@@ -16,6 +16,8 @@ export default defineConfig({
           return `/makerspace-net/us-central1/${fn[p.split('/').pop() ?? '']}`;
         },
       },
+      // The assistant page (docs/ASSISTANTS.md).
+      '/api/assistant': { target: 'http://127.0.0.1:5101', changeOrigin: false, rewrite: (p) => `/makerspace-net/us-central1/assistant${p}` },
       '/api/events': {
         target: 'http://127.0.0.1:5101',
         changeOrigin: false,

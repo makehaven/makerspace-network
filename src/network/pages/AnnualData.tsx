@@ -15,7 +15,10 @@ import {
   METRIC_SECTIONS, REFERRAL_CAPABILITIES, getSpaceMetrics, reportingYear, saveSpaceMetricsPatch, suggestionsFor,
   type MetricField, type MetricValue, type Suggestion,
 } from '../spaceData';
+import type { ImportedAnswer } from '../../../functions/src/annualLogic';
+import AnnualImport from './AnnualImport';
 import NumberInput from './NumberInput';
+import { PageLink } from './shared';
 
 const ALL = METRIC_SECTIONS.flatMap((x) => x.fields);
 const CORE = ALL.filter((f) => f.core);
@@ -152,6 +155,18 @@ export default function AnnualData({ spaceId, canEdit }: { spaceId: string; canE
     setCapHint([]);
   };
 
+  /** Answers checked and chosen from an assistant's reply. */
+  const addImported = (answers: ImportedAnswer[]) => {
+    const keys = answers.map((a) => a.field.key);
+    const next = { ...m };
+    for (const a of answers) if (a.value === null) delete next[a.field.key]; else next[a.field.key] = a.value;
+    save({
+      m: next, keys,
+      untracked: [...untracked.filter((k) => !keys.includes(k)), ...answers.filter((a) => a.untracked).map((a) => a.field.key)],
+      estimated: [...estimated.filter((k) => !keys.includes(k)), ...answers.filter((a) => a.estimate).map((a) => a.field.key)],
+    });
+  };
+
   const row = (f: MetricField) => (
     <FieldRow key={f.key} f={f} v={m[f.key]} hint={m[f.key] === undefined ? hints[f.key] : undefined}
               untracked={untracked.includes(f.key)} estimated={estimated.includes(f.key)} canEdit={canEdit}
@@ -171,10 +186,13 @@ export default function AnnualData({ spaceId, canEdit }: { spaceId: string; canE
           member names. Your staff and the regional steward can see your answers. The network only
           publishes totals across spaces.
         </p>
+        {year > reportingYear() && (
+          <p className="notice">{year} isn't over. Enter figures to date, mark them as estimates, and update them after the year ends.</p>
+        )}
         <div className="inline-fields" style={{ alignItems: 'end' }}>
           <label className="field" style={{ maxWidth: 180 }}><span>Reporting year</span>
             <select value={year} onChange={(e) => setYear(Number(e.target.value))}>
-              {[0, 1, 2].map((i) => reportingYear() - i).map((y) => <option key={y} value={y}>{y}</option>)}
+              {[-1, 0, 1, 2].map((i) => reportingYear() - i).map((y) => <option key={y} value={y}>{y}{y > reportingYear() ? ' so far' : ''}</option>)}
             </select></label>
           <p style={{ margin: '0 0 12px' }}>
             <strong>Start here: {CORE.filter(answered).length} of {CORE.length}</strong>
@@ -194,6 +212,16 @@ export default function AnnualData({ spaceId, canEdit }: { spaceId: string; canE
           </div>
         )}
       </div>
+
+      {canEdit && (
+        <div className="card form-card">
+          <h3>Skip the typing</h3>
+          <p>Connect Claude, ChatGPT or another AI assistant, and it can fill these in from your own records and keep them up to date.</p>
+          <PageLink className="btn small" page="assistant">Connect an assistant</PageLink>
+        </div>
+      )}
+
+      {canEdit && <AnnualImport key={`${spaceId}~${year}`} year={year} current={m} untracked={untracked} show={show} onAdd={addImported} />}
 
       <section className="card form-card" id="core">
         <div className="sec-head">

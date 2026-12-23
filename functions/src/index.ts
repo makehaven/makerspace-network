@@ -187,3 +187,4 @@ export { groupMailer, groupInbound, groupUnsubscribe } from './groups';
 export { eventRegister, eventManage, eventMine, eventInterest, eventSponsor, eventStripeWebhook, eventRegistrationChanged, eventSponsorChanged, eventChanged, eventPartnerChanged } from './events';
 export { makerCreated, makerDeleted, makerWorkChanged } from './makers';
 export { ssoProviders, ssoExchange, ssoUnlink } from './spaceSignIn';
+export { assistant } from './assistant';

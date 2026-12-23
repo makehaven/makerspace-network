@@ -157,6 +157,55 @@
           }
         },
         {
+          "source": "/mcp",
+          "function": {
+            "functionId": "assistant",
+            "region": "us-central1"
+          }
+        },
+        {
+          "source": "/oauth/**",
+          "function": {
+            "functionId": "assistant",
+            "region": "us-central1"
+          }
+        },
+        {
+          "source": "/api/assistant",
+          "function": {
+            "functionId": "assistant",
+            "region": "us-central1"
+          }
+        },
+        {
+          "source": "/.well-known/oauth-protected-resource",
+          "function": {
+            "functionId": "assistant",
+            "region": "us-central1"
+          }
+        },
+        {
+          "source": "/.well-known/oauth-protected-resource/**",
+          "function": {
+            "functionId": "assistant",
+            "region": "us-central1"
+          }
+        },
+        {
+          "source": "/.well-known/oauth-authorization-server",
+          "function": {
+            "functionId": "assistant",
+            "region": "us-central1"
+          }
+        },
+        {
+          "source": "/.well-known/oauth-authorization-server/**",
+          "function": {
+            "functionId": "assistant",
+            "region": "us-central1"
+          }
+        },
+        {
           "source": "**",
           "destination": "/index.html"
         }
