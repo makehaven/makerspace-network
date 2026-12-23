@@ -1,6 +1,7 @@
 import { REGIONS, spacesIn, regionHref } from '../data';
 import { href } from '../App';
 import WorkshopPhoto from '../components/WorkshopPhoto';
+import GroupList from '../components/GroupList';
 import { openFeedback } from '../components/FeedbackButton';
 import { SHOW_MAKERS_DIRECTORY } from '../features';
 
@@ -26,6 +27,11 @@ export default function Home() {
         <div><h3>{r.name}</h3><span>{spacesIn(r).length} spaces</span></div><span className="region-arrow" aria-hidden="true">→</span>
       </a>)}</div>
       <p className="region-invite"><button type="button" className="linkish" onClick={() => openFeedback('I would like to add my region: ')}>Ask to add your region</button></p>
+    </section>
+
+    <section className="region-section wrap" id="groups" aria-labelledby="groups-title">
+      <div className="section-heading"><h2 id="groups-title">Browse by group</h2></div>
+      <GroupList />
     </section>
 
     <section className="workshop-stories wrap" aria-labelledby="workshop-title">

@@ -46,7 +46,7 @@ test('navigation and sign-in explain maker, organiser, invitation and event jour
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/?page=home');
   const nav = page.getByRole('navigation', { name: 'Main navigation' });
-  for (const name of ['Find a space', 'Events', 'For makerspaces', 'Large makerspaces', 'Sign in']) await expect(nav.getByRole('link', { name, exact: true })).toBeVisible();
+  for (const name of ['Find a space', 'Events', 'For makerspaces', 'Groups', 'Sign in']) await expect(nav.getByRole('link', { name, exact: true })).toBeVisible();
   await expect(page.getByText('Use any email address you check regularly.')).toBeVisible();
   await expect(page.getByLabel('Email address')).toHaveAttribute('autocomplete', 'email');
   await expect(page.getByText('Your network account is free.', { exact: false })).toBeVisible();
@@ -54,12 +54,22 @@ test('navigation and sign-in explain maker, organiser, invitation and event jour
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
   await nav.getByRole('link', { name: 'For makerspaces' }).click();
   await expect(page.getByRole('link', { name: 'Space and partner roster', exact: true })).toBeVisible();
-  await nav.getByRole('link', { name: 'Large makerspaces' }).click();
+  await nav.getByRole('link', { name: 'Groups', exact: true }).click();
+  await expect(page).toHaveURL(/\/groups$/);
+  await expect(page).toHaveTitle(/^Groups/);
+  await page.getByRole('main').getByRole('link', { name: /Large makerspaces/ }).click();
   await expect(page).toHaveURL(/\/large-makerspaces$/);
   await expect(page.getByRole('heading', { name: 'See how your makerspace compares' })).toBeVisible();
-  await expect(nav.locator('[aria-current=page]')).toHaveText('Large makerspaces');
+  await expect(nav.locator('[aria-current=page]')).toHaveText('Groups');
   await nav.getByRole('link', { name: 'Events' }).click();
   await expect(page).toHaveURL(/\/\?page=events$/);
+  await page.goto('/');
+  await page.getByRole('region', { name: 'Browse by group' }).getByRole('link', { name: /Large makerspaces/ }).click();
+  await expect(page).toHaveURL(/\/large-makerspaces$/);
+  // The members' mailing lists keep their own address.
+  await page.goto('/?page=groups');
+  await expect(page.getByRole('heading', { name: 'Groups', exact: true })).toBeVisible();
+  await expect(page.getByText('Mailing lists with an archive.', { exact: false })).toBeVisible();
   await page.goto('/?page=join');
   await expect(page.getByText('If your space or organisation gives you an email address,', { exact: false })).toBeVisible();
   await page.goto('/?page=join&invite=fixture');

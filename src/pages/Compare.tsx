@@ -1,7 +1,7 @@
 // What the network asks a makerspace for once a year, and what it gives back.
 // Open to anyone, with no sign-in: a director should know both before being
 // asked for an email address. Shown at /large-makerspaces, as that group's own
-// page, and linked from the menu.
+// page, and linked from the home page and /groups.
 
 import { CORE_FIELDS, METRIC_SECTIONS, ALL_FIELDS, reportingYear } from '../network/annualQuestions';
 import { MIN_PEERS, summarize, type Metrics } from '../network/compare';
@@ -39,7 +39,7 @@ export default function Compare({ group }: { group?: PeerGroup }) {
           <h1>See how your makerspace compares</h1>
           <p className="lede">
             Answer {CORE_FIELDS.length} questions about your year. See your members, staff, space and budget
-            beside {group ? 'other large makerspaces' : 'makerspaces like yours'}. It's free.
+            beside {group ? group.peers : 'makerspaces like yours'}. It's free.
           </p>
           <div className="btn-row">{join}<a className="btn ghost" href="#questions">Read the questions</a></div>
         </div>
