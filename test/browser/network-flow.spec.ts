@@ -321,7 +321,7 @@ test('connecting an assistant says what it can do, and can be undone', async ({ 
 
   const ask = (r: string) => page.goto(`${url}&client_id=x&state=s1&redirect_uri=${encodeURIComponent(r)}`);
   await ask('https://claude.ai/api/mcp/auth_callback');
-  await expect(page.getByRole('heading', { name: 'Let Claude update your annual data?' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: "Let Claude work on your makerspace's answers?" })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await page.screenshot({ path: test.info().outputPath('assistant-allow.png'), fullPage: true });
   await page.getByRole('button', { name: "Don't allow" }).click();

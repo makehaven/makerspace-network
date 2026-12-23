@@ -10,6 +10,7 @@ import {
   joinSpace, updateProfile, updateRosterSettings, bootstrapNetworkAdmin, getSpaceIndex, listSpaceIndex, type JoinOutcome,
 } from '../db';
 import { can } from '../capabilities';
+import { PRIVACY_LINE } from '../compare';
 import { PendingInvitations } from './Invitations';
 import { METRIC_SECTIONS, getListingSubmission, getSpaceMetrics, reportingYear } from '../spaceData';
 import { getAssessment } from '../standardsData';
@@ -409,7 +410,7 @@ function StaffNext({ spaceId, onDone }: { spaceId: string; onDone: () => void })
   ) : (
     <>
       <h3>Next: tell the network about your space</h3>
-      <p>Start with the network's annual data — members, square feet, staff, finances. It saves as you go, is private to your space and the steward, and is only ever published in totals. The public listing and the Standards self-assessment are there too, whenever you're ready.</p>
+      <p>Start with the network's annual data — members, square feet, staff, finances. It saves as you go, and only your staff and the network's stewards see your answers. {PRIVACY_LINE} The public listing and the Standards self-assessment are there too, whenever you're ready.</p>
       <div className="btn-row">
         <PageLink className="btn" page="space-data" params={dest}>Answer now</PageLink>
         <button className="btn ghost" onClick={onDone}>Later</button>
@@ -525,7 +526,7 @@ function SpaceStatus({ spaceId }: { spaceId: string }) {
   const rows: [string, string, Record<string, string>, string | undefined][] = [
     // Only spaces in the directory have a public listing to look after.
     ...(spaceById(spaceId) ? [['Public listing', 'What the directory says about you', { space: spaceId }, st?.listing] as [string, string, Record<string, string>, string | undefined]] : []),
-    [`${year} annual data`, 'Members, square feet, staff, finances. Private; published only in totals', { space: spaceId, tab: 'annual' }, st?.annual],
+    [`${year} annual data`, 'Members, square feet, staff, finances. Private; others see only rounded middle figures', { space: spaceId, tab: 'annual' }, st?.annual],
     ['Standards self-assessment', 'For your own improvement; stays with your staff', { space: spaceId, tab: 'standards' }, st?.standards],
   ];
   return (

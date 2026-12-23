@@ -11,6 +11,9 @@ import type { MetricKind, MetricValue } from './annualQuestions';
 
 export type Metrics = Record<string, MetricValue>;
 export const MIN_PEERS = 5;
+/** What anyone outside a space and its stewards can learn from its answers. One
+ *  wording for every page that says so; it must match summarize() below. */
+export const PRIVACY_LINE = `Everyone else sees only the group's middle figures, rounded, and only when at least ${MIN_PEERS} spaces have answered. Your name never appears beside a figure unless your space agrees to it first.`;
 
 export interface Measure {
   key: string; label: string; kind: MetricKind; group: 'How it runs' | 'Size';

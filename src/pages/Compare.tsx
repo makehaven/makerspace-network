@@ -3,9 +3,11 @@
 // asked for an email address. Shown at /large-makerspaces, as that group's own
 // page, and linked from the home page and /groups.
 
+import { Suspense, lazy } from 'react';
 import { CORE_FIELDS, METRIC_SECTIONS, ALL_FIELDS, reportingYear } from '../network/annualQuestions';
-import { MIN_PEERS, summarize, type Metrics } from '../network/compare';
+import { MIN_PEERS, PRIVACY_LINE, summarize, type Metrics } from '../network/compare';
 import CompareRows from '../components/CompareRows';
+import { useHint } from '../authHint';
 import { openFeedback } from '../components/FeedbackButton';
 import { href, navigate } from '../App';
 import { JOIN_FROM_ANYWHERE } from '../features';
@@ -21,6 +23,9 @@ export const MADE_UP_PEERS: Metrics[] = [
 ];
 export const MADE_UP_SPACE: Metrics = row(620, 300, 1010000, 20000, 6, 8, 64);
 
+// The list of people needs Firebase, so it loads only for someone signed in.
+const GroupHome = lazy(() => import('../network/GroupHome'));
+
 const go = (page: string, params?: Record<string, string>) => (e: React.MouseEvent) => {
   if (e.metaKey || e.ctrlKey || e.shiftKey) return;
   e.preventDefault(); navigate(page, params);
@@ -28,12 +33,15 @@ const go = (page: string, params?: Record<string, string>) => (e: React.MouseEve
 
 export default function Compare({ group }: { group?: PeerGroup }) {
   const year = reportingYear();
+  const { who } = useHint();
   const join = JOIN_FROM_ANYWHERE
     ? <a className="btn" href={href('join')} onClick={go('join')}>Add your makerspace</a>
     : <button type="button" className="btn" onClick={() => openFeedback('Please tell me when my makerspace can add its numbers. We are (name, city and state): ', true)}>Tell me when I can add mine</button>;
-  return (
+  // Someone in the group gets its people first and this explanation on a second
+  // tab, without the parts that introduce the group to a stranger.
+  const page = (inGroup: boolean) => (
     <>
-      <section className="hero">
+      {!inGroup && <section className="hero">
         <div className="wrap narrow">
           <p className="eyebrow">{group ? group.name : 'For makerspaces'}</p>
           <h1>See how your makerspace compares</h1>
@@ -42,10 +50,11 @@ export default function Compare({ group }: { group?: PeerGroup }) {
             beside {group ? group.peers : 'makerspaces like yours'}. It's free.
           </p>
           <div className="btn-row">{join}<a className="btn ghost" href="#questions">Read the questions</a></div>
+          {group && !who && <p>Already in the group? <a href={href('home')} onClick={go('home')}>Sign in</a>, then come back here to see who else is in it.</p>}
         </div>
-      </section>
+      </section>}
 
-      <div className="wrap narrow compare-page">
+      <div className={inGroup ? 'compare-page' : 'wrap narrow compare-page'}>
         <h2>How it works</h2>
         <ol className="ask-steps">
           <li><strong>Add your makerspace.</strong> Sign in with your work email and give its name, city and website. A person checks each new space.</li>
@@ -62,11 +71,11 @@ export default function Compare({ group }: { group?: PeerGroup }) {
         <ul>
           <li><strong>Your own staff</strong> see and edit your answers.</li>
           <li><strong>The network's stewards</strong> can see them, to help and to check for slips.</li>
-          <li><strong>Everyone else</strong> sees only the group's middle figures, rounded, and only when at least {MIN_PEERS} spaces have answered. Your name never appears beside a figure unless your space agrees to it first.</li>
+          <li><strong>Everyone else</strong>{PRIVACY_LINE.replace('Everyone else', '')}</li>
         </ul>
         <p>We ask about the organization, never about a member by name.</p>
 
-        {group && (
+        {group && !inGroup && (
           <>
             <h2 id="group">About the group</h2>
             <p>This group is for {group.who}. {group.meets} Conversation between calls is on the group's email list.</p>
@@ -94,5 +103,11 @@ export default function Compare({ group }: { group?: PeerGroup }) {
         </div>
       </div>
     </>
+  );
+  if (!group || !who) return page(false);
+  return (
+    <Suspense fallback={<div className="wrap" style={{ paddingTop: 40 }}><p role="status">Loading…</p></div>}>
+      <GroupHome group={group} outside={page(false)} compare={page(true)} />
+    </Suspense>
   );
 }

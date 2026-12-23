@@ -339,6 +339,22 @@ export async function mergeOrganisation(actor: string, fromId: string, toId: str
   return moved;
 }
 
+/** A network admin adds a makerspace nobody has asked for yet, so that someone
+ *  there can be invited. Unclaimed until the person accepts as its admin. */
+export async function addSpaceToInvite(actor: string, p: { name: string; website: string | null; city: string | null; state: string }, region_id: string | null) {
+  const slug = p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
+  const id = `proposed-${slug}-${p.state.toLowerCase()}`;
+  if (await getSpaceIndex(id)) throw new Error(`${p.name} is already on the site. Search for it by name, or accept it on the Steward page if it is still waiting.`);
+  const domain = p.website ? domainOfUrl(p.website) : null;
+  const space: SpaceIndex = {
+    name: p.name.trim(), kind: 'makerspace', partner_type: null, domain: domain && !isCommonEmailDomain(domain) ? domain : null,
+    state: p.state, region_id, size_tier: null, proposed: false, proposed_by: actor, website: p.website, city: p.city, claimed: false, updated_at: now(),
+  };
+  await setDoc(doc(db, 'spaces_index', id), space);
+  await audit(actor, 'space_added', { space_id: id });
+  return { id, ...space };
+}
+
 export async function setSizeTier(spaceId: string, tier: SizeTier | null) {
   await updateDoc(doc(db, 'spaces_index', spaceId), { size_tier: tier, updated_at: now() });
 }
@@ -530,9 +546,10 @@ export async function myInvitations(email: string): Promise<WithId<Invitation>[]
 }
 
 export async function updateInvitation(actor: { uid: string; name: string }, inv: WithId<Invitation>,
-  patch: { status?: 'pending' | 'revoked'; requestEmail?: boolean; renew?: boolean }) {
+  patch: { status?: 'pending' | 'revoked'; requestEmail?: boolean; renew?: boolean; details?: Partial<Pick<Invitation, 'name' | 'role' | 'note' | 'group_ids'>> }) {
   const t = now();
   await updateDoc(doc(db, 'invitations', inv.id), {
+    ...patch.details,
     ...(patch.status ? { status: patch.status } : {}),
     ...(patch.requestEmail ? { email_requested_at: t } : {}),
     ...(patch.renew ? { expires_at: Timestamp.fromMillis(Date.now() + INVITATION_DAYS * 864e5) } : {}),

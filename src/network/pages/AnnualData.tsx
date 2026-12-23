@@ -17,6 +17,7 @@ import {
 } from '../spaceData';
 import type { ImportedAnswer } from '../../../functions/src/annualLogic';
 import AnnualImport from './AnnualImport';
+import { PRIVACY_LINE } from '../compare';
 import NumberInput from './NumberInput';
 import { PageLink } from './shared';
 
@@ -175,7 +176,7 @@ export default function AnnualData({ spaceId, canEdit, name }: { spaceId: string
   );
   const ask = (title: string, id = slug(title)) => {
     const link = `https://makerspace.network/?page=space-data&space=${spaceId}&tab=annual&section=${id}`;
-    const body = `Could you fill in the "${title}" part of our makerspace network data for ${year}? It takes a few minutes and saves as you go.\n\n${link}\n\n${space ? `You'll need to sign in with your ${space.name} email address. If it asks, join ${space.name} as staff.` : `You'll need an invitation first: I can send one from "Invite colleagues" on our space card.`}\n\nThe figures are private to our staff and the network steward; the network only ever publishes totals across spaces.`;
+    const body = `Could you fill in the "${title}" part of our makerspace network data for ${year}? It takes a few minutes and saves as you go.\n\n${link}\n\n${space ? `You'll need to sign in with your ${space.name} email address. If it asks, join ${space.name} as staff.` : `You'll need an invitation first: I can send one from "Invite colleagues" on our space card.`}\n\nOnly our staff and the network stewards see our answers. ${PRIVACY_LINE}`;
     return `mailto:?subject=${encodeURIComponent(`${space?.name ?? name ?? 'Our space'} — network data: ${title}`)}&body=${encodeURIComponent(body)}`;
   };
 
@@ -184,8 +185,7 @@ export default function AnnualData({ spaceId, canEdit, name }: { spaceId: string
       <div className="card form-card">
         <p className="muted" style={{ marginTop: 0 }}>
           Annual figures for the calendar year, due January 31. Only organisation-level numbers; no
-          member names. Your staff and the regional steward can see your answers. The network only
-          publishes totals across spaces.
+          member names. Your staff and the regional steward can see your answers. {PRIVACY_LINE}
         </p>
         {year > reportingYear() && (
           <p className="notice">{year} isn't over. Enter figures to date, mark them as estimates, and update them after the year ends.</p>

@@ -10,11 +10,14 @@ export default function ForSpaces() {
       <section className="hero">
         <div className="wrap narrow">
           <p className="eyebrow">For organisers</p>
-          <h1>Update your space's listing</h1>
+          <h1>Add or update your makerspace</h1>
           <p className="lede">
-            We filled in each listing from public sources. If you run one of these spaces,
-            claim your listing and keep it up to date.
+            Any makerspace in the country can join. It's free.
           </p>
+          <div className="btn-row">
+            <a className="btn" href={href('join')} onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); navigate('join'); }}>Add your makerspace</a>
+            <a className="btn ghost" href="#claim">Update a listing</a>
+          </div>
         </div>
       </section>
 
@@ -29,9 +32,10 @@ export default function ForSpaces() {
           </div>
           {SHOW_MAKERS_DIRECTORY && <p>Looking for someone to make things with? <a href={href('makers')}>Meet makers in the public directory</a>.</p>}
         </section>
-        <h2>Claim your listing</h2>
+        <h2 id="claim">Claim your listing</h2>
         <p>
-          Sign in and choose your space. If your email address matches your space's website,
+          We filled in each listing from public sources. If you run one of these spaces, claim it and keep it
+          up to date. Sign in and choose your space. If your email address matches your space's website,
           you can edit the listing straight away. Otherwise the region steward confirms you first.
         </p>
         <div className="btn-row">
@@ -78,10 +82,11 @@ export default function ForSpaces() {
           The steward reviews changes before they appear in the directory.
         </p>
 
-        <h2>Add a space that is missing</h2>
+        <h2>If your makerspace isn't listed</h2>
         <p>
-          <button type="button" className="linkish" onClick={() => openFeedback('Please add this space (name and website): ')}>Tell us</button>{' '}
-          the space's name and website and we will add it.
+          <a href={href('join')} onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); navigate('join'); }}>Add your makerspace</a>.
+          A person checks each new one. If you know of a space that is missing but don't run it,{' '}
+          <button type="button" className="linkish" onClick={() => openFeedback('Please add this space (name and website): ')}>tell us its name and website</button>.
         </p>
 
         <h2>Standards self-assessment</h2>
