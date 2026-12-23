@@ -297,7 +297,7 @@ test('an assistant reply is checked before it reaches the annual data form', asy
   await paste.fill('Here you go:\n```json\n{"year": 2025, "answers": {"membersEnd": {"value": 120}, "expenses": {"value": 500000, "source": "P&L 2025"}, "revEarned": {"value": 0.7}, "nope": 1}}\n```');
   await page.getByRole('button', { name: 'Check the answers' }).click();
   // An answer on file, and a doubtful one, wait for the person to tick them.
-  await expect(page.getByRole('checkbox', { name: /Active paying members/ })).not.toBeChecked();
+  await expect(page.getByRole('checkbox', { name: /Paying members on December 31/ })).not.toBeChecked();
   await expect(page.getByText('Replaces your current answer: 100')).toBeVisible();
   await expect(page.getByRole('checkbox', { name: /Earned income/ })).not.toBeChecked();
   await expect(page.getByText('Source given: P&L 2025')).toBeVisible();

@@ -47,6 +47,8 @@ export const METRIC_SECTIONS: MetricSection[] = [
       define: 'People on payroll on December 31 who usually work 30 hours a week or more. In a library or university, count only people assigned to the makerspace.', find: 'payroll' },
     { key: 'staffPT', label: 'Employees, part-time', kind: 'number', core: true,
       define: 'People on payroll on December 31 who usually work under 30 hours a week.', find: 'payroll' },
+    { key: 'staffTemp', label: 'Seasonal or temporary employees', kind: 'number',
+      define: 'People on payroll at some point in the year but not on December 31, hired for a season or a fixed time, such as summer program staff. Leave out regular employees who left, and contractors.', find: 'payroll' },
     { key: 'instructors', label: 'Instructors', kind: 'number', core: true,
       define: 'People paid to teach at least one class during the year, however they were paid. Don’t count employees already counted above.', find: 'class schedule, 1099 list or accounts payable' },
     { key: 'contractors', label: 'Other contractors', kind: 'number',
@@ -81,6 +83,8 @@ export const METRIC_SECTIONS: MetricSection[] = [
   { title: 'Membership and engagement', fields: [
     { key: 'membersEnd', label: 'Paying members on December 31', kind: 'number', core: true,
       define: 'People whose membership was current on December 31 and paid for by them or a sponsor. Count each person on a family plan. Include reduced-price members; leave out paused and free ones.', find: 'membership system, as of December 31' },
+    { key: 'membersFree', label: 'Members with free membership', kind: 'number',
+      define: 'People with a current membership on December 31 that nobody pays for, such as volunteers, staff or partners. Don’t count them as paying members too. Leave out people who pay nothing because of financial need; they go under need-based reduced dues. Volunteers here are also in the volunteer count, so don’t add the two together.', find: 'membership system, as of December 31' },
     { key: 'membersNew', label: 'New members who joined during the year', kind: 'number', core: true,
       define: 'People who started a paid membership during the year, even if they left before it ended. Count each person once. Someone coming back from a pause is not new.', find: 'membership system' },
     { key: 'uniqueUsers', label: 'Different people who used the space (during year)', kind: 'number',
