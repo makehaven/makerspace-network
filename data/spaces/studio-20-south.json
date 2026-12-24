@@ -23,6 +23,12 @@
       "url": "https://westhartford.librarymarket.com/events/feed/ical?program_types%5B162%5D=162",
       "retrieved": "2026-11-18",
       "note": "Public events feed: West Hartford Libraries calendar, program type 'Studio 20 South'. Read nightly for the Events listing (Community Calendar, ct-makerspaces)."
+    },
+    {
+      "system": "space_website",
+      "url": "https://www.westhartfordlibrary.org/services/studio-20-south/",
+      "retrieved": "2026-12-24",
+      "note": "Read for the tool profile (data/tools/studio-20-south.json); each tool names its own page. Adds capabilities: three_d_printing_fdm, vinyl_cutting, audio_recording, video_production."
     }
   ],
   "verification": {
@@ -32,17 +38,24 @@
       "everything except the name, the host library and the town — this record comes from a single radio piece and has not been checked against the library",
       "street address",
       "coordinates",
-      "website",
       "email",
       "phone",
       "access_model",
       "membership_models",
       "monthly_cost_usd",
-      "minor_policy",
-      "capabilities"
+      "minor_policy"
     ]
   },
   "endpoints": {
     "ical": "https://westhartford.librarymarket.com/events/feed/ical?program_types%5B162%5D=162"
+  },
+  "capabilities": [
+    "three_d_printing_fdm",
+    "vinyl_cutting",
+    "audio_recording",
+    "video_production"
+  ],
+  "contact": {
+    "website": "https://www.westhartfordlibrary.org/services/studio-20-south/"
   }
 }

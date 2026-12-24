@@ -48,6 +48,16 @@ test('printers: any way up, in millimetres', () => {
   assert.equal(check(mf, { material: 'nylon', length: 150, width: 140, thickness: 300, unit: 'mm' }).verdict, 'does_not_fit', '140 mm is over the 132 mm axis whichever way it lies');
 });
 
+test('real records: Wallingford takes acrylic and no other plastic; Westport prints to its published volume', () => {
+  const find = (h, id) => d.profiles[h].tools.find((t) => t.id === id);
+  const w = find('wallingford-collaboratory', 'epilog-fusion-pro-24-laser-cutter');
+  assert.equal(check(w, { material: 'acrylic', length: 20, width: 20, thickness: 0.25, unit: 'in' }).verdict, 'fits');
+  assert.equal(check(w, { material: 'polycarbonate', length: 2, width: 2, thickness: 0.1, unit: 'in' }).verdict, 'does_not_fit');
+  const s5 = find('westport-library', 'ultimaker-s5');
+  assert.equal(check(s5, { material: 'pla', length: 320, width: 230, thickness: 100, unit: 'mm' }).verdict, 'fits');
+  assert.equal(check(s5, { material: 'pla', length: 340, width: 100, thickness: 100, unit: 'mm' }).verdict, 'does_not_fit');
+});
+
 test('an old status is not a status', () => {
   const t = { status: { state: 'usable', label: 'Operational', as_of: '2026-12-23' } };
   assert.equal(L.currentState(t, NOW).state, 'usable');
@@ -101,7 +111,8 @@ test('MCP: read-only tools, and answers a designer can use', async () => {
   assert.equal(part.machines[0].host, 'makehaven');
   assert.equal(part.machines[0].verdict, 'fits');
   assert.equal(part.machines[0].training.badge, 'Laser Cutter');
-  assert.ok(part.also_have_this_process_but_no_details.includes('shu-makerspace'));
+  assert.ok(part.also_have_this_process_but_no_details.includes('hand-made-madison'));
+  assert.equal(part.machines.find((m) => m.host === 'shu-makerspace').verdict, 'unknown', 'a machine with no published limits');
 
   const wj = (await call('find_hosts', { capability: 'waterjet', near: '06510', open_to_anyone: true })).json;
   assert.equal(wj.hosts[0].host, 'makehaven', 'a waterjet search finds MakeHaven');

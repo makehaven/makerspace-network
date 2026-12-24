@@ -1,0 +1,114 @@
+{
+  "schema": "https://makerspace.network/schema/tool-profile/0.1.0.json",
+  "host": "yale-ceid",
+  "updated": "2026-12-24",
+  "license": "CC BY-SA 4.0",
+  "tools": [
+    {
+      "id": "200-w-laser-cutter",
+      "name": "200 W laser cutter",
+      "capability": "laser_cutting",
+      "work_area": {
+        "x": 48,
+        "y": 36,
+        "unit": "in"
+      },
+      "power_w": 200,
+      "requires": {
+        "badge": "CEID laser training",
+        "staff_present": true
+      },
+      "source": "https://ceid.yale.edu/space",
+      "checked": "2026-12-12"
+    },
+    {
+      "id": "80-w-laser-cutter",
+      "name": "80 W laser cutter",
+      "capability": "laser_cutting",
+      "work_area": {
+        "x": 24,
+        "y": 24,
+        "unit": "in"
+      },
+      "power_w": 80,
+      "requires": {
+        "badge": "CEID laser training",
+        "staff_present": true
+      },
+      "source": "https://ceid.yale.edu/space",
+      "checked": "2026-12-12"
+    },
+    {
+      "id": "cnc-mills",
+      "name": "CNC mills",
+      "capability": "cnc_mill",
+      "count": 2,
+      "requires": {
+        "note": "Machine shop use is arranged with senior staff."
+      },
+      "source": "https://ceid.yale.edu/space",
+      "checked": "2026-12-12"
+    },
+    {
+      "id": "lathes",
+      "name": "Lathes",
+      "capability": "metalworking_machine",
+      "count": 2,
+      "requires": {
+        "note": "Machine shop use is arranged with senior staff."
+      },
+      "source": "https://ceid.yale.edu/space",
+      "checked": "2026-12-12"
+    },
+    {
+      "id": "drill-presses-sanders-grinders-and-band-saws",
+      "name": "Drill presses, sanders, grinders and band saws",
+      "capability": "metalworking_machine",
+      "requires": {
+        "note": "Machine shop use is arranged with senior staff."
+      },
+      "source": "https://ceid.yale.edu/space",
+      "checked": "2026-12-12"
+    },
+    {
+      "id": "3d-printers",
+      "name": "3D printers",
+      "capability": "three_d_printing_fdm",
+      "notes": "Types not listed.",
+      "source": "https://ceid.yale.edu/space",
+      "checked": "2026-12-12"
+    },
+    {
+      "id": "vinyl-cutter",
+      "name": "Vinyl cutter",
+      "capability": "vinyl_cutting",
+      "source": "https://ceid.yale.edu/space",
+      "checked": "2026-12-12"
+    },
+    {
+      "id": "sheet-metal-equipment",
+      "name": "Sheet metal equipment",
+      "capability": "sheet_metal",
+      "source": "https://ceid.yale.edu/space",
+      "checked": "2026-12-12"
+    },
+    {
+      "id": "cutting-and-sewing-area",
+      "name": "Cutting and sewing area",
+      "capability": "textiles_sewing",
+      "source": "https://ceid.yale.edu/space",
+      "checked": "2026-12-12"
+    },
+    {
+      "id": "electronics-workstations",
+      "name": "Electronics workstations",
+      "capability": "electronics_bench",
+      "source": "https://ceid.yale.edu/space",
+      "checked": "2026-12-12"
+    }
+  ],
+  "gaps": [
+    "Makes, models, materials and limits are not published.",
+    "The lasers are listed by bed size and power only."
+  ]
+}

@@ -25,6 +25,12 @@
       "url": "https://nhfpl.libcal.com/ical_subscribe.php?src=p&cid=20143&cat=71351",
       "retrieved": "2026-11-18",
       "note": "Public events feed: New Haven Free Public Library LibCal, Ives calendar, 'Ives Squared' category. Read nightly for the Events listing (Community Calendar, ct-makerspaces)."
+    },
+    {
+      "system": "space_website",
+      "url": "https://nhfpl.org/programs/ives-squared/tinker-lab/",
+      "retrieved": "2026-12-24",
+      "note": "Read for the tool profile (data/tools/ives-main-library.json); each tool names its own page. Adds capabilities: three_d_printing_fdm, laser_cutting, cnc_router, vinyl_cutting."
     }
   ],
   "verification": {
@@ -35,17 +41,24 @@
       "the space kind is inferred from the pin's name and is not confirmed",
       "confirm the space still operates, and under this name",
       "street address",
-      "website",
       "email",
       "phone",
       "access_model",
       "membership_models",
       "monthly_cost_usd",
-      "minor_policy",
-      "capabilities"
+      "minor_policy"
     ]
   },
   "endpoints": {
     "ical": "https://nhfpl.libcal.com/ical_subscribe.php?src=p&cid=20143&cat=71351"
+  },
+  "capabilities": [
+    "three_d_printing_fdm",
+    "laser_cutting",
+    "cnc_router",
+    "vinyl_cutting"
+  ],
+  "contact": {
+    "website": "https://nhfpl.org/programs/ives-squared/tinker-lab/"
   }
 }

@@ -1,0 +1,56 @@
+{
+  "schema": "https://makerspace.network/schema/tool-profile/0.1.0.json",
+  "host": "westport-library",
+  "updated": "2026-12-24",
+  "license": "CC BY-SA 4.0",
+  "tools": [
+    {
+      "id": "bambu-lab-p1s",
+      "name": "Bambu Lab P1S",
+      "capability": "three_d_printing_fdm",
+      "brand": "Bambu Lab",
+      "model": "P1S",
+      "work_area": {
+        "x": 256,
+        "y": 256,
+        "z": 256,
+        "unit": "mm"
+      },
+      "materials": [
+        "pla"
+      ],
+      "requires": {
+        "badge": "MakerSpace 3D printer certification",
+        "note": "A two-hour one-on-one session, booked at least 7 days ahead."
+      },
+      "source": "https://westportlibrary.org/makes/",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "ultimaker-s5",
+      "name": "Ultimaker S5",
+      "capability": "three_d_printing_fdm",
+      "brand": "Ultimaker",
+      "model": "S5",
+      "work_area": {
+        "x": 330,
+        "y": 240,
+        "z": 300,
+        "unit": "mm"
+      },
+      "materials": [
+        "pla"
+      ],
+      "requires": {
+        "badge": "MakerSpace 3D printer certification",
+        "note": "A two-hour one-on-one session, booked at least 7 days ahead."
+      },
+      "source": "https://westportlibrary.org/makes/",
+      "checked": "2026-12-24"
+    }
+  ],
+  "gaps": [
+    "Cost and accuracy are not published.",
+    "Another site mentions a laser cutter and CNC routers; the library's own page lists only printers, so they are left out."
+  ]
+}

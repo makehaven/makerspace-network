@@ -1,0 +1,35 @@
+{
+  "schema": "https://makerspace.network/schema/tool-profile/0.1.0.json",
+  "host": "scsu-buley-makerspace",
+  "updated": "2026-12-24",
+  "license": "CC BY-SA 4.0",
+  "tools": [
+    {
+      "id": "makerbot-sketch-printers",
+      "name": "MakerBot Sketch printers",
+      "capability": "three_d_printing_fdm",
+      "brand": "MakerBot",
+      "model": "Sketch",
+      "count": 2,
+      "requires": {
+        "note": "For SCSU students, faculty and staff. Prints are submitted as requests."
+      },
+      "cost_note": "Free for up to 5 prints a semester.",
+      "notes": "Prints are limited to 3 cubic inches unless you get permission.",
+      "source": "https://libguides.southernct.edu/makerspace/3dprinting",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "cricut",
+      "name": "Cricut",
+      "capability": "vinyl_cutting",
+      "brand": "Cricut",
+      "source": "https://libguides.southernct.edu/makerspace",
+      "checked": "2026-12-24"
+    }
+  ],
+  "gaps": [
+    "Build volume and filament are not published.",
+    "The sewing and audio-visual pages have not been read."
+  ]
+}

@@ -1,0 +1,256 @@
+{
+  "schema": "https://makerspace.network/schema/tool-profile/0.1.0.json",
+  "host": "spark-makerspace",
+  "updated": "2026-12-24",
+  "license": "CC BY-SA 4.0",
+  "tools": [
+    {
+      "id": "powermatic-043-bandsaw",
+      "name": "Powermatic 043 bandsaw",
+      "capability": "woodworking_machine",
+      "brand": "Powermatic",
+      "model": "043",
+      "requires": {
+        "badge": "Woodshop safety orientation and tool check-off"
+      },
+      "status": {
+        "state": "down",
+        "label": "Studio listed as \"coming soon\"",
+        "as_of": "2026-12-24"
+      },
+      "source": "https://wiki.sparkmakerspace.org/index.php?title=Woodshop_Tools",
+      "checked": "2026-12-24",
+      "notes": "On 24 December 2026 the studios page listed this studio as \"coming soon\"."
+    },
+    {
+      "id": "jet-jwbs-14dxpro-bandsaw",
+      "name": "JET JWBS-14DXPRO bandsaw",
+      "capability": "woodworking_machine",
+      "brand": "JET",
+      "model": "JWBS-14DXPRO",
+      "requires": {
+        "badge": "Woodshop safety orientation and tool check-off"
+      },
+      "status": {
+        "state": "down",
+        "label": "Studio listed as \"coming soon\"",
+        "as_of": "2026-12-24"
+      },
+      "source": "https://wiki.sparkmakerspace.org/index.php?title=Woodshop_Tools",
+      "checked": "2026-12-24",
+      "notes": "On 24 December 2026 the studios page listed this studio as \"coming soon\"."
+    },
+    {
+      "id": "x-carve-cnc-router",
+      "name": "X-Carve CNC router",
+      "capability": "cnc_router",
+      "model": "X-Carve 750 mm",
+      "requires": {
+        "badge": "Woodshop safety orientation and tool check-off"
+      },
+      "status": {
+        "state": "down",
+        "label": "Studio listed as \"coming soon\"",
+        "as_of": "2026-12-24"
+      },
+      "notes": "In April 2024 it was not yet open for member sign-off. On 24 December 2026 the studios page listed this studio as \"coming soon\".",
+      "source": "https://wiki.sparkmakerspace.org/index.php?title=Woodshop_Tools",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "delta-14-040-drill-press",
+      "name": "Delta 14-040 drill press",
+      "capability": "woodworking_machine",
+      "brand": "Delta",
+      "model": "14-040",
+      "requires": {
+        "badge": "Woodshop safety orientation and tool check-off"
+      },
+      "status": {
+        "state": "down",
+        "label": "Studio listed as \"coming soon\"",
+        "as_of": "2026-12-24"
+      },
+      "source": "https://wiki.sparkmakerspace.org/index.php?title=Woodshop_Tools",
+      "checked": "2026-12-24",
+      "notes": "On 24 December 2026 the studios page listed this studio as \"coming soon\"."
+    },
+    {
+      "id": "jointer",
+      "name": "Jointer",
+      "capability": "woodworking_machine",
+      "requires": {
+        "badge": "Woodshop safety orientation and tool check-off"
+      },
+      "status": {
+        "state": "down",
+        "label": "Studio listed as \"coming soon\"",
+        "as_of": "2026-12-24"
+      },
+      "source": "https://wiki.sparkmakerspace.org/index.php?title=Woodshop_Tools",
+      "checked": "2026-12-24",
+      "notes": "On 24 December 2026 the studios page listed this studio as \"coming soon\"."
+    },
+    {
+      "id": "powermatic-model-90-lathe",
+      "name": "Powermatic Model 90 lathe",
+      "capability": "wood_turning",
+      "brand": "Powermatic",
+      "model": "Model 90",
+      "requires": {
+        "badge": "Woodshop safety orientation and tool check-off"
+      },
+      "status": {
+        "state": "down",
+        "label": "Studio listed as \"coming soon\"",
+        "as_of": "2026-12-24"
+      },
+      "notes": "In April 2024 it was not yet open for member sign-off. On 24 December 2026 the studios page listed this studio as \"coming soon\".",
+      "source": "https://wiki.sparkmakerspace.org/index.php?title=Woodshop_Tools",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "dewalt-dws780-miter-saw",
+      "name": "DEWALT DWS780 miter saw",
+      "capability": "woodworking_machine",
+      "brand": "DEWALT",
+      "model": "DWS780",
+      "requires": {
+        "badge": "Woodshop safety orientation and tool check-off"
+      },
+      "status": {
+        "state": "down",
+        "label": "Studio listed as \"coming soon\"",
+        "as_of": "2026-12-24"
+      },
+      "source": "https://wiki.sparkmakerspace.org/index.php?title=Woodshop_Tools",
+      "checked": "2026-12-24",
+      "notes": "On 24 December 2026 the studios page listed this studio as \"coming soon\"."
+    },
+    {
+      "id": "grizzly-g1033-planer",
+      "name": "Grizzly G1033 planer",
+      "capability": "woodworking_machine",
+      "brand": "Grizzly",
+      "model": "G1033",
+      "requires": {
+        "badge": "Woodshop safety orientation and tool check-off"
+      },
+      "status": {
+        "state": "down",
+        "label": "Studio listed as \"coming soon\"",
+        "as_of": "2026-12-24"
+      },
+      "source": "https://wiki.sparkmakerspace.org/index.php?title=Woodshop_Tools",
+      "checked": "2026-12-24",
+      "notes": "On 24 December 2026 the studios page listed this studio as \"coming soon\"."
+    },
+    {
+      "id": "router-table",
+      "name": "Router table",
+      "capability": "woodworking_machine",
+      "requires": {
+        "badge": "Woodshop safety orientation and tool check-off"
+      },
+      "status": {
+        "state": "down",
+        "label": "Studio listed as \"coming soon\"",
+        "as_of": "2026-12-24"
+      },
+      "source": "https://wiki.sparkmakerspace.org/index.php?title=Woodshop_Tools",
+      "checked": "2026-12-24",
+      "notes": "On 24 December 2026 the studios page listed this studio as \"coming soon\"."
+    },
+    {
+      "id": "scroll-saw",
+      "name": "Scroll saw",
+      "capability": "woodworking_machine",
+      "requires": {
+        "badge": "Woodshop safety orientation and tool check-off"
+      },
+      "status": {
+        "state": "down",
+        "label": "Studio listed as \"coming soon\"",
+        "as_of": "2026-12-24"
+      },
+      "source": "https://wiki.sparkmakerspace.org/index.php?title=Woodshop_Tools",
+      "checked": "2026-12-24",
+      "notes": "On 24 December 2026 the studios page listed this studio as \"coming soon\"."
+    },
+    {
+      "id": "table-saw",
+      "name": "Table saw",
+      "capability": "woodworking_machine",
+      "model": "G0605X1M",
+      "requires": {
+        "badge": "Woodshop safety orientation and tool check-off"
+      },
+      "status": {
+        "state": "down",
+        "label": "Studio listed as \"coming soon\"",
+        "as_of": "2026-12-24"
+      },
+      "source": "https://wiki.sparkmakerspace.org/index.php?title=Woodshop_Tools",
+      "checked": "2026-12-24",
+      "notes": "On 24 December 2026 the studios page listed this studio as \"coming soon\"."
+    },
+    {
+      "id": "portable-power-tools",
+      "name": "Portable power tools",
+      "capability": "woodworking_machine",
+      "requires": {
+        "badge": "Woodshop safety orientation and tool check-off"
+      },
+      "status": {
+        "state": "down",
+        "label": "Studio listed as \"coming soon\"",
+        "as_of": "2026-12-24"
+      },
+      "source": "https://wiki.sparkmakerspace.org/index.php?title=Woodshop_Tools",
+      "checked": "2026-12-24",
+      "notes": "On 24 December 2026 the studios page listed this studio as \"coming soon\"."
+    },
+    {
+      "id": "air-nailers-and-compressor",
+      "name": "Air nailers and compressor",
+      "capability": "woodworking_machine",
+      "requires": {
+        "badge": "Woodshop safety orientation and tool check-off"
+      },
+      "status": {
+        "state": "down",
+        "label": "Studio listed as \"coming soon\"",
+        "as_of": "2026-12-24"
+      },
+      "source": "https://wiki.sparkmakerspace.org/index.php?title=Woodshop_Tools",
+      "checked": "2026-12-24",
+      "notes": "On 24 December 2026 the studios page listed this studio as \"coming soon\"."
+    },
+    {
+      "id": "sewing-machines",
+      "name": "Sewing machines",
+      "capability": "textiles_sewing",
+      "notes": "Open Sew on Mondays, 6 to 8 pm.",
+      "source": "https://www.sparkmakerspace.org/",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "3d-printers",
+      "name": "3D printers",
+      "capability": "three_d_printing_fdm",
+      "status": {
+        "state": "down",
+        "label": "Studio listed as \"coming soon\"",
+        "as_of": "2026-12-24"
+      },
+      "notes": "Named for the Thursday electronics meetup; makes not listed. On 24 December 2026 the studios page listed this studio as \"coming soon\".",
+      "source": "https://www.sparkmakerspace.org/",
+      "checked": "2026-12-24"
+    }
+  ],
+  "gaps": [
+    "Spark moved to 7 Union Street. Its studios page marks the woodshop and the electronics lab \"coming soon\"; the woodshop page describes check-offs as if open. Ask before planning a visit.",
+    "The woodshop list is from the wiki, last edited 6 April 2024, before the move was confirmed on the site.",
+    "The print shop, fiber arts and stained glass pages have not been read, so those tools are missing."
+  ]
+}

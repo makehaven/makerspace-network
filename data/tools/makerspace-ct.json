@@ -1,0 +1,650 @@
+{
+  "schema": "https://makerspace.network/schema/tool-profile/0.1.0.json",
+  "host": "makerspace-ct",
+  "updated": "2026-12-24",
+  "license": "CC BY-SA 4.0",
+  "tools": [
+    {
+      "id": "sawstop-table-saw-7-5-hp",
+      "name": "SawStop table saw, 7.5 HP",
+      "capability": "woodworking_machine",
+      "brand": "SawStop",
+      "source": "https://makerspacect.com/woodshop/",
+      "checked": "2026-10-22"
+    },
+    {
+      "id": "sawstop-table-saw-5-hp-dado",
+      "name": "SawStop table saw, 5 HP, dado",
+      "capability": "woodworking_machine",
+      "brand": "SawStop",
+      "notes": "For dado cuts only.",
+      "source": "https://makerspacect.com/woodshop/",
+      "checked": "2026-10-22"
+    },
+    {
+      "id": "safety-speed-vertical-panel-saw",
+      "name": "Safety Speed vertical panel saw",
+      "capability": "woodworking_machine",
+      "brand": "Safety Speed",
+      "source": "https://makerspacect.com/woodshop/",
+      "checked": "2026-10-22"
+    },
+    {
+      "id": "techno-cnc-router",
+      "name": "Techno CNC router",
+      "capability": "cnc_router",
+      "brand": "Techno",
+      "work_area": {
+        "x": 96,
+        "y": 48,
+        "unit": "in"
+      },
+      "notes": "Vacuum bed, 5-tool changer.",
+      "source": "https://makerspacect.com/woodshop/",
+      "checked": "2026-10-22"
+    },
+    {
+      "id": "router-table",
+      "name": "Router table",
+      "capability": "woodworking_machine",
+      "source": "https://makerspacect.com/woodshop/",
+      "checked": "2026-10-22"
+    },
+    {
+      "id": "powermatic-ds20-3-disc-sander",
+      "name": "Powermatic DS20-3 disc sander",
+      "capability": "woodworking_machine",
+      "brand": "Powermatic",
+      "model": "DS20-3",
+      "source": "https://makerspacect.com/woodshop/",
+      "checked": "2026-10-22"
+    },
+    {
+      "id": "jet-joss-s-spindle-sander",
+      "name": "JET JOSS-S spindle sander",
+      "capability": "woodworking_machine",
+      "brand": "JET",
+      "model": "JOSS-S",
+      "source": "https://makerspacect.com/woodshop/",
+      "checked": "2026-10-22"
+    },
+    {
+      "id": "jet-belt-and-disc-sander",
+      "name": "JET belt and disc sander",
+      "capability": "woodworking_machine",
+      "brand": "JET",
+      "source": "https://makerspacect.com/woodshop/",
+      "checked": "2026-10-22"
+    },
+    {
+      "id": "jet-oscillating-edge-sander",
+      "name": "JET oscillating edge sander",
+      "capability": "woodworking_machine",
+      "brand": "JET",
+      "source": "https://makerspacect.com/woodshop/",
+      "checked": "2026-10-22"
+    },
+    {
+      "id": "jet-wood-lathe",
+      "name": "JET wood lathe",
+      "capability": "wood_turning",
+      "brand": "JET",
+      "notes": "Listed as 12 x 18 in.",
+      "source": "https://makerspacect.com/woodshop/",
+      "checked": "2026-10-22"
+    },
+    {
+      "id": "rockwell-wood-lathe",
+      "name": "Rockwell wood lathe",
+      "capability": "wood_turning",
+      "brand": "Rockwell",
+      "notes": "Listed as 12 x 24 in.",
+      "source": "https://makerspacect.com/woodshop/",
+      "checked": "2026-10-22"
+    },
+    {
+      "id": "dewalt-dw788-scroll-saw",
+      "name": "DEWALT DW788 scroll saw",
+      "capability": "woodworking_machine",
+      "brand": "DEWALT",
+      "model": "DW788",
+      "source": "https://makerspacect.com/woodshop/",
+      "checked": "2026-10-22"
+    },
+    {
+      "id": "dewalt-12-in-miter-saws",
+      "name": "DEWALT 12 in miter saws",
+      "capability": "woodworking_machine",
+      "brand": "DEWALT",
+      "model": "DWS709 and DW716",
+      "count": 3,
+      "source": "https://makerspacect.com/woodshop/",
+      "checked": "2026-10-22"
+    },
+    {
+      "id": "powermatic-pm2013b-bandsaw",
+      "name": "Powermatic PM2013B bandsaw",
+      "capability": "woodworking_machine",
+      "brand": "Powermatic",
+      "model": "PM2013B",
+      "source": "https://makerspacect.com/woodshop/",
+      "checked": "2026-10-22"
+    },
+    {
+      "id": "delta-14-in-bandsaw",
+      "name": "Delta 14 in bandsaw",
+      "capability": "woodworking_machine",
+      "brand": "Delta",
+      "source": "https://makerspacect.com/woodshop/",
+      "checked": "2026-10-22"
+    },
+    {
+      "id": "powermatic-17-in-drill-press",
+      "name": "Powermatic 17 in drill press",
+      "capability": "woodworking_machine",
+      "brand": "Powermatic",
+      "source": "https://makerspacect.com/woodshop/",
+      "checked": "2026-10-22"
+    },
+    {
+      "id": "jet-15-in-drill-press",
+      "name": "JET 15 in drill press",
+      "capability": "woodworking_machine",
+      "brand": "JET",
+      "source": "https://makerspacect.com/woodshop/",
+      "checked": "2026-10-22"
+    },
+    {
+      "id": "powermatic-209hh-3-planer",
+      "name": "Powermatic 209HH-3 planer",
+      "capability": "woodworking_machine",
+      "brand": "Powermatic",
+      "model": "209HH-3",
+      "notes": "20 in, helical head.",
+      "source": "https://makerspacect.com/woodshop/",
+      "checked": "2026-10-22"
+    },
+    {
+      "id": "powermatic-60hh-jointer",
+      "name": "Powermatic 60HH jointer",
+      "capability": "woodworking_machine",
+      "brand": "Powermatic",
+      "model": "60HH",
+      "notes": "8 in, helical head.",
+      "source": "https://makerspacect.com/woodshop/",
+      "checked": "2026-10-22"
+    },
+    {
+      "id": "surface-sander-with-conveyor",
+      "name": "Surface sander with conveyor",
+      "capability": "woodworking_machine",
+      "notes": "22 in.",
+      "source": "https://makerspacect.com/woodshop/",
+      "checked": "2026-10-22"
+    },
+    {
+      "id": "jet-mortiser",
+      "name": "JET mortiser",
+      "capability": "woodworking_machine",
+      "brand": "JET",
+      "source": "https://makerspacect.com/woodshop/",
+      "checked": "2026-10-22"
+    },
+    {
+      "id": "dewalt-12-in-planer",
+      "name": "DEWALT 12 in planer",
+      "capability": "woodworking_machine",
+      "brand": "DEWALT",
+      "source": "https://makerspacect.com/woodshop/",
+      "checked": "2026-10-22"
+    },
+    {
+      "id": "kreg-db210-pocket-hole-machine",
+      "name": "Kreg DB210 pocket hole machine",
+      "capability": "woodworking_machine",
+      "brand": "Kreg",
+      "model": "DB210",
+      "source": "https://makerspacect.com/woodshop/",
+      "checked": "2026-10-22"
+    },
+    {
+      "id": "haas-tm-1p-cnc-mill",
+      "name": "Haas TM-1P CNC mill",
+      "capability": "cnc_mill",
+      "brand": "Haas",
+      "model": "TM-1P",
+      "notes": "10-tool changer.",
+      "source": "https://makerspacect.com/machineshop/",
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "bridgeport-manual-mills",
+      "name": "Bridgeport manual mills",
+      "capability": "metalworking_machine",
+      "brand": "Bridgeport",
+      "count": 2,
+      "notes": "12 x 42 in tables, digital readout on X and Y.",
+      "source": "https://makerspacect.com/machineshop/",
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "south-bend-metal-lathe",
+      "name": "South Bend metal lathe",
+      "capability": "metalworking_machine",
+      "brand": "South Bend",
+      "notes": "Listed as 12 x 24 in.",
+      "source": "https://makerspacect.com/machineshop/",
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "victor-metal-lathe",
+      "name": "Victor metal lathe",
+      "capability": "metalworking_machine",
+      "brand": "Victor",
+      "notes": "Listed as 8 x 20 in, 5C collets.",
+      "source": "https://makerspacect.com/machineshop/",
+      "checked": "2026-12-14"
+    },
+    {
+      "id": "sheet-metal-roller",
+      "name": "Sheet metal roller",
+      "capability": "sheet_metal",
+      "notes": "36 in, manual.",
+      "source": "https://makerspacect.com/metal/",
+      "checked": "2026-10-14"
+    },
+    {
+      "id": "jet-12-in-drill-presses",
+      "name": "JET 12 in drill presses",
+      "capability": "metalworking_machine",
+      "brand": "JET",
+      "count": 2,
+      "source": "https://makerspacect.com/metal/",
+      "checked": "2026-10-14"
+    },
+    {
+      "id": "finger-brake",
+      "name": "Finger brake",
+      "capability": "sheet_metal",
+      "notes": "60 in.",
+      "source": "https://makerspacect.com/metal/",
+      "checked": "2026-10-14"
+    },
+    {
+      "id": "power-shear",
+      "name": "Power shear",
+      "capability": "sheet_metal",
+      "notes": "96 in.",
+      "source": "https://makerspacect.com/metal/",
+      "checked": "2026-10-14"
+    },
+    {
+      "id": "di-acro-press-brake",
+      "name": "Di-Acro press brake",
+      "capability": "sheet_metal",
+      "brand": "Di-Acro",
+      "notes": "24 in, manual.",
+      "source": "https://makerspacect.com/metal/",
+      "checked": "2026-10-14"
+    },
+    {
+      "id": "shrinker-stretcher",
+      "name": "Shrinker stretcher",
+      "capability": "sheet_metal",
+      "source": "https://makerspacect.com/metal/",
+      "checked": "2026-10-14"
+    },
+    {
+      "id": "sheet-metal-notcher",
+      "name": "Sheet metal notcher",
+      "capability": "sheet_metal",
+      "source": "https://makerspacect.com/metal/",
+      "checked": "2026-10-14"
+    },
+    {
+      "id": "edwards-tubing-notcher",
+      "name": "Edwards tubing notcher",
+      "capability": "metalworking_machine",
+      "brand": "Edwards",
+      "source": "https://makerspacect.com/metal/",
+      "checked": "2026-10-14"
+    },
+    {
+      "id": "16-in-abrasive-disk-sander",
+      "name": "16 in abrasive disk sander",
+      "capability": "metalworking_machine",
+      "source": "https://makerspacect.com/metal/",
+      "checked": "2026-10-14"
+    },
+    {
+      "id": "12-in-cold-cut-miter-saw",
+      "name": "12 in cold cut miter saw",
+      "capability": "metalworking_machine",
+      "source": "https://makerspacect.com/metal/",
+      "checked": "2026-10-14"
+    },
+    {
+      "id": "12-in-abrasive-cut-off-saw",
+      "name": "12 in abrasive cut-off saw",
+      "capability": "metalworking_machine",
+      "source": "https://makerspacect.com/metal/",
+      "checked": "2026-10-14"
+    },
+    {
+      "id": "kalamazoo-horizontal-band-saw",
+      "name": "Kalamazoo horizontal band saw",
+      "capability": "metalworking_machine",
+      "brand": "Kalamazoo",
+      "notes": "10 in capacity.",
+      "source": "https://makerspacect.com/metal/",
+      "checked": "2026-10-14"
+    },
+    {
+      "id": "powermatic-18-in-vertical-band-saw",
+      "name": "Powermatic 18 in vertical band saw",
+      "capability": "metalworking_machine",
+      "brand": "Powermatic",
+      "source": "https://makerspacect.com/metal/",
+      "checked": "2026-10-14"
+    },
+    {
+      "id": "ring-roller",
+      "name": "Ring roller",
+      "capability": "metalworking_machine",
+      "notes": "For tube and bar.",
+      "source": "https://makerspacect.com/metal/",
+      "checked": "2026-10-14"
+    },
+    {
+      "id": "3-ton-arbor-press",
+      "name": "3 ton arbor press",
+      "capability": "metalworking_machine",
+      "source": "https://makerspacect.com/metal/",
+      "checked": "2026-10-14"
+    },
+    {
+      "id": "esab-migmaster-260-mig-welder",
+      "name": "ESAB Migmaster 260 MIG welder",
+      "capability": "welding_mig_tig",
+      "brand": "ESAB",
+      "model": "Migmaster 260",
+      "source": "https://makerspacect.com/metal/",
+      "checked": "2026-10-14"
+    },
+    {
+      "id": "lincoln-power-mig-280",
+      "name": "Lincoln Power MIG 280",
+      "capability": "welding_mig_tig",
+      "brand": "Lincoln",
+      "model": "Power MIG 280",
+      "source": "https://makerspacect.com/metal/",
+      "checked": "2026-10-14"
+    },
+    {
+      "id": "lincoln-210-multi-process-welder",
+      "name": "Lincoln 210 multi-process welder",
+      "capability": "welding_mig_tig",
+      "brand": "Lincoln",
+      "notes": "MIG, TIG and stick, with an aluminum spool gun.",
+      "source": "https://makerspacect.com/metal/",
+      "checked": "2026-10-14"
+    },
+    {
+      "id": "lincoln-square-wave-300-tig",
+      "name": "Lincoln Square Wave 300 TIG",
+      "capability": "welding_mig_tig",
+      "brand": "Lincoln",
+      "source": "https://makerspacect.com/metal/",
+      "checked": "2026-10-14"
+    },
+    {
+      "id": "miller-220-multi-process-welder",
+      "name": "Miller 220 multi-process welder",
+      "capability": "welding_mig_tig",
+      "brand": "Miller",
+      "source": "https://makerspacect.com/metal/",
+      "checked": "2026-10-14"
+    },
+    {
+      "id": "hypertherm-80-plasma-cutter",
+      "name": "Hypertherm 80 plasma cutter",
+      "capability": "plasma_cutting",
+      "brand": "Hypertherm",
+      "notes": "Hand-held, not computer controlled.",
+      "source": "https://makerspacect.com/metal/",
+      "checked": "2026-10-14"
+    },
+    {
+      "id": "oxy-acetylene-torch",
+      "name": "Oxy-acetylene torch",
+      "capability": "welding_mig_tig",
+      "source": "https://makerspacect.com/metal/",
+      "checked": "2026-10-14"
+    },
+    {
+      "id": "gas-forge",
+      "name": "Gas forge",
+      "capability": "blacksmithing",
+      "notes": "3 burners.",
+      "source": "https://makerspacect.com/metal/",
+      "checked": "2026-10-14"
+    },
+    {
+      "id": "anvil",
+      "name": "Anvil",
+      "capability": "blacksmithing",
+      "notes": "150 lb.",
+      "source": "https://makerspacect.com/metal/",
+      "checked": "2026-10-14"
+    },
+    {
+      "id": "acorn-table",
+      "name": "Acorn table",
+      "capability": "blacksmithing",
+      "notes": "60 x 60 in.",
+      "source": "https://makerspacect.com/metal/",
+      "checked": "2026-10-14"
+    },
+    {
+      "id": "prusa-i3-mk3-printers",
+      "name": "Prusa i3 MK3 printers",
+      "capability": "three_d_printing_fdm",
+      "brand": "Prusa",
+      "model": "i3 MK3",
+      "count": 6,
+      "source": "https://makerspacect.com/digitalfab/",
+      "checked": "2026-12-04"
+    },
+    {
+      "id": "60-w-laser-cutter",
+      "name": "60 W laser cutter",
+      "capability": "laser_cutting",
+      "work_area": {
+        "x": 22,
+        "y": 16,
+        "unit": "in"
+      },
+      "power_w": 60,
+      "source": "https://makerspacect.com/digitalfab/",
+      "checked": "2026-12-04"
+    },
+    {
+      "id": "snapmaker-2-0-a350",
+      "name": "Snapmaker 2.0 A350",
+      "capability": "laser_cutting",
+      "brand": "Snapmaker",
+      "model": "2.0 A350",
+      "source": "https://makerspacect.com/digitalfab/",
+      "checked": "2026-12-04"
+    },
+    {
+      "id": "us-cutter-mh-871-mk2-vinyl-cutter",
+      "name": "US Cutter MH 871-MK2 vinyl cutter",
+      "capability": "vinyl_cutting",
+      "brand": "US Cutter",
+      "model": "MH 871-MK2",
+      "notes": "32 in.",
+      "source": "https://makerspacect.com/digitalfab/",
+      "checked": "2026-12-04"
+    },
+    {
+      "id": "formlabs-form-2",
+      "name": "Formlabs Form 2",
+      "capability": "three_d_printing_resin",
+      "brand": "Formlabs",
+      "model": "Form 2",
+      "materials": [
+        "photopolymer"
+      ],
+      "source": "https://makerspacect.com/digitalfab/",
+      "checked": "2026-12-04"
+    },
+    {
+      "id": "anycubic-photon-mono-printers",
+      "name": "Anycubic Photon Mono printers",
+      "capability": "three_d_printing_resin",
+      "brand": "Anycubic",
+      "model": "Photon Mono",
+      "materials": [
+        "photopolymer"
+      ],
+      "source": "https://makerspacect.com/digitalfab/",
+      "checked": "2026-12-04"
+    },
+    {
+      "id": "shapeoko-mini-cnc",
+      "name": "Shapeoko mini CNC",
+      "capability": "cnc_router",
+      "notes": "Small 3-axis machine with a Dremel.",
+      "source": "https://makerspacect.com/digitalfab/",
+      "checked": "2026-12-04"
+    },
+    {
+      "id": "shining-3d-einscan-pro-2x-scanner",
+      "name": "Shining 3D EinScan Pro 2X scanner",
+      "capability": "three_d_scanning",
+      "brand": "Shining 3D",
+      "model": "EinScan Pro 2X",
+      "source": "https://makerspacect.com/digitalfab/",
+      "checked": "2026-12-04"
+    },
+    {
+      "id": "x-tronic-5000-hot-air-station",
+      "name": "X-Tronic 5000 hot air station",
+      "capability": "electronics_bench",
+      "brand": "X-Tronic",
+      "model": "5000",
+      "source": "https://makerspacect.com/digitalfab/",
+      "checked": "2026-12-04"
+    },
+    {
+      "id": "infrared-ic-heater",
+      "name": "Infrared IC heater",
+      "capability": "electronics_bench",
+      "source": "https://makerspacect.com/digitalfab/",
+      "checked": "2026-12-04"
+    },
+    {
+      "id": "weller-soldering-stations",
+      "name": "Weller soldering stations",
+      "capability": "electronics_bench",
+      "brand": "Weller",
+      "count": 6,
+      "source": "https://makerspacect.com/digitalfab/",
+      "checked": "2026-12-04"
+    },
+    {
+      "id": "lecroy-waverunner-oscilloscope",
+      "name": "LeCroy WaveRunner oscilloscope",
+      "capability": "electronics_bench",
+      "brand": "LeCroy",
+      "notes": "350 MHz.",
+      "source": "https://makerspacect.com/digitalfab/",
+      "checked": "2026-12-04"
+    },
+    {
+      "id": "relovac-vacuum-former",
+      "name": "Relovac vacuum former",
+      "capability": "plastics_forming",
+      "brand": "Relovac",
+      "notes": "24 x 36 in.",
+      "source": "https://makerspacect.com/plastics/",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "supermax-manual-mill",
+      "name": "Supermax manual mill",
+      "capability": "metalworking_machine",
+      "brand": "Supermax",
+      "notes": "9 x 42 in table.",
+      "source": "https://makerspacect.com/plastics/",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "acrylic-bending-strip",
+      "name": "Acrylic bending strip",
+      "capability": "plastics_forming",
+      "materials": [
+        "acrylic"
+      ],
+      "notes": "36 in heat strip.",
+      "source": "https://makerspacect.com/plastics/",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "juki-8700-sewing-machines",
+      "name": "JUKI 8700 sewing machines",
+      "capability": "textiles_sewing",
+      "brand": "JUKI",
+      "model": "8700",
+      "count": 2,
+      "source": "https://makerspacect.com/textilesjewelry/",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "juki-8700-hd-sewing-machine",
+      "name": "JUKI 8700 HD sewing machine",
+      "capability": "textiles_sewing",
+      "brand": "JUKI",
+      "model": "8700 HD",
+      "source": "https://makerspacect.com/textilesjewelry/",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "juki-serger",
+      "name": "JUKI serger",
+      "capability": "textiles_sewing",
+      "brand": "JUKI",
+      "source": "https://makerspacect.com/textilesjewelry/",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "seiko-walking-foot-sewing-machine",
+      "name": "Seiko walking foot sewing machine",
+      "capability": "textiles_sewing",
+      "brand": "Seiko",
+      "source": "https://makerspacect.com/textilesjewelry/",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "smith-mini-torches",
+      "name": "Smith mini torches",
+      "capability": "jewelry",
+      "brand": "Smith",
+      "source": "https://makerspacect.com/textilesjewelry/",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "jewelry-polisher",
+      "name": "Jewelry polisher",
+      "capability": "jewelry",
+      "source": "https://makerspacect.com/textilesjewelry/",
+      "checked": "2026-12-24"
+    }
+  ],
+  "gaps": [
+    "Materials, thickness limits, accuracy and training are not published for any tool.",
+    "Most sizes are the size of the machine, so they are in the notes and not used to check parts. Only the Techno router and the 60 W laser have a bed size.",
+    "Status is not published."
+  ]
+}

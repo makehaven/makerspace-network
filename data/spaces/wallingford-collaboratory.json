@@ -12,7 +12,7 @@
     "country": "US"
   },
   "contact": {
-    "website": "https://wallingfordlibrary.org"
+    "website": "https://www.wallingfordlibrary.org/collaboratory-equipment"
   },
   "sources": [
     {
@@ -26,13 +26,18 @@
       "url": "https://www.wallingfordlibrary.org/events/feed/ical?program_types%5B125%5D=125",
       "retrieved": "2026-11-18",
       "note": "Public events feed: Wallingford Public Library calendar, program type 'Collaboratory'; also carries library closings. Read nightly for the Events listing (Community Calendar, ct-makerspaces)."
+    },
+    {
+      "system": "space_website",
+      "url": "https://www.wallingfordlibrary.org/collaboratory-equipment",
+      "retrieved": "2026-12-24",
+      "note": "Read for the tool profile (data/tools/wallingford-collaboratory.json); each tool names its own page. Adds capabilities: three_d_printing_fdm, laser_cutting, cnc_router, vinyl_cutting, textiles_sewing, large_format_printing."
     }
   ],
   "verification": {
     "status": "imported",
     "verified_on": "2026-08-29",
     "gaps": [
-      "the directory's link for this space no longer resolves; the website recorded here is the library's current domain and has not been checked for a Collaboratory page",
       "street address",
       "coordinates",
       "email",
@@ -41,11 +46,18 @@
       "membership_models",
       "monthly_cost_usd",
       "minor_policy",
-      "capabilities",
       "whether use is restricted to Wallingford library card holders"
     ]
   },
   "endpoints": {
     "ical": "https://www.wallingfordlibrary.org/events/feed/ical?program_types%5B125%5D=125"
-  }
+  },
+  "capabilities": [
+    "three_d_printing_fdm",
+    "laser_cutting",
+    "cnc_router",
+    "vinyl_cutting",
+    "textiles_sewing",
+    "large_format_printing"
+  ]
 }

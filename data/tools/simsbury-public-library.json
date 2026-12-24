@@ -1,0 +1,71 @@
+{
+  "schema": "https://makerspace.network/schema/tool-profile/0.1.0.json",
+  "host": "simsbury-public-library",
+  "updated": "2026-12-24",
+  "license": "CC BY-SA 4.0",
+  "tools": [
+    {
+      "id": "xtool-p2-laser",
+      "name": "xTool P2 laser",
+      "capability": "laser_cutting",
+      "brand": "xTool",
+      "model": "P2",
+      "requires": {
+        "staff_present": true,
+        "note": "By appointment request."
+      },
+      "source": "https://www.simsburylibrary.info/innovators-workshop/",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "xtool-f1-laser",
+      "name": "xTool F1 laser",
+      "capability": "laser_cutting",
+      "brand": "xTool",
+      "model": "F1",
+      "requires": {
+        "staff_present": true,
+        "note": "By appointment request."
+      },
+      "notes": "Laser type is not stated on the page.",
+      "source": "https://www.simsburylibrary.info/innovators-workshop/",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "bambu-3d-printer",
+      "name": "Bambu 3D printer",
+      "capability": "three_d_printing_fdm",
+      "brand": "Bambu Lab",
+      "requires": {
+        "note": "Custom projects need a request form."
+      },
+      "source": "https://www.simsburylibrary.info/innovators-workshop/",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "sewing-machines",
+      "name": "Sewing machines",
+      "capability": "textiles_sewing",
+      "source": "https://www.simsburylibrary.info/innovators-workshop/",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "cricut-machines",
+      "name": "Cricut machines",
+      "capability": "vinyl_cutting",
+      "brand": "Cricut",
+      "source": "https://www.simsburylibrary.info/services/equipment-for-public-use/",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "embroidery-machine",
+      "name": "Embroidery machine",
+      "capability": "embroidery_machine",
+      "source": "https://www.simsburylibrary.info/services/equipment-for-public-use/",
+      "checked": "2026-12-24"
+    }
+  ],
+  "gaps": [
+    "Sizes, materials and costs are not on the page; it links a price list that has not been read."
+  ]
+}

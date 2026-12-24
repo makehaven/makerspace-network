@@ -1,0 +1,144 @@
+{
+  "schema": "https://makerspace.network/schema/tool-profile/0.1.0.json",
+  "host": "wallingford-collaboratory",
+  "updated": "2026-12-24",
+  "license": "CC BY-SA 4.0",
+  "tools": [
+    {
+      "id": "epilog-fusion-pro-24-laser-cutter",
+      "name": "Epilog Fusion Pro 24 laser cutter",
+      "capability": "laser_cutting",
+      "brand": "Epilog",
+      "model": "Fusion Pro 24",
+      "work_area": {
+        "x": 24,
+        "y": 24,
+        "z": 9,
+        "unit": "in"
+      },
+      "materials": [
+        "wood",
+        "acrylic",
+        "paper_card",
+        "textile"
+      ],
+      "materials_prohibited": [
+        "polycarbonate",
+        "pvc",
+        "abs",
+        "acetal",
+        "hdpe",
+        "polystyrene",
+        "polypropylene",
+        "pla",
+        "petg",
+        "nylon",
+        "photopolymer"
+      ],
+      "materials_note": "Acrylic is the only plastic accepted. Glass and smooth ceramic are also listed, without saying they are only engraved. Bring materials in their original packaging; none from Amazon.",
+      "max_thickness": [
+        {
+          "material": "wood",
+          "value": 0.5,
+          "unit": "in",
+          "note": "must be under this"
+        },
+        {
+          "material": "acrylic",
+          "value": 0.5,
+          "unit": "in",
+          "note": "must be under this"
+        }
+      ],
+      "requires": {
+        "note": "Submit a laser cutter request."
+      },
+      "cost_note": "12 x 12 in sheets: craft plywood $2.50, acrylic $6.00.",
+      "source": "https://www.wallingfordlibrary.org/collaboratorysupplies",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "cricut-maker",
+      "name": "Cricut Maker",
+      "capability": "vinyl_cutting",
+      "brand": "Cricut",
+      "model": "Maker",
+      "materials": [
+        "textile",
+        "paper_card",
+        "leather",
+        "wood"
+      ],
+      "materials_note": "Balsa is the only wood named.",
+      "source": "https://www.wallingfordlibrary.org/collaboratory-equipment",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "silhouette-cameo-cutters",
+      "name": "Silhouette Cameo cutters",
+      "capability": "vinyl_cutting",
+      "brand": "Silhouette",
+      "model": "Cameo and Cameo Pro",
+      "materials": [
+        "paper_card",
+        "pvc",
+        "textile"
+      ],
+      "notes": "Material up to 12 in wide on the Cameo, 24 in on the Cameo Pro.",
+      "source": "https://www.wallingfordlibrary.org/collaboratory-equipment",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "canon-ta-20-poster-printer",
+      "name": "Canon TA-20 poster printer",
+      "capability": "large_format_printing",
+      "brand": "Canon",
+      "model": "imagePROGRAF TA-20",
+      "source": "https://www.wallingfordlibrary.org/collaboratory-equipment",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "bambu-x1-carbon-3d-printer",
+      "name": "Bambu X1 Carbon 3D printer",
+      "capability": "three_d_printing_fdm",
+      "brand": "Bambu Lab",
+      "model": "X1 Carbon",
+      "requires": {
+        "note": "Submit a 3D print request."
+      },
+      "source": "https://www.wallingfordlibrary.org/collaboratory",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "carvera-desktop-cnc",
+      "name": "Carvera desktop CNC",
+      "capability": "cnc_router",
+      "brand": "Makera",
+      "model": "Carvera",
+      "materials": [
+        "wood",
+        "plastic"
+      ],
+      "source": "https://www.wallingfordlibrary.org/collaboratory",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "long-arm-quilting-machine",
+      "name": "Long arm quilting machine",
+      "capability": "textiles_sewing",
+      "source": "https://www.wallingfordlibrary.org/collaboratory",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "sewing-machines",
+      "name": "Sewing machines",
+      "capability": "textiles_sewing",
+      "source": "https://www.wallingfordlibrary.org/collaboratorysupplies",
+      "checked": "2026-12-24"
+    }
+  ],
+  "gaps": [
+    "Read from search results for the library's own pages, not the full pages.",
+    "Who may use the equipment is not recorded."
+  ]
+}

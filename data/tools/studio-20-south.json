@@ -1,0 +1,41 @@
+{
+  "schema": "https://makerspace.network/schema/tool-profile/0.1.0.json",
+  "host": "studio-20-south",
+  "updated": "2026-12-24",
+  "license": "CC BY-SA 4.0",
+  "tools": [
+    {
+      "id": "3d-printer",
+      "name": "3D printer",
+      "capability": "three_d_printing_fdm",
+      "source": "https://www.westhartfordlibrary.org/services/studio-20-south/",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "cricut-vinyl-cutter",
+      "name": "Cricut vinyl cutter",
+      "capability": "vinyl_cutting",
+      "brand": "Cricut",
+      "source": "https://www.westhartfordlibrary.org/services/studio-20-south/",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "audio-production-equipment",
+      "name": "Audio production equipment",
+      "capability": "audio_recording",
+      "source": "https://www.westhartfordlibrary.org/services/studio-20-south/",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "video-production-equipment",
+      "name": "Video production equipment",
+      "capability": "video_production",
+      "source": "https://www.westhartfordlibrary.org/services/studio-20-south/",
+      "checked": "2026-12-24"
+    }
+  ],
+  "gaps": [
+    "Read from a search result for the library's own page.",
+    "Makes, models and who may use it are not recorded."
+  ]
+}

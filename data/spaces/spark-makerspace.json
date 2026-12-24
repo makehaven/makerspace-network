@@ -42,7 +42,8 @@
     "printmaking",
     "screen_printing",
     "weaving_fiber",
-    "glass_work"
+    "glass_work",
+    "textiles_sewing"
   ],
   "sources": [
     {
@@ -68,6 +69,12 @@
       "url": "https://calendar.google.com/calendar/ical/sparkmakerspace.org_dhrku4nfnksqnh0g7lk47j73jg%40group.calendar.google.com/public/basic.ics",
       "retrieved": "2026-11-18",
       "note": "Public events feed: SPARK's public Google calendar ('Spark Events'); includes members-only sessions, which listings drop. Read nightly for the Events listing (Community Calendar, ct-makerspaces)."
+    },
+    {
+      "system": "space_website",
+      "url": "https://www.sparkmakerspace.org/workstations",
+      "retrieved": "2026-12-24",
+      "note": "Studios page read for the tool profile (data/tools/spark-makerspace.json); each tool names its own page. Adds textiles_sewing. The CNC, lathe and 3D printers are in studios marked \"coming soon\", so those capabilities are not added."
     }
   ],
   "verification": {
@@ -76,7 +83,8 @@
     "gaps": [
       "address and coordinates come from the superseded Google Site and its map; neither has been confirmed with the space",
       "email",
-      "capabilities are inferred from prose on the superseded Google Site and are not confirmed"
+      "capabilities are inferred from prose on the superseded Google Site and are not confirmed",
+      "the studios page marks the woodshop and electronics lab \"coming soon\"; confirm what is open at 7 Union Street"
     ]
   },
   "endpoints": {

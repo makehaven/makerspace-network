@@ -47,7 +47,14 @@
     "cnc_router",
     "textiles_sewing",
     "computer_workstations",
-    "jewelry"
+    "jewelry",
+    "plastics_forming",
+    "three_d_printing_resin",
+    "three_d_scanning",
+    "plasma_cutting",
+    "vinyl_cutting",
+    "electronics_bench",
+    "blacksmithing"
   ],
   "sources": [
     {
@@ -79,6 +86,12 @@
       "url": "https://app.makerspacect.com/Classes/RSS",
       "retrieved": "2026-11-18",
       "note": "Public events feed: MakerspaceCT's Wild Apricot events RSS ('MakerspaceCT upcoming events'); each item's date is the class start. Read nightly for the Events listing (Community Calendar, ct-makerspaces)."
+    },
+    {
+      "system": "space_website",
+      "url": "https://makerspacect.com/digitalfab/",
+      "retrieved": "2026-12-24",
+      "note": "Read for the tool profile (data/tools/makerspace-ct.json); each tool names its own page. Adds capabilities: plastics_forming, three_d_printing_resin, three_d_scanning, plasma_cutting, vinyl_cutting, electronics_bench, blacksmithing."
     }
   ],
   "verification": {

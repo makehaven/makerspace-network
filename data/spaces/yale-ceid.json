@@ -40,6 +40,12 @@
       "url": "https://ceid.yale.edu/membership",
       "retrieved": "2026-11-18",
       "note": "Own site: 15 Prospect Street, Becton Center 107, New Haven 06511; ceid@yale.edu. Membership page: 'Yale undergraduates, graduate and professional students, faculty, and research staff are all eligible'; members get '24/7, year-round swipe access' after a General Orientation."
+    },
+    {
+      "system": "space_website",
+      "url": "https://ceid.yale.edu/space",
+      "retrieved": "2026-12-24",
+      "note": "Read for the tool profile (data/tools/yale-ceid.json); each tool names its own page. Adds capabilities: three_d_printing_fdm, laser_cutting, cnc_mill, vinyl_cutting, electronics_bench, metalworking_machine, sheet_metal, textiles_sewing."
     }
   ],
   "verification": {
@@ -51,8 +57,17 @@
       "phone",
       "membership_models",
       "minor_policy",
-      "capabilities: the site does not list equipment on the pages read",
       "the coordinates are from the old Google Site map pin, not checked against the address"
     ]
-  }
+  },
+  "capabilities": [
+    "three_d_printing_fdm",
+    "laser_cutting",
+    "cnc_mill",
+    "vinyl_cutting",
+    "electronics_bench",
+    "metalworking_machine",
+    "sheet_metal",
+    "textiles_sewing"
+  ]
 }
