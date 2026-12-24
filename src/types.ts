@@ -17,6 +17,7 @@ export interface Operations {
   public_access?: boolean;
   tax_status?: string;
   membership_models?: string[];
+  eligibility?: string;
   monthly_cost_usd?: { min?: number; max?: number; as_of?: string };
   day_pass_usd?: number;
   minor_policy?: string;
@@ -46,6 +47,12 @@ export interface Space {
   logo_url?: string; photo_url?: string;
   operations?: Operations;
   capabilities?: string[];
+  /** Deprecated (enums 0.9.0): capability id → CapabilityLevel id. Use key_machines. */
+  capability_levels?: Record<string, string>;
+  /** KeyMachine ids: the machines that show how deep a space goes in each area. */
+  key_machines?: string[];
+  /** Notable equipment outside the key-machine lists, in the space's words. */
+  other_equipment?: string;
   equipment?: { capability: string; brand?: string; model?: string; count?: number; notes?: string }[];
   endpoints?: { spaceapi?: string; ical?: string; rss?: string };
   external_refs?: { system: string; id: string; url?: string }[];
@@ -61,10 +68,15 @@ export interface Region {
   summary?: string;
   steward?: { organization?: string; contact?: string; note?: string };
   counties?: string[];
+  /** An event to feature on the region's page. Static, so the directory still loads no Firebase. */
+  featured_event?: { id: string; title: string; date_label: string; blurb: string };
 }
 
 export interface EnumEntry {
-  id: string; label: string; domain?: string;
+  id: string; label: string; domain?: string; description?: string;
+  /** KeyMachine only: a short card label, its making areas, and the capability it implies. */
+  short?: string; areas?: string[]; capability?: string;
+  deprecated?: boolean; replaced_by?: string[];
   okw?: string; fablabs_io?: string; nexus?: string;
   url?: string; license?: string;
 }

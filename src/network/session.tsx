@@ -106,11 +106,16 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
       },
       sendEmailLink: async (email: string) => {
         setError(null);
-        const url = `${window.location.origin}/?page=join`;
+        // Back to the page they asked from, so a sign-in never loses their place.
+        const url = window.location.href.split('#')[0];
         await sendSignInLinkToEmail(auth, email, { url, handleCodeInApp: true });
         try { localStorage.setItem(EMAIL_KEY, email); } catch { /* ignore */ }
       },
-      signOut: () => fbSignOut(auth),
+      signOut: () => {
+        // A profile draft from a makerspace sign-in belongs to this person only.
+        try { sessionStorage.removeItem('msn-sso-draft'); } catch { /* ignore */ }
+        return fbSignOut(auth);
+      },
     };
   }, [status, user, person, memberships, stewardship, error, load]);
 

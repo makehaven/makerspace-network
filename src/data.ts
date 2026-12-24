@@ -21,6 +21,9 @@ export const VOCAB = {
   Capability: index('Capability'),
   AccessModel: index('AccessModel'),
   MembershipModel: index('MembershipModel'),
+  Eligibility: index('Eligibility'),
+  CapabilityLevel: index('CapabilityLevel'),
+  KeyMachine: index('KeyMachine'),
   TaxStatus: index('TaxStatus'),
   MinorPolicy: index('MinorPolicy'),
   VerificationStatus: index('VerificationStatus'),
@@ -30,6 +33,32 @@ export const VOCAB = {
 export const CAPABILITIES = enums.Capability ?? [];
 export const ACCESS_MODELS = enums.AccessModel ?? [];
 export const SPACE_KINDS = enums.SpaceKind ?? [];
+export const KEY_MACHINES = enums.KeyMachine ?? [];
+
+/** The six making areas the directory is browsed by, and which capability
+ *  domains each covers. Art & craft takes in print and media, because a screen
+ *  printer or a podcast studio is found by someone looking for craft. */
+export const MAKING_AREAS: { id: string; label: string; domains: string[] }[] = [
+  { id: 'woodworking', label: 'Wood', domains: ['woodworking'] },
+  { id: 'metalworking', label: 'Metal', domains: ['metalworking'] },
+  { id: 'textiles', label: 'Textiles', domains: ['textiles'] },
+  { id: 'electronics', label: 'Electronics', domains: ['electronics'] },
+  { id: 'digital_fabrication', label: 'Digital fabrication', domains: ['digital_fabrication'] },
+  { id: 'craft', label: 'Art & craft', domains: ['craft', 'print', 'media'] },
+];
+
+/** The key machines a space has in one area, in the vocabulary's order. */
+export const keyMachinesIn = (s: Space, area: string): EnumEntry[] => {
+  const have = new Set(s.key_machines ?? []);
+  return KEY_MACHINES.filter((m) => have.has(m.id) && (m.areas ?? []).includes(area));
+};
+
+/** Whether a space does anything in an area: a key machine there, or a capability in one of its domains. */
+export const inArea = (s: Space, area: string): boolean => {
+  const domains = MAKING_AREAS.find((a) => a.id === area)?.domains ?? [area];
+  return keyMachinesIn(s, area).length > 0
+    || (s.capabilities ?? []).some((id) => domains.includes(VOCAB.Capability.get(id)?.domain ?? ''));
+};
 
 /** Human label for a vocabulary id, falling back to the raw id so an unmapped
  *  value is visible rather than silently blank. */
@@ -45,7 +74,7 @@ export const CAPABILITY_DOMAINS: { id: string; label: string }[] = [
   { id: 'print', label: 'Print' },
   { id: 'craft', label: 'Craft' },
   { id: 'media', label: 'Media' },
-  { id: 'repair', label: 'Repair' },
+  { id: 'repair', label: 'Repair and reuse' },
   { id: 'science', label: 'Science' },
 ];
 
@@ -95,4 +124,15 @@ export function completeness(s: Space): { score: number; missing: string[] } {
   ];
   const missing = checks.filter(([, ok]) => !ok).map(([name]) => name);
   return { score: (checks.length - missing.length) / checks.length, missing };
+}
+
+/** Campus and school spaces exist mainly for their own students and staff. The
+ *  directory says so, from recorded facts: `restricted` when the record says
+ *  non-members cannot use it, `unconfirmed` for a campus or school space whose
+ *  record does not say either way. Library makerspaces are public, so not here. */
+const INSTITUTIONAL_KINDS = new Set(['university_makerspace', 'school_makerspace']);
+export function institutionalAccess(s: Space): 'restricted' | 'unconfirmed' | null {
+  if (s.operations?.public_access === false) return 'restricted';
+  if (INSTITUTIONAL_KINDS.has(s.kind) && s.operations?.public_access !== true) return 'unconfirmed';
+  return null;
 }

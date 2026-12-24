@@ -3,7 +3,7 @@
 // Data tab (tools/standards/app/index.html, `data-m` keys) so a share file and
 // a saved record describe the same thing in the same words.
 
-import { collection, doc, getDoc, getDocs, setDoc, updateDoc } from 'firebase/firestore';
+import { collection, deleteField, doc, getDoc, getDocs, setDoc, updateDoc } from 'firebase/firestore';
 import { db } from './firebase';
 import type { Space } from '../types';
 
@@ -14,9 +14,14 @@ const now = () => new Date().toISOString();
 export interface ListingAnswers {
   summary?: string;
   capabilities?: string[];
+  /** KeyMachine ids. Each implies its capability, which the form ticks too. */
+  key_machines?: string[];
+  other_equipment?: string;
+  square_feet?: number | null;
   access_model?: string;
   public_access?: boolean | null;
   membership_models?: string[];
+  eligibility?: string;
   monthly_cost_min?: number | null;
   monthly_cost_max?: number | null;
   day_pass_usd?: number | null;
@@ -35,15 +40,35 @@ export interface ListingSubmission {
   updated_at: string;
 }
 
+/** Enums 0.7.0 split the old ways-to-use list (data/schema/enums.json
+ *  $comment_membership). A submission saved before then is read in the new
+ *  terms, so the form never holds a value it no longer shows. */
+export function upgradeListing(l: ListingAnswers): ListingAnswers {
+  const old = l.membership_models ?? [];
+  const map: Record<string, string | null> = {
+    monthly_membership: 'membership', annual_membership: 'membership', class_only: 'classes',
+    free_open: 'free_access', free_gated: 'free_access', sponsored: null,
+  };
+  const models = [...new Set(old.map((m) => (m in map ? map[m] : m)).filter((m): m is string => !!m))];
+  const eligibility = l.eligibility || (old.includes('free_gated') ? 'affiliated_only' : old.includes('free_open') ? 'anyone' : '');
+  // Enums 0.9.0 replaced how-much levels with key machines; an old answer's levels are dropped.
+  const { capability_levels: _levels, ...rest } = l as ListingAnswers & { capability_levels?: unknown };
+  return { ...rest, membership_models: models, eligibility, key_machines: l.key_machines ?? [], other_equipment: l.other_equipment ?? '', square_feet: l.square_feet ?? null };
+}
+
 /** Start from what the directory already says, so people correct rather than retype. */
 export function listingFromRecord(s?: Space): ListingAnswers {
   const o = s?.operations ?? {};
   return {
     summary: s?.summary ?? '',
     capabilities: s?.capabilities ?? [],
+    key_machines: s?.key_machines ?? [],
+    other_equipment: s?.other_equipment ?? '',
+    square_feet: o.square_feet ?? null,
     access_model: o.access_model ?? '',
     public_access: o.public_access ?? null,
     membership_models: o.membership_models ?? [],
+    eligibility: o.eligibility ?? '',
     monthly_cost_min: o.monthly_cost_usd?.min ?? null,
     monthly_cost_max: o.monthly_cost_usd?.max ?? null,
     day_pass_usd: o.day_pass_usd ?? null,
@@ -78,79 +103,13 @@ export async function markListingMerged(spaceId: string) {
 
 // ---------- annual network data ----------
 
-export type MetricKind = 'number' | 'percent' | 'money' | 'yesno' | 'text' | 'choice';
-/** `core` marks the ten asked first: the figures that say most about a space
- *  and that nearly every space can answer without digging. */
-export interface MetricField { key: string; label: string; kind: MetricKind; hint?: string; choices?: string[]; core?: boolean }
-export interface MetricSection { title: string; fields: MetricField[] }
+// The questions live beside the assistant server, which asks the same ones.
+export {
+  METRIC_SECTIONS, REFERRAL_CAPABILITIES, reportingYear,
+  type MetricField, type MetricKind, type MetricSection, type MetricValue,
+} from '../../functions/src/annualLogic';
+import type { MetricValue } from '../../functions/src/annualLogic';
 
-export const METRIC_SECTIONS: MetricSection[] = [
-  { title: 'Structure and access', fields: [
-    { key: 'structure', label: 'Legal structure', kind: 'choice',
-      choices: ['501(c)(3) nonprofit', 'For-profit', 'Institution-based', 'Grassroots / unincorporated'], core: true },
-    { key: 'weeklyHours', label: 'Average weekly open hours', kind: 'number', core: true },
-    { key: 'access247', label: '24/7 access for trusted members?', kind: 'yesno' },
-    { key: 'acBuilding', label: 'Electronic access control — building', kind: 'yesno', hint: 'card / fob / PIN entry system' },
-    { key: 'acTools', label: 'Electronic access control — tools', kind: 'yesno', hint: 'per-tool interlocks or badge readers' },
-    { key: 'affilFabLab', label: 'Fab Lab Network member', kind: 'yesno', hint: 'listed on fablabs.io' },
-    { key: 'affilNOM', label: 'Nation of Makers member', kind: 'yesno' },
-    { key: 'affilOther', label: 'Other network affiliations', kind: 'text' },
-  ] },
-  { title: 'Staffing and people', fields: [
-    { key: 'staffFT', label: 'Paid staff — full-time', kind: 'number', core: true },
-    { key: 'staffPT', label: 'Paid staff — part-time', kind: 'number', core: true },
-    { key: 'contractors', label: 'Contractors (annual)', kind: 'number' },
-    { key: 'contractorExpense', label: 'Contractor expense', kind: 'money' },
-    { key: 'volunteers', label: 'Titled regular volunteers', kind: 'number', core: true },
-    { key: 'volunteerHours', label: 'Estimated volunteer hours (annual)', kind: 'number' },
-  ] },
-  { title: 'Finances', fields: [
-    { key: 'expenses', label: 'Total operating expenses', kind: 'money', core: true },
-    { key: 'surplus', label: 'Year surplus / deficit', kind: 'money' },
-    { key: 'revEarned', label: 'Earned income as a share of revenue (memberships, classes, services, rent)', kind: 'percent', core: true },
-    { key: 'revContributed', label: 'Contributed income (grants, donations, sponsorships)', kind: 'percent' },
-    { key: 'revInstitutional', label: 'Institutional support (university / library / town)', kind: 'percent' },
-  ] },
-  { title: 'Facility (square feet)', fields: [
-    { key: 'sqftTotal', label: 'Total facility, square feet', kind: 'number', core: true },
-    { key: 'sqftShops', label: 'Shops / work areas', kind: 'number' },
-    { key: 'sqftStorage', label: 'Storage', kind: 'number' },
-    { key: 'sqftClass', label: 'Classrooms / event space', kind: 'number' },
-    { key: 'sqftOther', label: 'Other', kind: 'number' },
-  ] },
-  { title: 'Membership and engagement', fields: [
-    { key: 'membersEnd', label: 'Active paying members (year end)', kind: 'number', core: true },
-    { key: 'membersNew', label: 'New members joined (during year)', kind: 'number', core: true },
-    { key: 'membersLost', label: 'Members lost / churned (during year)', kind: 'number' },
-    { key: 'eventRegs', label: 'Total event registrations (all types)', kind: 'number' },
-    { key: 'publicEvents', label: 'Free / low-cost public events held', kind: 'number',
-      hint: 'Open houses, tours, demo nights, repair cafés. Count events, not attendees.' },
-    { key: 'coachingSessions', label: 'Individual coaching / skill sessions', kind: 'number' },
-  ] },
-  { title: 'Impact and reach', fields: [
-    { key: 'authIssued', label: 'Tool authorizations issued', kind: 'number', hint: 'Count each authorization, not each person.' },
-    { key: 'guestWaivers', label: 'Guest / visitor waivers signed', kind: 'number' },
-    { key: 'reducedMembers', label: 'Members on need-based reduced dues', kind: 'number' },
-    { key: 'reducedDollars', label: 'Need-based discounts given', kind: 'money', hint: 'Standard price minus what was paid, summed for the year.' },
-    { key: 'incidents', label: 'Incident reports recorded', kind: 'number', hint: 'Injuries plus near misses. Zero is only valid if you keep a log.' },
-    { key: 'pctBIPOC', label: 'Members identifying as BIPOC — optional', kind: 'percent', hint: 'Only from collected data. Leave blank rather than estimate.' },
-    { key: 'pctWomenNB', label: 'Women / non-binary members — optional', kind: 'percent', hint: 'Only from collected data.' },
-    { key: 'pctActive90', label: 'Members active in past 90 days — optional', kind: 'percent', hint: 'Needs an access-control or sign-in system.' },
-  ] },
-];
-
-/** The Standards tool's capability referral map — coarser than the directory's vocabulary. */
-export const REFERRAL_CAPABILITIES: [string, string, string][] = [
-  ['wood', 'Woodshop', 'saws, sanders, drill press'],
-  ['metal', 'Metalshop', 'welding, milling, lathe, sheet metal'],
-  ['digifab', 'Digital fabrication', '3D printers, laser cutters, CNC routers'],
-  ['electronics', 'Electronics / robotics', 'soldering, oscilloscopes, PCB mill'],
-  ['textiles', 'Textiles / soft goods', 'sewing, embroidery, vinyl'],
-  ['lab', 'Clean lab / bio / science', 'vent hoods, microscopes, wet lab'],
-  ['computer', 'Computer lab / design', 'CAD stations, VR/AR'],
-];
-
-export type MetricValue = string | number | boolean;
 export interface SpaceMetrics {
   space_id: string;
   year: number;
@@ -164,9 +123,6 @@ export interface SpaceMetrics {
   updated_at: string;
 }
 
-/** Reporting covers the last full calendar year (due January 31), so 2025 is reported during 2026. */
-export const reportingYear = (d = new Date()) => d.getFullYear() - 1;
-
 export const metricsId = (spaceId: string, year: number) => `${spaceId}~${year}`;
 
 export async function getSpaceMetrics(spaceId: string, year: number): Promise<SpaceMetrics | null> {
@@ -179,6 +135,23 @@ export async function saveSpaceMetrics(spaceId: string, year: number, uid: strin
                                        untracked: string[] = [], estimated: string[] = []) {
   const m: SpaceMetrics = { space_id: spaceId, year, metrics, capabilities, untracked, estimated, updated_by: uid, updated_at: now() };
   await setDoc(doc(db, 'space_metrics', metricsId(spaceId, year)), m);
+}
+
+/** Write only what changed, merged into what is there, so two colleagues (or
+ *  two tabs) answering different questions do not erase each other's figures.
+ *  A metric set to null is removed. The first save must carry the lists,
+ *  because the rules require them on the document. */
+export async function saveSpaceMetricsPatch(spaceId: string, year: number, uid: string, patch: {
+  metrics: Record<string, MetricValue | null>; capabilities?: string[]; untracked?: string[]; estimated?: string[];
+}) {
+  const metrics = Object.fromEntries(Object.entries(patch.metrics).map(([k, v]) => [k, v === null ? deleteField() : v]));
+  await setDoc(doc(db, 'space_metrics', metricsId(spaceId, year)), {
+    space_id: spaceId, year, metrics,
+    ...(patch.capabilities ? { capabilities: patch.capabilities } : {}),
+    ...(patch.untracked ? { untracked: patch.untracked } : {}),
+    ...(patch.estimated ? { estimated: patch.estimated } : {}),
+    updated_by: uid, updated_at: now(),
+  }, { merge: true });
 }
 
 // ---------- suggestions: what we already know ----------

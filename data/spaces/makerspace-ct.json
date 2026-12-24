@@ -30,8 +30,7 @@
     "access_model": "staffed_hours_only",
     "public_access": true,
     "membership_models": [
-      "monthly_membership",
-      "annual_membership"
+      "membership"
     ],
     "minor_policy": "minors_in_programs"
   },
@@ -48,8 +47,48 @@
     "cnc_router",
     "textiles_sewing",
     "computer_workstations",
-    "jewelry"
+    "jewelry",
+    "plasma_cutting",
+    "blacksmithing",
+    "electronics_bench",
+    "three_d_printing_resin",
+    "vinyl_cutting",
+    "three_d_scanning"
   ],
+  "key_machines": [
+    "table_saw",
+    "bandsaw",
+    "jointer",
+    "planer",
+    "wood_lathe",
+    "drum_sander",
+    "cnc_router_full_sheet",
+    "dust_collection",
+    "mig_welder",
+    "tig_welder",
+    "stick_or_oxy",
+    "plasma_cutter",
+    "manual_mill",
+    "metal_lathe",
+    "cnc_mill",
+    "brake_shear",
+    "forge",
+    "sewing_machines",
+    "industrial_sewing",
+    "serger",
+    "soldering_stations",
+    "oscilloscope",
+    "hot_air_rework",
+    "fdm_printers",
+    "resin_printer",
+    "laser_cutter",
+    "vinyl_cutter",
+    "desktop_cnc",
+    "three_d_scanner",
+    "vacuum_former",
+    "jewelry_bench"
+  ],
+  "other_equipment": "English wheel, slip roll, shrinker-stretcher, vertical panel saw, mortiser, IR IC heater, robot combat arena",
   "sources": [
     {
       "system": "ct_google_site",
@@ -74,6 +113,48 @@
       "url": "https://makerspace.network/?page=space-data&space=makerspace-ct",
       "retrieved": "2026-10-07",
       "note": "Listing confirmed by the space's own staff on makerspace.network: summary, capabilities (adding jewelry), access during staffed hours, open to non-members, monthly and annual membership, minors in supervised programs, current hours, phone and email. Cost left blank."
+    },
+    {
+      "system": "space_website",
+      "url": "https://app.makerspacect.com/Classes/RSS",
+      "retrieved": "2026-11-18",
+      "note": "Public events feed: MakerspaceCT's Wild Apricot events RSS ('MakerspaceCT upcoming events'); each item's date is the class start. Read nightly for the Events listing (Community Calendar, ct-makerspaces)."
+    },
+    {
+      "system": "space_website",
+      "url": "https://makerspacect.com/woodshop/",
+      "retrieved": "2026-11-18",
+      "note": "Own Wood Shop page: SawStop table saws, Powermatic 20\" and Delta 14\" bandsaws, Powermatic 8\" jointer, Powermatic 20\" and DeWalt 12\" planers, JET and Rockwell lathes, 22\" surface (drum) sander, Techno 4×8 CNC router, two 20HP Dustek dust collectors, Safety Speed panel saw, JET mortiser."
+    },
+    {
+      "system": "space_website",
+      "url": "https://makerspacect.com/metal/",
+      "retrieved": "2026-11-18",
+      "note": "Own Metal Shop page: ESAB and Lincoln MIG, Lincoln Squarewave TIG, oxy-acetylene, Hypertherm 80 plasma, gas forge and anvil, 60\" finger brake, 96\" power shear, slip roll, English wheel, shrinker-stretcher."
+    },
+    {
+      "system": "space_website",
+      "url": "https://makerspacect.com/machineshop/",
+      "retrieved": "2026-11-18",
+      "note": "Own Machine Shop page: two Bridgeport mills with DRO, South Bend and Victor manual lathes, Haas TM-1P CNC mill. No CNC lathe is named."
+    },
+    {
+      "system": "space_website",
+      "url": "https://makerspacect.com/textilesjewelry/",
+      "retrieved": "2026-11-18",
+      "note": "Own Textiles & Jewelry page: JUKI industrial sewing machines, Seiko walking foot, JUKI serger, jeweller's torches and polisher."
+    },
+    {
+      "system": "space_website",
+      "url": "https://makerspacect.com/plastics/",
+      "retrieved": "2026-11-18",
+      "note": "Own Plastics & 3D Printing page: Prusa MK3 printers, Form2 and Anycubic resin printers, Relovac vacuum former."
+    },
+    {
+      "system": "space_website",
+      "url": "https://makerspacect.com/digitalfab/",
+      "retrieved": "2026-11-18",
+      "note": "Own Electronics & Digital Fab page: Weller soldering stations, oscilloscopes, X-Tronic hot-air rework, IR IC heater, CO2 lasers, Shapeoko desktop CNC, US Cutter vinyl cutter, EinScan 3D scanner. The shop pages are undated and on the older .com domain."
     }
   ],
   "verification": {
@@ -83,7 +164,12 @@
     "gaps": [
       "address and coordinates come from the superseded Google Site and its map; the space has not been asked to confirm them",
       "monthly_cost_usd — membership prices are behind app.makerspacect.com and the space left cost blank",
-      "reported as both 28,000 sq ft (own site) and 20,000 sq ft (Hartford Business Journal); the space's own figure is used"
+      "reported as both 28,000 sq ft (own site) and 20,000 sq ft (Hartford Business Journal); the space's own figure is used",
+      "staff listed a CNC lathe (cnc_lathe) on 2026-10-07, but the Machine Shop page names only manual lathes; ask which is right",
+      "the robot combat arena is named on the own site but its page was not read"
     ]
+  },
+  "endpoints": {
+    "rss": "https://app.makerspacect.com/Classes/RSS"
   }
 }

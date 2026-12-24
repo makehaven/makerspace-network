@@ -1,6 +1,20 @@
-import { spaceById, label, CAPABILITY_DOMAINS, CAPABILITIES, completeness, VOCAB, REPO_URL } from '../data';
+import { spaceById, label, CAPABILITY_DOMAINS, CAPABILITIES, MAKING_AREAS, completeness, institutionalAccess, keyMachinesIn, VOCAB } from '../data';
+import type { ReactNode } from 'react';
 import { href, navigate } from '../App';
 import Logo from '../components/Logo';
+import { openFeedback } from '../components/FeedbackButton';
+
+/** Straight to this space's own editor. The public pages don't load Firebase,
+ *  so they can't tell staff from visitors; the editor does, and offers anyone
+ *  who isn't staff yet the way to join the space first. */
+function EditListing({ id, children }: { id: string; children: ReactNode }) {
+  return (
+    <a href={href('space-data', { space: id })}
+       onClick={(e) => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); navigate('space-data', { space: id }); }}>
+      {children}
+    </a>
+  );
+}
 
 export default function SpacePage({ id }: { id: string }) {
   const s = spaceById(id);
@@ -8,8 +22,13 @@ export default function SpacePage({ id }: { id: string }) {
 
   const ops = s.operations ?? {};
   const addr = s.address ?? {};
+  // A closed space's domain lapses and gets taken over, so never link it.
+  const closed = s.status === 'closed';
+  const website = closed ? undefined : s.contact?.website;
   const { missing } = completeness(s);
   const caps = new Set(s.capabilities ?? []);
+  // Capabilities a key machine already says, so the page doesn't say them twice.
+  const implied = new Set((s.key_machines ?? []).map((m) => VOCAB.KeyMachine.get(m)?.capability).filter(Boolean) as string[]);
   const mapQuery = addr.latitude !== undefined
     ? `${addr.latitude},${addr.longitude}`
     : [s.name, addr.street, addr.locality, addr.region].filter(Boolean).join(', ');
@@ -28,6 +47,13 @@ export default function SpacePage({ id }: { id: string }) {
             </p>
             <h1>{s.name}</h1>
             {s.summary && <p className="lede">{s.summary}</p>}
+            {!closed && <p className="edit-listing">Run {s.name}? <EditListing id={s.id}>Update this listing</EditListing></p>}
+            {institutionalAccess(s) === 'restricted' && (
+              <p className="notice access-note"><strong>Not open to the public.</strong> This space is for its own {s.kind === 'school_makerspace' || s.kind === 'university_makerspace' ? 'students and staff' : 'members or affiliates'}. For a workshop you can join, see the community makerspaces nearby.</p>
+            )}
+            {institutionalAccess(s) === 'unconfirmed' && (
+              <p className="notice access-note"><strong>{s.kind === 'school_makerspace' ? 'A school space.' : 'A campus space.'}</strong> These are usually for their own students and staff. We have not confirmed whether anyone else can use it, so ask before you visit.</p>
+            )}
           </div>
         </div>
       </section>
@@ -35,21 +61,26 @@ export default function SpacePage({ id }: { id: string }) {
       <div className="wrap" style={{ paddingTop: 26 }}>
         <div className="detail-grid">
           <div>
-            {(s.capabilities?.length ?? 0) > 0 && (
+            {((s.capabilities?.length ?? 0) > 0 || (s.key_machines?.length ?? 0) > 0) && (
               <section className="section">
                 <h2>What you can make here</h2>
-                {CAPABILITY_DOMAINS.map((d) => {
-                  const inDomain = CAPABILITIES.filter((c) => c.domain === d.id && caps.has(c.id));
-                  if (!inDomain.length) return null;
+                {/* Each area lists its key machines first, then whatever else the
+                    space does there that those machines don't already say. */}
+                {[...MAKING_AREAS, ...CAPABILITY_DOMAINS.filter((d) => !MAKING_AREAS.some((a) => a.domains.includes(d.id))).map((d) => ({ ...d, domains: [d.id] }))].map((a) => {
+                  const machines = keyMachinesIn(s, a.id);
+                  const others = CAPABILITIES.filter((c) => a.domains.includes(c.domain ?? '') && caps.has(c.id) && !implied.has(c.id));
+                  if (!machines.length && !others.length) return null;
                   return (
-                    <div className="cap-domain" key={d.id}>
-                      <h4>{d.label}</h4>
+                    <div className="cap-domain" key={a.id}>
+                      <h4>{a.label}</h4>
                       <div className="tags">
-                        {inDomain.map((c) => <span className="tag on" key={c.id}>{c.label}</span>)}
+                        {machines.map((m) => <span className="tag on" key={m.id}>{m.label}</span>)}
+                        {others.map((c) => <span className="tag" key={c.id}>{c.label}</span>)}
                       </div>
                     </div>
                   );
                 })}
+                {s.other_equipment && <p className="other-equipment"><strong>Also:</strong> {s.other_equipment}</p>}
                 {s.verification.status === 'imported' && (
                   <p style={{ fontSize: '0.85rem', color: 'var(--ink-3)', marginTop: 10 }}>
                     Inferred from published descriptions, not confirmed by the space.
@@ -62,12 +93,15 @@ export default function SpacePage({ id }: { id: string }) {
               <h2>Practical detail</h2>
               <dl className="kv">
                 {ops.access_model && (<><dt>Getting in</dt><dd>{label('AccessModel', ops.access_model)}</dd></>)}
-                {ops.public_access !== undefined && (
+                {ops.public_access !== undefined ? (
                   <><dt>Non-members</dt><dd>{ops.public_access ? 'Can use the space by some route' : 'Members or affiliates only'}</dd></>
+                ) : institutionalAccess(s) === 'unconfirmed' && (
+                  <><dt>Non-members</dt><dd>Not confirmed</dd></>
                 )}
                 {(ops.membership_models?.length ?? 0) > 0 && (
-                  <><dt>Membership</dt><dd>{ops.membership_models!.map((m) => label('MembershipModel', m)).join(', ')}</dd></>
+                  <><dt>Ways in</dt><dd>{ops.membership_models!.map((m) => label('MembershipModel', m)).join(', ')}</dd></>
                 )}
+                {ops.eligibility && (<><dt>Who can use it</dt><dd>{label('Eligibility', ops.eligibility)}</dd></>)}
                 {ops.monthly_cost_usd && (
                   <><dt>Monthly</dt><dd>
                     ${ops.monthly_cost_usd.min}{ops.monthly_cost_usd.max ? `–$${ops.monthly_cost_usd.max}` : ''}
@@ -85,17 +119,11 @@ export default function SpacePage({ id }: { id: string }) {
             {missing.length > 0 && (
               <div className="notice section">
                 <h4>Still to confirm</h4>
-                <p style={{ margin: '4px 0 6px' }}>
-                  Written down as missing rather than guessed at:
-                </p>
                 <ul>{missing.map((m) => <li key={m}>{m}</li>)}</ul>
                 <p style={{ margin: '10px 0 0' }}>
                   If you run this space,{' '}
-                  <a href={href('for-spaces')}
-                     onClick={(e) => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); navigate('for-spaces'); }}>
-                    claim the listing
-                  </a>{' '}and the record becomes yours to correct — or{' '}
-                  <a href={`${REPO_URL}/blob/main/data/spaces/${s.id}.json`}>edit the file directly</a>.
+                  <EditListing id={s.id}>fill these in on your listing</EditListing>, or{' '}
+                  <button type="button" className="linkish" onClick={() => openFeedback(`Correction for ${s.name}: `)}>suggest a correction</button>.
                 </p>
               </div>
             )}
@@ -148,12 +176,17 @@ export default function SpacePage({ id }: { id: string }) {
                   </a>
                 </p>
               )}
-              {s.contact?.website && <p style={{ margin: '0 0 4px' }}><a href={s.contact.website}>{new URL(s.contact.website).hostname}</a></p>}
+              {website && <p style={{ margin: '0 0 4px' }}><a href={website}>{new URL(website).hostname}</a></p>}
+              {closed && s.contact?.website && (
+                <p style={{ margin: '0 0 4px', color: 'var(--ink-2)' }}>
+                  Former website: {new URL(s.contact.website).hostname} (not linked because the space has closed).
+                </p>
+              )}
               {s.contact?.email && <p style={{ margin: '0 0 4px' }}><a href={`mailto:${s.contact.email}`}>{s.contact.email}</a></p>}
               {s.contact?.phone && <p style={{ margin: 0 }}>{s.contact.phone}</p>}
-              {s.contact?.website && (
+              {website && (
                 <p style={{ marginTop: 12, marginBottom: 0 }}>
-                  <a className="btn" href={s.contact.website}>Visit site</a>
+                  <a className="btn" href={website}>Visit site</a>
                 </p>
               )}
             </div>
@@ -162,8 +195,8 @@ export default function SpacePage({ id }: { id: string }) {
               <div className="aside" style={{ marginBottom: 14 }}>
                 <h3>Live status</h3>
                 <p style={{ margin: 0 }}>
-                  This space publishes a <a href="https://spaceapi.io">SpaceAPI</a> endpoint —
-                  it is the authority for anything it carries.
+                  This space publishes its own live status through{' '}
+                  <a href="https://spaceapi.io">SpaceAPI</a>.
                 </p>
               </div>
             )}
@@ -182,9 +215,8 @@ export default function SpacePage({ id }: { id: string }) {
             <div className="card" style={{ marginTop: 14 }}>
               <h3>Part of {s.name}?</h3>
               <p className="muted" style={{ margin: '6px 0 10px' }}>
-                Join the network as someone connected to this space: get invited to the
-                meetings that concern it, find your counterparts at other spaces, and keep the
-                listing current.
+                Join the network to keep this listing current, meet people at other spaces,
+                and get invited to meetings that concern your space.
               </p>
               <a className="btn ghost" href={href('join', { space: s.id })}
                  onClick={(e) => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); navigate('join', { space: s.id }); }}>

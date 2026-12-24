@@ -18,8 +18,19 @@
     "test:rules": "firebase emulators:exec --only firestore --project makerspace-net \"node --test test/rules.test.mjs\"",
     "deploy:rules": "firebase deploy --only firestore:rules",
     "dev:emulated": "VITE_USE_EMULATORS=1 vite",
-    "test:inbound": "npm --prefix functions run build && firebase emulators:exec --only firestore,functions --project makerspace-net \"node --test test/inbound.test.mjs\"",
-    "test:standards": "node --test test/standards.test.mjs"
+    "test:inbound": "npm --prefix functions run build && sh test/with-event-env.sh firebase emulators:exec --only firestore,functions --project makerspace-net \"node --test test/inbound.test.mjs\"",
+    "test:standards": "node --test test/standards.test.mjs",
+    "test:annual-import": "node --test test/annual-import.test.mjs",
+    "test:assistant": "npm --prefix functions run build && node --test test/assistant.test.mjs",
+    "test:assistant:e2e": "npm --prefix functions run build && sh test/with-event-env.sh firebase emulators:exec --only auth,firestore,functions --project makerspace-net \"node --test test/assistant-e2e.test.mjs\"",
+    "test:basics": "npm --prefix functions run build && node --test test/basics.test.mjs",
+    "test:out-of-region": "npm --prefix functions run build && sh test/with-event-env.sh firebase emulators:exec --only auth,firestore,functions --project makerspace-net \"node --test test/out-of-region.test.mjs\"",
+    "test:events": "npm --prefix functions run build && node --test test/events.test.mjs",
+    "test:sso": "npm --prefix functions run build && node --test test/space-sign-in.test.mjs",
+    "test:sso:e2e": "npm --prefix functions run build && sh test/with-event-env.sh firebase emulators:exec --only auth,firestore,functions --project makerspace-net \"node --test test/space-sign-in-e2e.test.mjs\"",
+    "test:events:rules": "firebase emulators:exec --only firestore,storage --project makerspace-net \"node --test test/event-rules.test.mjs\"",
+    "test:events:e2e": "npm --prefix functions run build && sh test/with-event-env.sh firebase emulators:exec --only auth,firestore,functions,storage --project makerspace-net \"node --test test/events-e2e.test.mjs\"",
+    "test:events:browser": "playwright test --config test/browser/playwright.config.ts"
   },
   "dependencies": {
     "firebase": "^12.19.0",
@@ -28,6 +39,7 @@
   },
   "devDependencies": {
     "@firebase/rules-unit-testing": "^5.0.2",
+    "@playwright/test": "^1.64.1",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^4.3.4",

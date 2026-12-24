@@ -33,8 +33,21 @@
     "laser_cutting",
     "amateur_radio",
     "leatherwork",
-    "metalworking_machine"
+    "metalworking_machine",
+    "welding_mig_tig",
+    "cnc_router",
+    "blacksmithing",
+    "screen_printing"
   ],
+  "key_machines": [
+    "manual_mill",
+    "forge",
+    "soldering_stations",
+    "fdm_printers",
+    "laser_cutter",
+    "screen_printing"
+  ],
+  "other_equipment": "Two Epilog lasers (45W and 60W, 36×24 bed), several CNC routers and milling machines (sizes not given), pad printer, gritblaster, desoldering station",
   "sources": [
     {
       "system": "ct_google_site",
@@ -53,6 +66,18 @@
       "url": "https://nesit.org/",
       "retrieved": "2026-08-29",
       "note": "Own site: Fridays 7–10pm are member nights open to the public. Equipment named includes 3D printers (Prusa i3 MK3), two 60W Epilog laser cutters, CNC, woodworking, metalworking, electronics benches and leatherworking."
+    },
+    {
+      "system": "space_website",
+      "url": "https://www.meetup.com/hackerspace/events/ical/",
+      "retrieved": "2026-11-18",
+      "note": "Public events feed: NESIT's Meetup group calendar ('NESIT Makerspace'); its own site's feed is empty. Read nightly for the Events listing (Community Calendar, ct-makerspaces)."
+    },
+    {
+      "system": "space_website",
+      "url": "https://nesit.org/index.php/hardware-at-the-nesit-makerspace-and-how-to-use-it/",
+      "retrieved": "2026-11-18",
+      "note": "Own hardware page: metal shop with \"welders, grinders, saws, gritblasting, drilling, milling, forging\"; Weller soldering stations; six 3D printers; Epilog Mini Helix and Legend 36 EXT lasers; \"several CNC routers and milling machines\"; silk screening and pad printing."
     }
   ],
   "verification": {
@@ -66,9 +91,13 @@
       "membership_models",
       "monthly_cost_usd",
       "minor_policy",
-      "capabilities are inferred from prose on the superseded Google Site and are not confirmed",
       "membership prices and member access hours are not published on their site",
-      "NESIT announced an equipment refresh for 2026 — recheck the capability list after it lands"
+      "NESIT announced an equipment refresh for 2026 — recheck the capability list after it lands",
+      "the wood shop names no machines, the welders are not said to be MIG, TIG or stick, and the CNC routers' sizes are not given",
+      "pcb_fabrication, amateur_radio and leatherwork rest on blog category names only"
     ]
+  },
+  "endpoints": {
+    "ical": "https://www.meetup.com/hackerspace/events/ical/"
   }
 }

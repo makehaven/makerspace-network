@@ -27,7 +27,7 @@
     "access_model": "member_extended_hours",
     "public_access": true,
     "membership_models": [
-      "monthly_membership"
+      "membership"
     ],
     "monthly_cost_usd": {
       "min": 30,
@@ -42,7 +42,31 @@
     "printmaking",
     "screen_printing",
     "weaving_fiber",
-    "glass_work"
+    "glass_work",
+    "wood_turning",
+    "textiles_sewing",
+    "electronics_bench",
+    "three_d_printing_fdm",
+    "cnc_router"
+  ],
+  "key_machines": [
+    "table_saw",
+    "bandsaw",
+    "jointer",
+    "planer",
+    "wood_lathe",
+    "sewing_machines",
+    "industrial_sewing",
+    "serger",
+    "soldering_stations",
+    "oscilloscope",
+    "hot_air_rework",
+    "reflow_oven",
+    "fdm_printers",
+    "desktop_cnc",
+    "screen_printing",
+    "printing_press",
+    "glass_studio"
   ],
   "sources": [
     {
@@ -62,6 +86,42 @@
       "url": "https://www.sparkmakerspace.org/",
       "retrieved": "2026-08-29",
       "note": "Own site: 7 Union Street; sliding-scale membership $30–$65/month; facility access 6am–10pm daily; public meetups with a $5 suggested donation, open to ages 12 and up with under-18s accompanied by an adult."
+    },
+    {
+      "system": "space_website",
+      "url": "https://calendar.google.com/calendar/ical/sparkmakerspace.org_dhrku4nfnksqnh0g7lk47j73jg%40group.calendar.google.com/public/basic.ics",
+      "retrieved": "2026-11-18",
+      "note": "Public events feed: SPARK's public Google calendar ('Spark Events'); includes members-only sessions, which listings drop. Read nightly for the Events listing (Community Calendar, ct-makerspaces)."
+    },
+    {
+      "system": "space_website",
+      "url": "https://www.sparkmakerspace.org/wood-working",
+      "retrieved": "2026-11-18",
+      "note": "Own Woodshop page, with wiki.sparkmakerspace.org Woodshop (edited April 2024): industrial table saw, bandsaw, jointer, planer, lathe, radial arm saw, X-Carve."
+    },
+    {
+      "system": "space_website",
+      "url": "https://www.sparkmakerspace.org/fiber-arts",
+      "retrieved": "2026-11-18",
+      "note": "Own Fiber Arts Studio page: basic sewing machines, a commercial machine and a serger. No loom is named."
+    },
+    {
+      "system": "space_website",
+      "url": "https://www.sparkmakerspace.org/painting-drawing-and-printmaking",
+      "retrieved": "2026-11-18",
+      "note": "Own Print Shop page: rolling mill press, Yudu screen-printing units, exposure tables and darkroom."
+    },
+    {
+      "system": "space_website",
+      "url": "https://www.sparkmakerspace.org/electronics",
+      "retrieved": "2026-11-18",
+      "note": "Own Electronics & Technology Lab page, with the wiki Electronics page (edited January 2022): Weller WES51 stations, analog and USB oscilloscopes, X-Tronic 5040 hot-air rework, T-962 reflow oven, Autodrop3d printer."
+    },
+    {
+      "system": "space_website",
+      "url": "https://www.sparkmakerspace.org/glass-arts",
+      "retrieved": "2026-11-18",
+      "note": "Own Stained Glass Studio page. The studio is named; its equipment is not itemised."
     }
   ],
   "verification": {
@@ -70,7 +130,11 @@
     "gaps": [
       "address and coordinates come from the superseded Google Site and its map; neither has been confirmed with the space",
       "email",
-      "capabilities are inferred from prose on the superseded Google Site and are not confirmed"
+      "key machines come from the space's own pages and wiki (edited 2022–2024); its /workstations page still marks the woodshop and electronics lab \"coming soon\"",
+      "weaving_fiber rests on the Fiber Arts Studio's name; no loom or knitting machine is named"
     ]
+  },
+  "endpoints": {
+    "ical": "https://calendar.google.com/calendar/ical/sparkmakerspace.org_dhrku4nfnksqnh0g7lk47j73jg%40group.calendar.google.com/public/basic.ics"
   }
 }

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useSession } from '../session';
 import { SPACES, spaceById } from '../../data';
-import { navigate } from '../../App';
+import { href, navigate } from '../../App';
 import {
   domainOfEmail, domainOfUrl, normalizeUrl, isCommonEmailDomain, US_STATES, stateName, ORGANISER_ROLES, STAFF_ROLES,
   type ContactPreference, type SpaceRole, type Membership, type PartnerType, type SpaceIndex,
@@ -10,8 +10,12 @@ import {
   joinSpace, updateProfile, updateRosterSettings, bootstrapNetworkAdmin, getSpaceIndex, listSpaceIndex, type JoinOutcome,
 } from '../db';
 import { can } from '../capabilities';
+import { PRIVACY_LINE } from '../compare';
 import { PendingInvitations } from './Invitations';
-import { getListingSubmission, getSpaceMetrics, reportingYear } from '../spaceData';
+import { METRIC_SECTIONS, getListingSubmission, getSpaceMetrics, reportingYear } from '../spaceData';
+import { getAssessment } from '../standardsData';
+import { FRAMEWORK } from '../../standards/framework';
+import { eventsForSpace, setEventPartner } from '../db';
 import { FUNCTIONS, PARTNER_TYPES, PageLink, SignIn, StatusPill, partnerTypeLabel, roleLabel } from './shared';
 
 const BOOTSTRAP = ['jrlogan@makehaven.org'];
@@ -29,18 +33,24 @@ export default function Join({ spaceId }: { spaceId?: string }) {
     <>
       <section className="hero">
         <div className="wrap narrow">
-          <p className="eyebrow">People</p>
-          <h1>{s.person ? 'Your space' : 'Join the network'}</h1>
+          <p className="eyebrow">For organisers</p>
+          <h1>{s.person ? 'Your space' : 'Connect your space or organisation'}</h1>
           <p className="lede">
-            Sign up as someone connected to a makerspace, or to an organisation that works with
-            them — an agency, funder, support organisation, school or network. You'll be reachable
-            for the meetings that concern you, you'll be able to find your counterparts in any
-            state, and when you move on, someone else can pick up where you left off.
+            For people who run or work at a makerspace, or at an agency, funder, school or other
+            organisation that works with makerspaces. Once you join, you can find people at other
+            spaces and get invited to meetings that concern you.
           </p>
+          {!s.person && (
+            <p className="notice info" style={{ marginTop: 16 }}>
+              <strong>A member, not staff?</strong>{' '}
+              <a href={href('maker-edit')}>Make a maker profile</a> instead and choose your
+              makerspace as your home space.
+            </p>
+          )}
         </div>
       </section>
       <div className="wrap narrow" style={{ paddingTop: 30, paddingBottom: 60 }}>
-        {s.status === 'signed_out' && <SignIn why={inviteId ? 'You have been invited. Sign in with the email address the invitation was sent to.' : undefined} />}
+        {s.status === 'signed_out' && <SignIn context={inviteId ? 'invitation' : 'organisation'} why={inviteId ? 'You have been invited. Sign in with the email address the invitation was sent to.' : undefined} />}
         {s.status === 'signed_in' && <BootstrapAdmin />}
         {s.status === 'signed_in' && <PendingInvitations key={accepted} focusId={inviteId} onAccepted={() => setAccepted((n) => n + 1)} onLoaded={setInvited} />}
         {s.status === 'signed_in' && invited > 0 && !s.person && !joining && (
@@ -48,7 +58,8 @@ export default function Join({ spaceId }: { spaceId?: string }) {
         )}
         {s.status === 'signed_in' && !(invited > 0 && !s.person && !joining) && (!s.person || joining || (spaceId && !s.memberships.some((m) => m.space_id === spaceId)))
           ? <JoinForm presetSpaceId={spaceId} onDone={() => { setJoining(false); void s.refresh(); }} />
-          : s.status === 'signed_in' && <Profile onJoinAnother={() => setJoining(true)} />}
+          // Someone invited who has no profile yet has only the invitation to answer.
+          : s.status === 'signed_in' && s.person && <Profile onJoinAnother={() => setJoining(true)} />}
       </div>
     </>
   );
@@ -96,7 +107,10 @@ function JoinForm({ presetSpaceId, onDone }: { presetSpaceId?: string; onDone: (
   // exists in the index, so partner mode searches that instead.
   const [mode, setMode] = useState<'makerspace' | 'partner'>('makerspace');
   const [partners, setPartners] = useState<(SpaceIndex & { id: string })[]>([]);
-  const [role, setRole] = useState<SpaceRole>('space_contact');
+  // No role is preselected when the email matches: preselecting "keep me in
+  // the loop" meant someone who came to claim their listing and pressed Join
+  // became a contact who could edit nothing, with the listing still unclaimed.
+  const [picked, setPicked] = useState<SpaceRole | null>(null);
   const [functions, setFunctions] = useState<string[]>([]);
   const [pref, setPref] = useState<ContactPreference>('relay');
   const [invitations, setInvitations] = useState(true);
@@ -110,6 +124,8 @@ function JoinForm({ presetSpaceId, onDone }: { presetSpaceId?: string; onDone: (
   const spaceDomain = domainOfUrl(space?.contact?.website);
   const domainOk = !!space && !!spaceDomain && spaceDomain === emailDomain
     && !isCommonEmailDomain(emailDomain) && user.emailVerified;
+  const role: SpaceRole = domainOk ? picked ?? 'space_contact' : 'space_contact';
+  const mustPick = mode === 'makerspace' && !proposing && domainOk && !picked;
   const organiser = mode === 'partner' || ORGANISER_ROLES.includes(role);
 
   useEffect(() => {
@@ -121,7 +137,7 @@ function JoinForm({ presetSpaceId, onDone }: { presetSpaceId?: string; onDone: (
     if (!chosen || proposing) { setIndexed(null); return; }
     getSpaceIndex(chosen).then((x) => setIndexed(!!x)).catch(() => setIndexed(false));
   }, [chosen, proposing]);
-  useEffect(() => { if (!domainOk) setRole('space_contact'); }, [domainOk]);
+  useEffect(() => { if (!domainOk) setPicked(null); }, [domainOk]);
   useEffect(() => { if (!organiser) setPref('relay'); }, [organiser]);
 
   const partnerMatches = useMemo(() => {
@@ -174,7 +190,7 @@ function JoinForm({ presetSpaceId, onDone }: { presetSpaceId?: string; onDone: (
           <p>
             You're now {outcome.role === 'space_admin' ? 'the admin of' : 'listed at'} <strong>{spaceName}</strong>
             {outcome.claimed && ' and have claimed its listing'}. You can see and reach verified people
-            across the network on the <PageLink page="people">People</PageLink> page.
+            across the network on the <PageLink page="people">space and partner roster</PageLink> page.
           </p>
         ) : outcome.role === 'partner' ? (
           <p>
@@ -185,7 +201,7 @@ function JoinForm({ presetSpaceId, onDone }: { presetSpaceId?: string; onDone: (
         ) : (
           <p>
             You're listed at <strong>{spaceName}</strong> as a contact, waiting for confirmation by{' '}
-            {outcome.reason === 'proposed' ? 'the network admin, who will also add the space to the directory'
+            {outcome.reason === 'proposed' ? "the network admin. Once your makerspace is accepted you become its admin, and can answer its numbers and connect an AI assistant. We'll email you"
               : outcome.reason === 'already_claimed' ? "the space's existing admin or the steward"
               : "the space's admin or the regional steward"}. You'll get meeting invitations once confirmed.
           </p>
@@ -209,7 +225,7 @@ function JoinForm({ presetSpaceId, onDone }: { presetSpaceId?: string; onDone: (
       <h2>{mode === 'partner' ? 'Your organisation' : 'Your space'}</h2>
       {!chosen && !proposing && (
         <div className="radios compact">
-          <label className="radio"><input type="radio" checked={mode === 'makerspace'} onChange={() => { setMode('makerspace'); setSearch(''); }} /> I'm part of a makerspace</label>
+          <label className="radio"><input type="radio" checked={mode === 'makerspace'} onChange={() => { setMode('makerspace'); setSearch(''); }} /> I work at, help run or volunteer for a makerspace</label>
           <label className="radio"><input type="radio" checked={mode === 'partner'} onChange={() => { setMode('partner'); setSearch(''); }} /> I'm at an organisation that works with makerspaces — an agency, funder, support organisation, school, company or network</label>
         </div>
       )}
@@ -252,7 +268,7 @@ function JoinForm({ presetSpaceId, onDone }: { presetSpaceId?: string; onDone: (
             </ul>
           )}
           <p className="muted" style={{ marginTop: 10 }}>
-            Not listed? The directory is Connecticut so far, and the network is not.{' '}
+            Not listed? The public directory only covers Connecticut so far, but a makerspace anywhere can join.{' '}
             <button type="button" className="linkish" onClick={() => setProposing(true)}>Add your space</button>
           </p>
           <p className="muted">
@@ -292,7 +308,7 @@ function JoinForm({ presetSpaceId, onDone }: { presetSpaceId?: string; onDone: (
           <p className="muted">
             {mode === 'partner'
               ? <>You'll be a pending partner until the network admin confirms the organisation and you.{' '}</>
-              : <>You'll be a pending contact until the network admin adds the space to the directory.{' '}</>}
+              : <>You'll be a pending contact until the network admin accepts your makerspace. Then you become its admin and can answer its numbers.{' '}</>}
             <button type="button" className="linkish" onClick={() => setProposing(false)}>{mode === 'partner' ? 'Pick a listed organisation instead' : 'Pick a listed space instead'}</button></p>
         </div>
       )}
@@ -305,9 +321,9 @@ function JoinForm({ presetSpaceId, onDone }: { presetSpaceId?: string; onDone: (
           <h2>Your role there</h2>
           {mode === 'partner' ? (
             <p className="muted">
-              You'll join as an ecosystem partner. A steward confirms every partner — an email at the
-              organisation's domain isn't enough on its own — and once confirmed you can see and reach
-              people at makerspaces across the network, and they can reach you.
+              You'll join as a partner. A steward confirms every partner, even with an email at the
+              organisation's domain. Once confirmed, you and people at makerspaces in the network
+              can contact each other.
             </p>
           ) : domainOk ? (
             <div className="radios">
@@ -316,8 +332,8 @@ function JoinForm({ presetSpaceId, onDone }: { presetSpaceId?: string; onDone: (
                 ['space_editor', 'I\'m on the staff — editor', 'Answer the listing and annual data. Your email or phone can be shown to verified people.'],
                 ['space_contact', 'Keep me in the loop', 'Meeting invitations and the people directory. Messages reach you by relay.'],
               ] as const).map(([r, title, body]) => (
-                <label key={r} className={`radio ${role === r ? 'on' : ''}`}>
-                  <input type="radio" name="role" checked={role === r} onChange={() => setRole(r)} />
+                <label key={r} className={`radio ${picked === r ? 'on' : ''}`}>
+                  <input type="radio" name="role" checked={picked === r} onChange={() => setPicked(r)} />
                   <span><strong>{title}</strong><br /><span className="muted">{body}</span></span>
                 </label>
               ))}
@@ -359,7 +375,8 @@ function JoinForm({ presetSpaceId, onDone }: { presetSpaceId?: string; onDone: (
 
           {error && <p className="error">{error}</p>}
           <div className="btn-row">
-            <button className="btn" disabled={busy || !name.trim() || (indexed === false && !proposing && mode === 'makerspace')
+            {mustPick && <span className="muted">Choose your role there to continue.</span>}
+            <button className="btn" disabled={busy || !name.trim() || mustPick || (indexed === false && !proposing && mode === 'makerspace')
               || (proposing && mode === 'partner' && !proposal.partner_type)}>
               {busy ? 'Joining…' : 'Join'}
             </button>
@@ -374,6 +391,9 @@ function JoinForm({ presetSpaceId, onDone }: { presetSpaceId?: string; onDone: (
 // already answered, in which case it is a link they can come back to.
 function StaffNext({ spaceId, onDone }: { spaceId: string; onDone: () => void }) {
   const [started, setStarted] = useState<boolean | null>(null);
+  // Sent here by "Ask a colleague"? Go back to the part they were asked about.
+  const q = new URLSearchParams(window.location.search);
+  const dest = { space: spaceId, tab: q.get('tab') ?? 'annual', ...(q.get('section') ? { section: q.get('section')! } : {}) };
   useEffect(() => {
     Promise.all([getListingSubmission(spaceId), getSpaceMetrics(spaceId, reportingYear())])
       .then(([l, m]) => setStarted(!!l || !!m)).catch(() => setStarted(true));
@@ -384,15 +404,15 @@ function StaffNext({ spaceId, onDone }: { spaceId: string; onDone: () => void })
       <p className="muted">Your space's listing and annual data have been started by a colleague. You can review or add to them any time from your space card.</p>
       <div className="btn-row">
         <button className="btn" onClick={onDone}>Continue</button>
-        <PageLink className="btn ghost" page="space-data" params={{ space: spaceId }}>Review your space's data</PageLink>
+        <PageLink className="btn ghost" page="space-data" params={dest}>Review your space's data</PageLink>
       </div>
     </>
   ) : (
     <>
       <h3>Next: tell the network about your space</h3>
-      <p>Start with the network's annual data — members, square feet, staff, finances. It saves as you go, is private to your space and the steward, and is only ever published in totals. The public listing and the Standards self-assessment are there too, whenever you're ready.</p>
+      <p>Start with the network's annual data — members, square feet, staff, finances. It saves as you go, and only your staff and the network's stewards see your answers. {PRIVACY_LINE} The public listing and the Standards self-assessment are there too, whenever you're ready.</p>
       <div className="btn-row">
-        <PageLink className="btn" page="space-data" params={{ space: spaceId, tab: 'annual' }}>Answer now</PageLink>
+        <PageLink className="btn" page="space-data" params={dest}>Answer now</PageLink>
         <button className="btn ghost" onClick={onDone}>Later</button>
       </div>
     </>
@@ -400,6 +420,42 @@ function StaffNext({ spaceId, onDone }: { spaceId: string; onDone: () => void })
 }
 
 // ---------- signed in and already a member ----------
+
+/** Events a space's staff can bring their community to: their own link to share
+ *  and how many have come through it. Names only for people who opted to share. */
+function SpaceEvents({ spaceId, spaceName }: { spaceId: string; spaceName: string }) {
+  const s = useSession();
+  const [rows, setRows] = useState<Awaited<ReturnType<typeof eventsForSpace>>>([]);
+  const [copied, setCopied] = useState<string | null>(null);
+  useEffect(() => { eventsForSpace(spaceId).then(setRows).catch(() => undefined); }, [spaceId]);
+  return (
+    <>
+      {rows.map((e) => {
+        const link = `${e.public_url}?ref=${spaceId}`;
+        return (
+          <div key={e.id} className="notice info" style={{ marginTop: 12 }}>
+            <h4>{e.title}, {e.date_label}</h4>
+            {e.partner
+              ? <p style={{ margin: '0 0 8px' }}><span className="pill ok">Partner</span> {spaceName} is listed on the event page. <button className="linkish" onClick={async () => { await setEventPartner(e.id, spaceId, spaceName, s.user!.uid, false); setRows(await eventsForSpace(spaceId)); }}>Remove</button></p>
+              : <p style={{ margin: '0 0 8px' }}><button className="btn small" onClick={async () => { await setEventPartner(e.id, spaceId, spaceName, s.user!.uid, true); setRows(await eventsForSpace(spaceId)); }}>Become a partner</button> <span className="muted">You agree to share it with your community and send at least one person. {spaceName} is listed on the event page, and you get a discount code for your members.</span></p>}
+            <p style={{ margin: '0 0 8px' }}>
+              Share this link with your community. {e.home + e.referred > 0
+                ? <>So far: {e.home} registered with this as their home space, {e.referred} through your link.</>
+                : 'People who register through it are counted for your space.'}
+            </p>
+            <code>{link}</code>{' '}
+            <button className="linkish" onClick={async () => { await navigator.clipboard.writeText(link); setCopied(e.id); }}>{copied === e.id ? 'Copied' : 'Copy'}</button>
+            {e.partner && (e.kit ? <div style={{ marginTop: 10 }}>
+              {e.kit.seat_code && <p style={{ margin: '0 0 4px' }}><strong>Your free seat</strong> (one person): <code>{e.kit.seat_code}</code> · <code>{`${e.public_url}?ref=${spaceId}&code=${e.kit.seat_code}#register`}</code></p>}
+              <p style={{ margin: 0 }}><strong>A discount for your members</strong>{e.member_price_cents != null && ` ($${(e.member_price_cents / 100).toFixed(0)})`}: <code>{e.kit.member_code}</code> · <code>{`${e.public_url}?ref=${spaceId}&code=${e.kit.member_code}#register`}</code></p>
+            </div> : <p className="muted" style={{ margin: '8px 0 0' }}>Your members' code is being made and emailed to you; refresh in a minute to see it here.</p>)}
+            {e.people.length > 0 && <p style={{ margin: '8px 0 0' }}>Coming, and happy for you to know: {e.people.map((p) => `${p.name} (${p.email})`).join(', ')}</p>}
+          </div>
+        );
+      })}
+    </>
+  );
+}
 
 function Profile({ onJoinAnother }: { onJoinAnother: () => void }) {
   const s = useSession();
@@ -438,14 +494,55 @@ function Profile({ onJoinAnother }: { onJoinAnother: () => void }) {
 
       <div className="btn-row">
         <button className="btn ghost" onClick={onJoinAnother}>Join another space or organisation</button>
-        {(s.verified || s.stewardship) && <PageLink page="people" className="btn">People across the network</PageLink>}
+        {(s.verified || s.stewardship) && <PageLink page="people" className="btn">Space and partner roster</PageLink>}
         {can(s, 'steward.view') && <PageLink page="steward" className="btn ghost">Steward tools</PageLink>}
       </div>
     </>
   );
 }
 
-function MembershipCard({ m, spaceName }: { m: Membership & { id: string }; spaceName: string }) {
+const shortDay = (iso: string) => new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+
+/** The three things a space's staff look after, each with where it stands, so
+ *  the next thing to do is the one that says "not started". */
+function SpaceStatus({ spaceId }: { spaceId: string }) {
+  const year = reportingYear();
+  const [st, setSt] = useState<{ listing: string; annual: string; standards: string } | null>(null);
+  useEffect(() => {
+    const quiet = <T,>(p: Promise<T>) => p.catch(() => undefined);
+    Promise.all([quiet(getListingSubmission(spaceId)), quiet(getSpaceMetrics(spaceId, year)), quiet(getAssessment(spaceId))]).then(([l, m, a]) => {
+      const fields = METRIC_SECTIONS.reduce((n, sec) => n + sec.fields.length, 0);
+      const answered = m ? Object.keys(m.metrics ?? {}).length + (m.untracked?.length ?? 0) : 0;
+      const scored = a ? Object.keys(a.answers ?? {}).length : 0;
+      setSt({
+        listing: l === undefined ? '' : !l ? 'Not reviewed yet: check what the directory says about you'
+          : l.status === 'merged' ? `In the directory, last updated ${shortDay(l.updated_at)}`
+          : `Sent ${shortDay(l.updated_at)}, waiting for the steward to merge`,
+        annual: m === undefined ? '' : !m ? 'Not started' : `${Math.min(answered, fields)} of ${fields} answered, saved ${shortDay(m.updated_at)}`,
+        standards: a === undefined ? '' : !a ? 'Not started' : `${scored} of ${FRAMEWORK.standards.length} answered`,
+      });
+    });
+  }, [spaceId, year]);
+  const rows: [string, string, Record<string, string>, string | undefined][] = [
+    // Only spaces in the directory have a public listing to look after.
+    ...(spaceById(spaceId) ? [['Public listing', 'What the directory says about you', { space: spaceId }, st?.listing] as [string, string, Record<string, string>, string | undefined]] : []),
+    [`${year} annual data`, 'Members, square feet, staff, finances. Private; others see only rounded middle figures', { space: spaceId, tab: 'annual' }, st?.annual],
+    ['Standards self-assessment', 'For your own improvement; stays with your staff', { space: spaceId, tab: 'standards' }, st?.standards],
+  ];
+  return (
+    <ul className="space-status">
+      {rows.map(([title, what, params, status]) => (
+        <li key={title}>
+          <PageLink page="space-data" params={params}><strong>{title}</strong></PageLink>
+          <span className="muted"> · {what}</span>
+          {status && <div className={status.startsWith('Not') ? 'status todo' : 'status'}>{status}</div>}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function MembershipCard({ m, spaceName, compact = false }: { m: Membership & { id: string }; spaceName: string; compact?: boolean }) {
   const s = useSession();
   const [functions, setFunctions] = useState(m.functions);
   const [pref, setPref] = useState<ContactPreference>(m.contact_preference);
@@ -462,29 +559,30 @@ function MembershipCard({ m, spaceName }: { m: Membership & { id: string }; spac
         <StatusPill status={m.status} />
         {m.state && <span className="muted">{stateName(m.state)}</span>}
       </div>
-      {m.status === 'active' && STAFF_ROLES.includes(m.role) && spaceById(m.space_id) && (
+      {m.status === 'active' && STAFF_ROLES.includes(m.role) && (
         <div className="manage">
           <h4>Manage {spaceName}</h4>
-          <p className="muted" style={{ margin: 0 }}>The space itself: the network's annual data (members, square feet, staff, finances), your Standards self-assessment (private to your staff), the public listing, and who is connected to it.</p>
-          <div className="btn-row">
-            <PageLink className="btn" page="space-data" params={{ space: m.space_id, tab: 'annual' }}>Annual data — members, sq ft, finances</PageLink>
-            <PageLink className="btn ghost" page="space-data" params={{ space: m.space_id, tab: 'standards' }}>Standards self-assessment</PageLink>
-            <PageLink className="btn ghost" page="space-data" params={{ space: m.space_id }}>Public listing</PageLink>
+          <SpaceStatus spaceId={m.space_id} />
+          <p className="manage-links">
+            {spaceById(m.space_id)
+              ? <PageLink page="space" params={{ space: m.space_id }}>See the public page</PageLink>
+              : <PageLink page="assistant">Connect an AI assistant</PageLink>}
             {m.role === 'space_admin' && <>
-              <PageLink className="btn ghost" page="steward" params={{ tab: 'people' }}>People &amp; requests</PageLink>
-              <PageLink className="btn ghost" page="steward" params={{ tab: 'invitations' }}>Invite colleagues</PageLink>
+              {' · '}<PageLink page="steward" params={{ tab: 'people' }}>People &amp; requests</PageLink>
+              {' · '}<PageLink page="steward" params={{ tab: 'invitations' }}>Invite colleagues</PageLink>
             </>}
-            <PageLink className="btn ghost" page="space" params={{ space: m.space_id }}>Public page</PageLink>
-          </div>
+          </p>
+          {spaceById(m.space_id) && <SpaceEvents spaceId={m.space_id} spaceName={spaceName} />}
         </div>
       )}
       {m.status === 'pending' && (
         <p className="muted">{m.role === 'partner'
           ? "Once a steward confirms you, you'll appear to other verified people and receive meeting invitations."
+          : m.space_id.startsWith('proposed-') ? 'The network admin is checking your makerspace. Once it is accepted you can answer its numbers and connect an AI assistant. We\'ll email you.'
           : "Once the space's admin or the steward confirms you, you'll appear to other verified people and receive meeting invitations."}</p>
       )}
 
-      <form className="you-at" onSubmit={async (e) => {
+      {compact ? <p className="muted" style={{ margin: '10px 0 0' }}><PageLink page="join">Your role and how people reach you</PageLink></p> : <form className="you-at" onSubmit={async (e) => {
         e.preventDefault();
         await updateRosterSettings(s.user!.uid, s.person!, m, spaceName, { functions, contact_preference: organiser ? pref : 'relay', invitations });
         setSaved(true); void s.refresh();
@@ -514,7 +612,7 @@ function MembershipCard({ m, spaceName }: { m: Membership & { id: string }; spac
           Invite me to network meetings that concern {spaceName}
         </label>
         <div className="btn-row"><button className="btn ghost" disabled={saved}>{saved ? 'Saved' : 'Save my settings'}</button></div>
-      </form>
+      </form>}
     </div>
   );
 }
