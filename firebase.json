@@ -44,6 +44,19 @@
           ]
         },
         {
+          "source": "/@(data|schema)/**/*.json",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "public, max-age=3600"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            }
+          ]
+        },
+        {
           "source": "/achievements/**/*.json",
           "headers": [
             {
@@ -93,6 +106,13 @@
         }
       ],
       "rewrites": [
+        {
+          "source": "/mcp",
+          "function": {
+            "functionId": "toolSearchMcp",
+            "region": "us-central1"
+          }
+        },
         {
           "source": "/api/events/mine",
           "function": {
@@ -183,6 +203,7 @@
         "*.log"
       ],
       "predeploy": [
+        "npm --prefix \"$PROJECT_DIR\" run build:directory",
         "npm --prefix \"$RESOURCE_DIR\" run build"
       ]
     }

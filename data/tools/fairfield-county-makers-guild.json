@@ -1,0 +1,34 @@
+{
+  "schema": "https://makerspace.network/schema/tool-profile/0.1.0.json",
+  "host": "fairfield-county-makers-guild",
+  "updated": "2026-12-24",
+  "license": "CC BY-SA 4.0",
+  "tools": [
+    {
+      "id": "shapeoko-cnc-router",
+      "name": "Shapeoko CNC router",
+      "capability": "cnc_router",
+      "model": "Shapeoko",
+      "software": [
+        "Carbide Motion"
+      ],
+      "notes": "Mentioned in a blog post, not an equipment list.",
+      "source": "https://www.fcmakers.org/",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "laser-cutter",
+      "name": "Laser cutter",
+      "capability": "laser_cutting",
+      "software": [
+        "LightBurn"
+      ],
+      "notes": "Mentioned in a blog post, not an equipment list.",
+      "source": "https://www.fcmakers.org/",
+      "checked": "2026-12-24"
+    }
+  ],
+  "gaps": [
+    "The space publishes no equipment list; these two machines are named in blog posts on its front page."
+  ]
+}

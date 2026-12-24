@@ -50,7 +50,7 @@ export interface Space {
   /** Capability id → CapabilityLevel id (basic, equipped, full_shop), where known. */
   capability_levels?: Record<string, string>;
   equipment?: { capability: string; brand?: string; model?: string; count?: number; notes?: string }[];
-  endpoints?: { spaceapi?: string; ical?: string; rss?: string };
+  endpoints?: { spaceapi?: string; tools?: string; tool_mcp?: string; ical?: string; rss?: string };
   external_refs?: { system: string; id: string; url?: string }[];
   standards?: { participating?: boolean; level?: string; assessed_on?: string; shared_publicly?: boolean };
   reciprocity?: Record<string, unknown>;
@@ -69,7 +69,7 @@ export interface Region {
 }
 
 export interface EnumEntry {
-  id: string; label: string; domain?: string; description?: string;
+  id: string; label: string; domain?: string; parent?: string; description?: string;
   deprecated?: boolean; replaced_by?: string[];
   okw?: string; fablabs_io?: string; nexus?: string;
   url?: string; license?: string;

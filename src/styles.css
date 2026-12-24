@@ -846,3 +846,17 @@ details.form-card > summary { cursor: pointer; }
 .level-key ul { margin: 0; padding-left: 18px; }
 .level-key li { margin-bottom: 2px; }
 .tag .tag-level { opacity: 0.75; font-weight: 500; }
+
+/* ---------- find a tool ---------- */
+.tool-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 14px; }
+.tool-form label { font-size: 0.92rem; color: var(--ink-2); }
+.tool-form .search { display: block; width: 100%; margin: 4px 0 0; }
+.verdict { margin-left: auto; font-size: 0.88rem; font-weight: 600; color: var(--ink-2); }
+.verdict.fits { color: #1f6b3a; }
+.verdict.does_not_fit { color: var(--accent); }
+@media (prefers-color-scheme: dark) { .verdict.fits { color: #7fcf9b; } }
+.card ul.plain { margin: 0; padding-left: 18px; font-size: 0.94rem; color: var(--ink-2); }
+code.copy { display: inline-block; padding: 8px 12px; border: 1px solid var(--line-2); border-radius: var(--radius); user-select: all; overflow-wrap: anywhere; }
+.tool-group { border-top: 1px solid var(--line); padding: 10px 0; }
+.tool-group summary { cursor: pointer; }
+.tool-group ul { margin: 8px 0 0; padding-left: 20px; }

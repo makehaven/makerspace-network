@@ -52,6 +52,12 @@
       "url": "https://www.fcmakers.org/",
       "retrieved": "2026-08-29",
       "note": "Own site (fcmakers.com now redirects here): 3 Belden Ave, Norwalk; Open Nights every Tuesday at 7pm; info@fcmakers.org."
+    },
+    {
+      "system": "space_website",
+      "url": "https://www.fcmakers.org/",
+      "retrieved": "2026-12-24",
+      "note": "Equipment page read for the tool profile (data/tools/fairfield-county-makers-guild.json)."
     }
   ],
   "verification": {

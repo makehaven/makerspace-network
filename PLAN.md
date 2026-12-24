@@ -34,6 +34,7 @@ meetings, but a person can see and reach a verified person in any state.
 | Custom domains | **Live** — apex, `connecticut.` and `standards.` all resolve to Firebase and serve 200 over TLS (checked 2026-08-29) |
 | Standards of Excellence | **Moved into the site 2026-10-08** — framework as data (`data/standards/`), assessment under Your space, private to staff, summary shared on request. `docs/STANDARDS.md` |
 | fablabs.io importer | **Run once by hand**, not scripted |
+| Tool search for makers and AI assistants (`docs/TOOLS.md`) | **Built 2026-12-24, not deployed** — public read-only MCP server, "Find a tool" page, plain JSON files. 223 tools at 6 spaces, copied from public pages; none confirmed by a shop lead. No fabrication partners yet |
 | SpaceAPI consume / publish | **Not started** |
 | OKW export | **Not started** |
 | Events: tickets, sponsors, network follow-through (`docs/EVENTS.md`) | **Live Stripe configured 2026-11-14; sales closed.** Full sandbox checkout/refund/email tests passed; live checkout creation/expiry and local signature checks passed without charging. Bonanza times, terms and publication remain pending |
@@ -211,6 +212,21 @@ instructors for the spaces. Spec: `docs/GOVERNANCE.md` §Makers.
 - [ ] An open makers mailing list; groups still require `verified`
 - [ ] Prefill a profile from a registration
 - [ ] Demand by town, aggregate only, for the state's inventory work
+
+### Phase 0e — Tools and what they can make *(built, not deployed)*
+
+Spec: `docs/TOOLS.md`.
+
+- [x] Tool profile format a host publishes on its own site
+- [x] Public MCP server: find hosts and tools, check a part against real limits
+- [x] "Find a tool" page and tool lists on space pages
+- [x] First data: MakeHaven, UNH, FirstBuild, NESIT, Danbury, Fairfield County
+- [ ] Deploy the function, then the site
+- [ ] MakeHaven shop leads confirm limits for the waterjet, lasers, routers, Tormach and printers
+- [ ] MakeHaven publishes its own file (`asset_status`), then set `endpoints.tools`
+- [ ] Tool lists for MakerspaceCT, SHU, Yale CEID, Spark and the libraries
+- [ ] First fabrication partners, with their agreement
+- [ ] Signed-in tools for spaces to enter and correct their own profile
 
 ### Phase 1 — Standards of Excellence *(done; moved into the site)*
 

@@ -38,7 +38,15 @@
     "welding_mig_tig",
     "woodworking_machine",
     "three_d_printing_fdm",
-    "laser_cutting"
+    "laser_cutting",
+    "cnc_router",
+    "cnc_mill",
+    "vinyl_cutting",
+    "electronics_bench",
+    "wood_turning",
+    "sheet_metal",
+    "embroidery_machine",
+    "large_format_printing"
   ],
   "sources": [
     {
@@ -64,6 +72,12 @@
       "url": "https://www.stamfordcocreate.com/firstbuild/",
       "retrieved": "2026-11-18",
       "note": "Own page: 'Whether you are a maker, tinkerer, or just curious, stop in'; FirstBuild hours as recorded in hours_note; tools are reserved online, '(certification may be required)' for some metal shop tools; 47 John Street, Stamford 06902. Open to the public also stated by the CT steward (J.R. Logan), 2026-11-18."
+    },
+    {
+      "system": "space_website",
+      "url": "https://www.stamfordcocreate.com/firstbuild/",
+      "retrieved": "2026-12-24",
+      "note": "Equipment page read for the tool profile (data/tools/firstbuild-cocreate.json). Adds capabilities: cnc_mill, cnc_router, electronics_bench, embroidery_machine, large_format_printing, sheet_metal, vinyl_cutting, wood_turning."
     }
   ],
   "verification": {

@@ -1,7 +1,10 @@
+import { Suspense, lazy } from 'react';
 import { spaceById, label, CAPABILITY_DOMAINS, CAPABILITIES, completeness, VOCAB, institutionalAccess } from '../data';
 import { href, navigate } from '../App';
 import Logo from '../components/Logo';
 import { openFeedback } from '../components/FeedbackButton';
+
+const SpaceTools = lazy(() => import('../components/SpaceTools'));
 
 export default function SpacePage({ id }: { id: string }) {
   const s = spaceById(id);
@@ -74,6 +77,8 @@ export default function SpacePage({ id }: { id: string }) {
                 )}
               </section>
             )}
+
+            <Suspense fallback={null}><SpaceTools id={s.id} /></Suspense>
 
             <section className="section">
               <h2>Practical detail</h2>

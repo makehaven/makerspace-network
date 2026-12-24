@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://makerspace.network/schema/tool-profile/0.1.0.json",
+  "title": "Makerspace Network — Tool profile",
+  "description": "What one host (a makerspace or a fabrication partner) can make things with, in enough detail for a person or an AI to judge whether a part fits. A host publishes this file on its own site and lists the URL in endpoints.tools; until then the network keeps a copy in data/tools/<host>.json. An extension of Open Know-Where's ManufacturingEquipment. A missing field always means 'not known', never 'no'. Guide: docs/TOOLS.md. Enum values: enums.json.",
+  "type": "object",
+  "required": ["schema", "host", "updated", "tools"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": "https://makerspace.network/schema/tool-profile/0.1.0.json" },
+    "host": { "type": "string", "description": "The host's id in the network directory." },
+    "updated": { "type": "string", "description": "When the file was generated or last edited: a date, or a date and time." },
+    "license": { "type": "string" },
+    "tools": { "type": "array", "items": { "$ref": "#/$defs/tool" } },
+    "needs": {
+      "type": "array",
+      "description": "Equipment the host is looking for or has been asked for.",
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string" },
+          "capability": { "type": "string", "$comment": "enum: Capability" },
+          "note": { "type": "string" },
+          "url": { "type": "string", "format": "uri" }
+        }
+      }
+    },
+    "gaps": { "type": "array", "items": { "type": "string" }, "description": "What is known to be missing from this file as a whole." }
+  },
+  "$defs": {
+    "length": {
+      "type": "object",
+      "required": ["value", "unit"],
+      "additionalProperties": false,
+      "properties": {
+        "value": { "type": "number", "exclusiveMinimum": 0 },
+        "unit": { "enum": ["in", "mm"] }
+      }
+    },
+    "tool": {
+      "type": "object",
+      "required": ["id", "name", "capability"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "Stable within the host. Never reused." },
+        "name": { "type": "string" },
+        "capability": { "type": "string", "$comment": "enum: Capability" },
+        "brand": { "type": "string" },
+        "model": { "type": "string" },
+        "count": { "type": "integer", "minimum": 1 },
+        "url": { "type": "string", "format": "uri", "description": "The host's own page for this tool: instructions, videos, manuals." },
+        "work_area": {
+          "type": "object",
+          "description": "Largest part, in the unit the host uses. For sheet machines x and y are the bed; z is the clearance. Leave out an axis that is not known.",
+          "required": ["unit"],
+          "additionalProperties": false,
+          "properties": {
+            "x": { "type": "number", "exclusiveMinimum": 0 },
+            "y": { "type": "number", "exclusiveMinimum": 0 },
+            "z": { "type": "number", "exclusiveMinimum": 0 },
+            "unit": { "enum": ["in", "mm"] }
+          }
+        },
+        "materials": { "type": "array", "uniqueItems": true, "items": { "type": "string" }, "$comment": "enum: MaterialClass", "description": "Materials the host says this tool takes. Not exhaustive unless the host says so." },
+        "materials_prohibited": { "type": "array", "uniqueItems": true, "items": { "type": "string" }, "$comment": "enum: MaterialClass", "description": "Materials that must not go in this tool." },
+        "materials_note": { "type": "string" },
+        "max_thickness": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["material", "value", "unit"],
+            "additionalProperties": false,
+            "properties": {
+              "material": { "type": "string", "$comment": "enum: MaterialClass" },
+              "value": { "type": "number", "exclusiveMinimum": 0 },
+              "unit": { "enum": ["in", "mm"] },
+              "note": { "type": "string" }
+            }
+          }
+        },
+        "tolerance": { "$ref": "#/$defs/length", "description": "Plus or minus what a competent user can expect. Not the maker's brochure figure." },
+        "min_feature": { "$ref": "#/$defs/length", "description": "Smallest detail, slot or wall." },
+        "power_w": { "type": "number" },
+        "file_formats": { "type": "array", "items": { "type": "string" } },
+        "software": { "type": "array", "items": { "type": "string" } },
+        "requires": {
+          "type": "object",
+          "description": "What a person needs before they may use the tool.",
+          "additionalProperties": false,
+          "properties": {
+            "badge": { "type": "string", "description": "The host's own name for the authorisation." },
+            "prerequisites": { "type": "array", "items": { "type": "string" } },
+            "staff_present": { "type": "boolean" },
+            "note": { "type": "string" }
+          }
+        },
+        "cost_note": { "type": "string" },
+        "jobs_for_others": { "type": "boolean", "description": "Will the host run this tool for someone who is not a member?" },
+        "status": {
+          "type": "object",
+          "required": ["state"],
+          "additionalProperties": false,
+          "properties": {
+            "state": { "type": "string", "$comment": "enum: ToolState" },
+            "label": { "type": "string", "description": "The host's own wording." },
+            "as_of": { "type": "string", "description": "Date or date and time. Ignored as a live status after a week." }
+          }
+        },
+        "notes": { "type": "string" },
+        "source": { "type": "string", "format": "uri", "description": "Where these facts were read, when the host did not publish them in this format itself." },
+        "checked": { "type": "string", "format": "date", "description": "When a person or import last checked this tool's facts." },
+        "confirmed_by": { "type": "string", "description": "Who at the host confirmed the working limits. Absent means nobody has." }
+      }
+    }
+  }
+}

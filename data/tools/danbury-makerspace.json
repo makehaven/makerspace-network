@@ -1,0 +1,104 @@
+{
+  "schema": "https://makerspace.network/schema/tool-profile/0.1.0.json",
+  "host": "danbury-makerspace",
+  "updated": "2026-12-24",
+  "license": "CC BY-SA 4.0",
+  "tools": [
+    {
+      "id": "filament-3d-printers",
+      "name": "Filament 3D printers",
+      "capability": "three_d_printing_fdm",
+      "brand": "LulzBot",
+      "model": "Mini and Taz, plus three delta printers",
+      "count": 11,
+      "source": "https://danburyhackerspace.com/equipment/",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "sla-type-printers",
+      "name": "SLA-type printers",
+      "capability": "three_d_printing_resin",
+      "materials": [
+        "photopolymer"
+      ],
+      "notes": "Described as new; makes not listed.",
+      "source": "https://danburyhackerspace.com/equipment/",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "epilog-helix-laser",
+      "name": "Epilog Helix laser",
+      "capability": "laser_cutting",
+      "brand": "Epilog",
+      "model": "Helix",
+      "materials": [
+        "wood",
+        "acrylic",
+        "textile"
+      ],
+      "materials_note": "Can also etch aluminum.",
+      "power_w": 50,
+      "source": "https://danburyhackerspace.com/equipment/",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "shopbot-cnc-router",
+      "name": "ShopBot CNC router",
+      "capability": "cnc_router",
+      "brand": "ShopBot",
+      "materials": [
+        "wood"
+      ],
+      "materials_note": "The page also says soft metals.",
+      "source": "https://danburyhackerspace.com/equipment/",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "bridgeport-milling-machine",
+      "name": "Bridgeport milling machine",
+      "capability": "metalworking_machine",
+      "brand": "Bridgeport",
+      "materials": [
+        "metal"
+      ],
+      "status": {
+        "state": "down",
+        "label": "Out of order",
+        "as_of": "2026-12-24"
+      },
+      "source": "https://danburyhackerspace.com/equipment/",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "drill-press",
+      "name": "Drill press",
+      "capability": "woodworking_machine",
+      "source": "https://danburyhackerspace.com/equipment/",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "chop-saw",
+      "name": "Chop saw",
+      "capability": "woodworking_machine",
+      "source": "https://danburyhackerspace.com/equipment/",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "table-saw",
+      "name": "Table saw",
+      "capability": "woodworking_machine",
+      "source": "https://danburyhackerspace.com/equipment/",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "router-table",
+      "name": "Router table",
+      "capability": "woodworking_machine",
+      "source": "https://danburyhackerspace.com/equipment/",
+      "checked": "2026-12-24"
+    }
+  ],
+  "gaps": [
+    "Bed sizes, build volumes and training are not published."
+  ]
+}

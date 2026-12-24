@@ -266,6 +266,16 @@
           "format": "uri",
           "description": "SpaceAPI v14/v15 endpoint. Source of live open/closed state."
         },
+        "tools": {
+          "type": "string",
+          "format": "uri",
+          "description": "Tool profile the space publishes on its own site, in the tool-profile format (docs/TOOLS.md). Read live, and outranks data/tools/<id>.json."
+        },
+        "tool_mcp": {
+          "type": "string",
+          "format": "uri",
+          "description": "The space's own MCP server, if it runs one, for manuals and anything deeper than a tool profile. Linked to, never proxied."
+        },
         "ical": {
           "type": "string",
           "format": "uri",

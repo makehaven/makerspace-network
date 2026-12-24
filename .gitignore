@@ -9,6 +9,7 @@ dist/
 public/tools/
 dist-standards/
 functions/lib/
+functions/data/
 .secret.local
 functions/.secret.local
 

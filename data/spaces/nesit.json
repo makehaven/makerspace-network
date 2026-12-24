@@ -33,7 +33,12 @@
     "laser_cutting",
     "amateur_radio",
     "leatherwork",
-    "metalworking_machine"
+    "metalworking_machine",
+    "cnc_router",
+    "woodworking_machine",
+    "welding_mig_tig",
+    "blacksmithing",
+    "screen_printing"
   ],
   "sources": [
     {
@@ -59,6 +64,12 @@
       "url": "https://www.meetup.com/hackerspace/events/ical/",
       "retrieved": "2026-11-18",
       "note": "Public events feed: NESIT's Meetup group calendar ('NESIT Makerspace'); its own site's feed is empty. Read nightly for the Events listing (Community Calendar, ct-makerspaces)."
+    },
+    {
+      "system": "space_website",
+      "url": "https://nesit.org/index.php/hardware-at-the-nesit-makerspace-and-how-to-use-it/",
+      "retrieved": "2026-12-24",
+      "note": "Equipment page read for the tool profile (data/tools/nesit.json). Adds capabilities: blacksmithing, cnc_router, screen_printing, welding_mig_tig, woodworking_machine."
     }
   ],
   "verification": {

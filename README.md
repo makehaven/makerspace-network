@@ -58,6 +58,8 @@ npm run build
 | Path | What it is |
 | --- | --- |
 | `data/schema/` | Record schemas and controlled vocabularies. A profile of Open Know-Where. |
+| `data/tools/` | What each host can make with which machine. See `docs/TOOLS.md`. |
+| `data/fabricators/` | Businesses that make parts to order. |
 | `data/regions/` | One record per region. `us-ct.json` is Connecticut. |
 | `data/spaces/` | One JSON record per space. The directory *is* this directory. |
 | `data/achievements/` | Versioned competence definitions that local badges align to. |

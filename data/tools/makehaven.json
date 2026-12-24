@@ -1,0 +1,2315 @@
+{
+  "schema": "https://makerspace.network/schema/tool-profile/0.1.0.json",
+  "host": "makehaven",
+  "updated": "2026-12-24",
+  "license": "CC BY-SA 4.0",
+  "tools": [
+    {
+      "id": "item-4553",
+      "name": "Water Jet Cutter",
+      "capability": "waterjet",
+      "url": "https://www.makehaven.org/i/4553",
+      "work_area": {
+        "x": 57,
+        "y": 30,
+        "unit": "in"
+      },
+      "requires": {
+        "badge": "Waterjet"
+      },
+      "cost_note": "Charged by time on the waterjet; the tool page has no plain hourly rate. $200 for a mixing tube if you crash one.",
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "notes": "30,000 psi water with abrasive. You must stay in the room while it runs.",
+      "source": "https://www.makehaven.org/i/4553",
+      "checked": "2026-11-30"
+    },
+    {
+      "id": "item-1062",
+      "name": "Gerber CNC Router",
+      "capability": "cnc_router",
+      "brand": "Gerber",
+      "url": "https://www.makehaven.org/i/1062",
+      "work_area": {
+        "x": 97,
+        "y": 53.5,
+        "z": 5.5,
+        "unit": "in"
+      },
+      "file_formats": [
+        "G-code"
+      ],
+      "software": [
+        "VCarve Pro"
+      ],
+      "requires": {
+        "badge": "Gerber CNC",
+        "prerequisites": [
+          "Wood Shop Orientation",
+          "Shapeoko Mill"
+        ],
+        "note": "In-person checkout. Needs a buddy."
+      },
+      "cost_note": "No usage fee listed. $10 for each cut or mark in the spoilboard.",
+      "status": {
+        "state": "reported_problem",
+        "label": "Reported Concern",
+        "as_of": "2026-12-23"
+      },
+      "notes": "18,000 rpm spindle, 600 ipm travel, vacuum hold-down.",
+      "source": "https://www.makehaven.org/i/1062",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-424",
+      "name": "32\"x 18\" ULS Laser Cutter (60 Watt) x2",
+      "capability": "laser_cutting",
+      "brand": "Universal Laser Systems",
+      "model": "X-660",
+      "count": 2,
+      "url": "https://www.makehaven.org/i/424",
+      "work_area": {
+        "x": 30,
+        "y": 18,
+        "unit": "in"
+      },
+      "materials": [
+        "wood",
+        "acrylic",
+        "paper_card",
+        "textile",
+        "leather",
+        "rubber"
+      ],
+      "materials_prohibited": [
+        "pvc",
+        "polycarbonate",
+        "abs",
+        "hdpe",
+        "foam",
+        "fiberglass",
+        "carbon_fiber"
+      ],
+      "materials_note": "PVC, vinyl and pleather give off chlorine gas. Polycarbonate over 1 mm, ABS, HDPE, polystyrene and polypropylene foam, fiberglass and coated carbon fiber are also banned. Rubber must be laser-safe. Glass, ceramic tile, anodized aluminum and stone can be etched, not cut.",
+      "max_thickness": [
+        {
+          "material": "wood",
+          "value": 0.25,
+          "unit": "in",
+          "note": "many woods; varies"
+        },
+        {
+          "material": "acrylic",
+          "value": 0.5,
+          "unit": "in"
+        },
+        {
+          "material": "leather",
+          "value": 0.125,
+          "unit": "in"
+        }
+      ],
+      "power_w": 60,
+      "software": [
+        "Inkscape"
+      ],
+      "requires": {
+        "badge": "Laser Cutter",
+        "note": "In-person checkout. Never leave it running unattended."
+      },
+      "status": {
+        "state": "reported_problem",
+        "label": "Reported Concern",
+        "as_of": "2026-12-23"
+      },
+      "notes": "The page title says 32 x 18 in, but its text says the most you can cut is 30 x 18 in. The smaller figure is used here.",
+      "source": "https://www.makehaven.org/i/424",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-7159",
+      "name": "Vertical Injection Molder",
+      "capability": "plastics_forming",
+      "brand": "Morgan Press",
+      "model": "G-100T",
+      "url": "https://www.makehaven.org/i/7159",
+      "materials_prohibited": [
+        "acetal",
+        "pvc",
+        "polycarbonate",
+        "abs"
+      ],
+      "materials_note": "Acetals, PVC, vinyl, polycarbonate and ABS are not allowed.",
+      "requires": {
+        "badge": "Injection Molder"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "notes": "Largest shot 6 cu in (4 oz), 20 ton clamp, 12,000 psi injection pressure.",
+      "source": "https://www.makehaven.org/i/7159",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-12914",
+      "name": "24\"x 18\" ULS Laser Cutter (60 Watt, V460)",
+      "capability": "laser_cutting",
+      "brand": "Universal Laser Systems",
+      "model": "V460",
+      "url": "https://www.makehaven.org/i/12914",
+      "work_area": {
+        "x": 24,
+        "y": 18,
+        "unit": "in"
+      },
+      "materials_prohibited": [
+        "pvc",
+        "polycarbonate",
+        "abs",
+        "hdpe",
+        "foam",
+        "fiberglass",
+        "carbon_fiber"
+      ],
+      "materials_note": "Material rules are the ones on the page for the other laser cutters, which share the same badge; confirm for this machine.",
+      "power_w": 60,
+      "requires": {
+        "badge": "Laser Cutter"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-589",
+      "name": "Tormach PCNC 440 CNC Metal Mill",
+      "capability": "cnc_mill",
+      "brand": "Tormach",
+      "model": "PCNC 440",
+      "url": "https://www.makehaven.org/i/589",
+      "software": [
+        "PathPilot"
+      ],
+      "requires": {
+        "badge": "Advanced Metal CNC",
+        "prerequisites": [
+          "Wood Shop Orientation",
+          "Shapeoko Mill",
+          "Metal Shop",
+          "Bridgeport"
+        ],
+        "note": "Checkout needs proof of experience or a workshop."
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/i/589",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-3744",
+      "name": "Bridgeport Mill (Pulley)",
+      "capability": "metalworking_machine",
+      "url": "https://www.makehaven.org/i/3744",
+      "requires": {
+        "badge": "Bridgeport"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-3743",
+      "name": "Bridgeport Mill Variable Speed",
+      "capability": "metalworking_machine",
+      "url": "https://www.makehaven.org/i/3743",
+      "requires": {
+        "badge": "Bridgeport"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-9732",
+      "name": "HQ Simply Sixteen Long Arm Quilter & Frame",
+      "capability": "textiles_sewing",
+      "url": "https://www.makehaven.org/i/9732",
+      "requires": {
+        "badge": "Quilter Badge"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-7505",
+      "name": "Centrifuge (Eppendorf)",
+      "capability": "biolab",
+      "url": "https://www.makehaven.org/i/7505",
+      "requires": {
+        "badge": "Centrifuge"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-3746",
+      "name": "Horizontal Bandsaw",
+      "capability": "metalworking_machine",
+      "url": "https://www.makehaven.org/i/3746",
+      "requires": {
+        "badge": "Horizontal Metal Bandsaw"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-3740",
+      "name": "EMCO Metal Lathe",
+      "capability": "metalworking_machine",
+      "url": "https://www.makehaven.org/i/3740",
+      "requires": {
+        "badge": "Metal Lathe"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-7510",
+      "name": "Biological Safety Cabinet",
+      "capability": "biolab",
+      "url": "https://www.makehaven.org/i/7510",
+      "requires": {
+        "badge": "Biological Safety Cabinet Badge"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-6052",
+      "name": "FormLabs 3B Resin 3D Printer",
+      "capability": "three_d_printing_resin",
+      "brand": "Formlabs",
+      "model": "Form 3B",
+      "url": "https://www.makehaven.org/i/6052",
+      "work_area": {
+        "x": 145,
+        "y": 145,
+        "z": 185,
+        "unit": "mm"
+      },
+      "materials": [
+        "photopolymer"
+      ],
+      "materials_note": "High Temp, Tough and White resins are sold by the space.",
+      "software": [
+        "PreForm"
+      ],
+      "requires": {
+        "badge": "FormLabs 3B",
+        "note": "In-person checkout."
+      },
+      "cost_note": "High Temp and Tough resin $0.30/mL, White $0.25/mL.",
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/i/6052",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-7512",
+      "name": "NanoDrop",
+      "capability": "biolab",
+      "url": "https://www.makehaven.org/i/7512",
+      "requires": {
+        "badge": "NanoDrop"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-11004",
+      "name": "Hermes Vanguard 3400 Engraver",
+      "capability": "metalworking_machine",
+      "url": "https://www.makehaven.org/i/11004",
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-7536",
+      "name": "Autoclave Steam Sterilizer",
+      "capability": "biolab",
+      "url": "https://www.makehaven.org/i/7536",
+      "requires": {
+        "badge": "Autoclave"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-3925",
+      "name": "Nylon and Chopped Carbon Fiber 3D Printer (Markforged)",
+      "capability": "three_d_printing_fdm",
+      "brand": "Markforged",
+      "url": "https://www.makehaven.org/i/3925",
+      "work_area": {
+        "x": 320,
+        "y": 132,
+        "z": 154,
+        "unit": "mm"
+      },
+      "materials": [
+        "nylon"
+      ],
+      "materials_note": "Onyx: nylon with chopped carbon fiber.",
+      "software": [
+        "Eiger"
+      ],
+      "requires": {
+        "badge": "Markforged 3D Printer",
+        "note": "In-person checkout."
+      },
+      "cost_note": "Charged at the material cost the printer software shows.",
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/i/3925",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-3747",
+      "name": "Metal Vertical Bandsaw",
+      "capability": "metalworking_machine",
+      "url": "https://www.makehaven.org/i/3747",
+      "requires": {
+        "badge": "Vertical Metal Bandsaw"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-3739",
+      "name": "Delta 14\" Metal Lathe",
+      "capability": "metalworking_machine",
+      "url": "https://www.makehaven.org/i/3739",
+      "requires": {
+        "badge": "Metal Lathe"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-14215",
+      "name": "Baby Lock Array Embroidery Machine",
+      "capability": "embroidery_machine",
+      "url": "https://www.makehaven.org/i/14215",
+      "requires": {
+        "badge": "Baby Lock Embroidery"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-9343",
+      "name": "Surface Grinder",
+      "capability": "metalworking_machine",
+      "url": "https://www.makehaven.org/i/9343",
+      "requires": {
+        "badge": "Surface Grinder"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-13364",
+      "name": "Pottery Kiln",
+      "capability": "ceramics",
+      "url": "https://www.makehaven.org/i/13364",
+      "requires": {
+        "badge": "Pottery Kiln"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-25299",
+      "name": "Prusa XL 3D Printer",
+      "capability": "three_d_printing_fdm",
+      "brand": "Prusa",
+      "model": "XL (2 toolheads)",
+      "url": "https://www.makehaven.org/i/25299",
+      "materials": [
+        "pla"
+      ],
+      "materials_note": "PLA is what the space sells for it; other filaments are not mentioned.",
+      "file_formats": [
+        "STL",
+        "G-code"
+      ],
+      "software": [
+        "PrusaSlicer",
+        "OctoPrint"
+      ],
+      "requires": {
+        "badge": "Prusa 3D Printers",
+        "note": "In-person checkout."
+      },
+      "cost_note": "PLA: $11 for 0.25 kg, $24 for 1 kg.",
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "notes": "0.6 mm nozzles.",
+      "source": "https://www.makehaven.org/i/25299",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-18093",
+      "name": "Kaya Cast Vacuum Casting Machine",
+      "capability": "foundry_casting",
+      "url": "https://www.makehaven.org/i/18093",
+      "requires": {
+        "badge": "Kaya Cast Vacuum Machine"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-2475",
+      "name": "Studio Etching Press",
+      "capability": "printmaking",
+      "url": "https://www.makehaven.org/i/2475",
+      "requires": {
+        "badge": "Etching Printing Press"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-7507",
+      "name": "Centrifuge (Thermo)",
+      "capability": "biolab",
+      "url": "https://www.makehaven.org/i/7507",
+      "requires": {
+        "badge": "Centrifuge"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-7255",
+      "name": "Epson 40600 Large Format Printer",
+      "capability": "large_format_printing",
+      "brand": "Epson",
+      "model": "SureColor S40600",
+      "url": "https://www.makehaven.org/i/7255",
+      "materials_note": "Banner, printable vinyl, canvas, photo paper, transparent laminate, proofing paper. Stock sold is up to 54 in wide; the printer is described as 64-inch.",
+      "requires": {
+        "badge": "Large Format Printer Badge",
+        "note": "In-person checkout."
+      },
+      "cost_note": "Includes ink, per linear inch: 54 in matte banner $0.40, glossy vinyl $0.60, canvas $0.95. Your own media: $0.15 up to 30 in wide, $0.22 for 30 to 54 in.",
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/i/7255",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-3926",
+      "name": "Heavy Duty Sewing Machine - Sailrite Fabricator",
+      "capability": "textiles_sewing",
+      "url": "https://www.makehaven.org/i/3926",
+      "requires": {
+        "badge": "Fabricator Sewing Machine"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-32816",
+      "name": "Bandsaw Grizzly 17\"",
+      "capability": "woodworking_machine",
+      "url": "https://www.makehaven.org/i/32816",
+      "requires": {
+        "badge": "Band Saw"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-12497",
+      "name": "JET 20\" Planer",
+      "capability": "woodworking_machine",
+      "url": "https://www.makehaven.org/i/12497",
+      "requires": {
+        "badge": "Planer"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-12382",
+      "name": "Induction Forge",
+      "capability": "blacksmithing",
+      "url": "https://www.makehaven.org/i/12382",
+      "requires": {
+        "badge": "Induction Forge"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-12378",
+      "name": "TIG Welder",
+      "capability": "welding_mig_tig",
+      "url": "https://www.makehaven.org/i/12378",
+      "requires": {
+        "badge": "TIG Welding"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-7568",
+      "name": "Laboratory Digital Trinocular Microscope",
+      "capability": "biolab",
+      "url": "https://www.makehaven.org/i/7568",
+      "requires": {
+        "badge": "Bio Microscope"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-7506",
+      "name": "Centrifuge (Mikro 22)",
+      "capability": "biolab",
+      "url": "https://www.makehaven.org/i/7506",
+      "requires": {
+        "badge": "Centrifuge"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-344",
+      "name": "Table Saw",
+      "capability": "woodworking_machine",
+      "url": "https://www.makehaven.org/i/344",
+      "requires": {
+        "badge": "Table Saw"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-18152",
+      "name": "Roland GS-24 Vinyl Cutter/Plotter",
+      "capability": "vinyl_cutting",
+      "url": "https://www.makehaven.org/i/18152",
+      "requires": {
+        "badge": "Vinyl Cutter"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-36361",
+      "name": "Incubators",
+      "capability": "biolab",
+      "url": "https://www.makehaven.org/i/36361",
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-36325",
+      "name": "PCR Thermal Cycler",
+      "capability": "biolab",
+      "url": "https://www.makehaven.org/i/36325",
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-32535",
+      "name": "Consew Industrial Straight and Zig Zag Sewing Machine",
+      "capability": "textiles_sewing",
+      "url": "https://www.makehaven.org/i/32535",
+      "requires": {
+        "badge": "Consew Industrial Straight and Zig Zag Sewing Machine"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-32340",
+      "name": "Classroom Sewing Machines",
+      "capability": "textiles_sewing",
+      "url": "https://www.makehaven.org/i/32340",
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-13120",
+      "name": "Powermatic Drill Press",
+      "capability": "woodworking_machine",
+      "url": "https://www.makehaven.org/i/13120",
+      "requires": {
+        "badge": "Woodshop Drill Press"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-10355",
+      "name": "2x72 Belt Grinder",
+      "capability": "metalworking_machine",
+      "url": "https://www.makehaven.org/i/10355",
+      "requires": {
+        "badge": "2x72 Belt Grinder"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-9369",
+      "name": "Hydraulic Press",
+      "capability": "metalworking_machine",
+      "url": "https://www.makehaven.org/i/9369",
+      "requires": {
+        "badge": "Hydraulic Press"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-6046",
+      "name": "Prusa i3 MK3 3D Printers",
+      "capability": "three_d_printing_fdm",
+      "url": "https://www.makehaven.org/i/6046",
+      "requires": {
+        "badge": "Prusa 3D Printers"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-5503",
+      "name": "Plasma Cutter",
+      "capability": "plasma_cutting",
+      "url": "https://www.makehaven.org/i/5503",
+      "requires": {
+        "badge": "Plasma Cutting"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-1039",
+      "name": "Media Studio",
+      "capability": "video_production",
+      "url": "https://www.makehaven.org/i/1039",
+      "requires": {
+        "badge": "Media Room"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-746",
+      "name": "Jointer",
+      "capability": "woodworking_machine",
+      "url": "https://www.makehaven.org/i/746",
+      "requires": {
+        "badge": "Jointer"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-9497",
+      "name": "Prusa Mini+ 3D Printers",
+      "capability": "three_d_printing_fdm",
+      "url": "https://www.makehaven.org/i/9497",
+      "requires": {
+        "badge": "Prusa 3D Printers"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-375",
+      "name": "MIG Welder",
+      "capability": "welding_mig_tig",
+      "url": "https://www.makehaven.org/i/375",
+      "requires": {
+        "badge": "MIG Welding"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-32004",
+      "name": "Slab Roller",
+      "capability": "ceramics",
+      "url": "https://www.makehaven.org/i/32004",
+      "requires": {
+        "badge": "Slab Roller"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-13849",
+      "name": "Mortiser",
+      "capability": "woodworking_machine",
+      "url": "https://www.makehaven.org/i/13849",
+      "requires": {
+        "badge": "Mortiser"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-10183",
+      "name": "Domino Joiner",
+      "capability": "woodworking_machine",
+      "url": "https://www.makehaven.org/i/10183",
+      "requires": {
+        "badge": "Domino Joiner"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-5505",
+      "name": "Oxy Acetylene Welder",
+      "capability": "welding_mig_tig",
+      "url": "https://www.makehaven.org/i/5505",
+      "requires": {
+        "badge": "Oxy Acetylene Welding"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-3741",
+      "name": "Sand Blaster Cabinet",
+      "capability": "painting_finishing",
+      "url": "https://www.makehaven.org/i/3741",
+      "requires": {
+        "badge": "Sand Blaster"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-318",
+      "name": "Shapeoko Pro CNC",
+      "capability": "cnc_router",
+      "brand": "Carbide 3D",
+      "model": "Shapeoko Pro",
+      "url": "https://www.makehaven.org/i/318",
+      "work_area": {
+        "x": 33,
+        "y": 33,
+        "z": 4,
+        "unit": "in"
+      },
+      "software": [
+        "Carbide Create"
+      ],
+      "requires": {
+        "badge": "Shapeoko Mill"
+      },
+      "status": {
+        "state": "reported_problem",
+        "label": "Reported Concern",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/reservable",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-20988",
+      "name": "Silkscreen Vacuum Exposure Unit",
+      "capability": "screen_printing",
+      "url": "https://www.makehaven.org/i/20988",
+      "requires": {
+        "badge": "Screen Printing"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-15020",
+      "name": "Pottery Wheel",
+      "capability": "ceramics",
+      "url": "https://www.makehaven.org/i/15020",
+      "requires": {
+        "badge": "Pottery"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-9561",
+      "name": "Metal Sheetwork",
+      "capability": "sheet_metal",
+      "url": "https://www.makehaven.org/i/9561",
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-6580",
+      "name": "English Wheel",
+      "capability": "sheet_metal",
+      "url": "https://www.makehaven.org/i/6580",
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-5937",
+      "name": "Drum Sander",
+      "capability": "woodworking_machine",
+      "url": "https://www.makehaven.org/i/5937",
+      "requires": {
+        "badge": "Drum Sander"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-5936",
+      "name": "Spot Welder",
+      "capability": "sheet_metal",
+      "url": "https://www.makehaven.org/i/5936",
+      "requires": {
+        "badge": "Spot Welder"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-3737",
+      "name": "20\" Metal Drill Press",
+      "capability": "metalworking_machine",
+      "url": "https://www.makehaven.org/i/3737",
+      "requires": {
+        "badge": "Metal Drill Press"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-744",
+      "name": "Bandsaw Grizzly 16\"",
+      "capability": "woodworking_machine",
+      "url": "https://www.makehaven.org/i/744",
+      "requires": {
+        "badge": "Band Saw"
+      },
+      "status": {
+        "state": "down",
+        "label": "Offline for Maintenance",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-5947",
+      "name": "DC Stick/Arc Welder",
+      "capability": "welding_mig_tig",
+      "url": "https://www.makehaven.org/i/5947",
+      "requires": {
+        "badge": "Stick Welders"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-27344",
+      "name": "Taurus Ring Saw",
+      "capability": "glass_work",
+      "url": "https://www.makehaven.org/i/27344",
+      "requires": {
+        "badge": "Taurus Ring Saw"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-25875",
+      "name": "Fuseworks Craft Kiln (Small Glass Fusion Kiln)",
+      "capability": "glass_work",
+      "url": "https://www.makehaven.org/i/25875",
+      "requires": {
+        "badge": "Fuseworks Craft Kiln"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-12564",
+      "name": "Foredom Flexshaft",
+      "capability": "jewelry",
+      "url": "https://www.makehaven.org/i/12564",
+      "requires": {
+        "badge": "Flexshaft"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-7722",
+      "name": "Knitting Machine",
+      "capability": "weaving_fiber",
+      "url": "https://www.makehaven.org/i/7722",
+      "requires": {
+        "badge": "Knitting Machine Badge"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-5846",
+      "name": "Oscilloscope, Digital",
+      "capability": "electronics_bench",
+      "url": "https://www.makehaven.org/i/5846",
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-5528",
+      "name": "Necchi HD22 Portable Sewing Machine (2 of 2)",
+      "capability": "textiles_sewing",
+      "url": "https://www.makehaven.org/i/5528",
+      "requires": {
+        "badge": "Sewing Machine"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-5527",
+      "name": "Necchi HD22 Portable Sewing Machine (1 of 2)",
+      "capability": "textiles_sewing",
+      "url": "https://www.makehaven.org/i/5527",
+      "requires": {
+        "badge": "Sewing Machine"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-5504",
+      "name": "AC Arc/Stick Welder",
+      "capability": "welding_mig_tig",
+      "url": "https://www.makehaven.org/i/5504",
+      "requires": {
+        "badge": "Stick Welders"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-720",
+      "name": "Wood Lathe",
+      "capability": "wood_turning",
+      "url": "https://www.makehaven.org/i/720",
+      "requires": {
+        "badge": "Wood Lathe"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-39277",
+      "name": "Plastic Shredder",
+      "capability": "plastics_forming",
+      "url": "https://www.makehaven.org/i/39277",
+      "requires": {
+        "badge": "Plastic Shredder"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-36226",
+      "name": "Electrophoresis Gel Visualizer (Accuris Smart Doc)",
+      "capability": "biolab",
+      "url": "https://www.makehaven.org/i/36226",
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-26517",
+      "name": "Power Shears",
+      "capability": "sheet_metal",
+      "url": "https://www.makehaven.org/i/26517",
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-26511",
+      "name": "Jewelry Acetylene Torch",
+      "capability": "jewelry",
+      "url": "https://www.makehaven.org/i/26511",
+      "requires": {
+        "badge": "Jewelry Acetylene Torch"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-22168",
+      "name": "Router Table",
+      "capability": "woodworking_machine",
+      "url": "https://www.makehaven.org/i/22168",
+      "requires": {
+        "badge": "Router Table"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-19148",
+      "name": "Blind Stitch Hemmer",
+      "capability": "textiles_sewing",
+      "url": "https://www.makehaven.org/i/19148",
+      "requires": {
+        "badge": "Blind Stitch Hemmer"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-10632",
+      "name": "Track Saw",
+      "capability": "woodworking_machine",
+      "url": "https://www.makehaven.org/i/10632",
+      "requires": {
+        "badge": "Track Saw"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment?page=1",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-9560",
+      "name": "Portable Metalworking Power Tools",
+      "capability": "metalworking_machine",
+      "url": "https://www.makehaven.org/i/9560",
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment?page=1",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-7503",
+      "name": "Micropipettes",
+      "capability": "biolab",
+      "url": "https://www.makehaven.org/i/7503",
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment?page=1",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-6581",
+      "name": "Shrinker Stretcher",
+      "capability": "sheet_metal",
+      "url": "https://www.makehaven.org/i/6581",
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment?page=1",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-5847",
+      "name": "Metal Chop Saw",
+      "capability": "metalworking_machine",
+      "url": "https://www.makehaven.org/i/5847",
+      "requires": {
+        "badge": "Metal Chop Saw"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment?page=1",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-1069",
+      "name": "Biscuit Joiner",
+      "capability": "woodworking_machine",
+      "url": "https://www.makehaven.org/i/1069",
+      "requires": {
+        "badge": "Biscuit Joiner"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment?page=1",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-747",
+      "name": "Sliding Compound Miter Saw (aka Wood Chop Saw)",
+      "capability": "woodworking_machine",
+      "url": "https://www.makehaven.org/i/747",
+      "requires": {
+        "badge": "Compound Miter"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment?page=1",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-723",
+      "name": "Panel Saw",
+      "capability": "woodworking_machine",
+      "url": "https://www.makehaven.org/i/723",
+      "requires": {
+        "badge": "Panel Saw"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment?page=1",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-433",
+      "name": "Vacuum Former",
+      "capability": "plastics_forming",
+      "url": "https://www.makehaven.org/i/433",
+      "requires": {
+        "badge": "Vacuum Forming"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment?page=1",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-4559",
+      "name": "Handheld Bandsaw",
+      "capability": "metalworking_machine",
+      "url": "https://www.makehaven.org/i/4559",
+      "requires": {
+        "badge": "Handheld Bandsaw"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment?page=1",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-35953",
+      "name": "Oscillating Spindle Sander",
+      "capability": "woodworking_machine",
+      "url": "https://www.makehaven.org/i/35953",
+      "requires": {
+        "badge": "Spindle Sander"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment?page=1",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-20441",
+      "name": "Focusrite Scarlett 18i8 3rd Gen USB Audio Interface",
+      "capability": "audio_recording",
+      "url": "https://www.makehaven.org/i/20441",
+      "requires": {
+        "badge": "Media Room"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment?page=1",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-19948",
+      "name": "Embroidery Hat Attachment",
+      "capability": "embroidery_machine",
+      "url": "https://www.makehaven.org/i/19948",
+      "requires": {
+        "badge": "Embroidery Hat Attachment"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment?page=1",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-15019",
+      "name": "Cricut",
+      "capability": "vinyl_cutting",
+      "url": "https://www.makehaven.org/i/15019",
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment?page=1",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-12821",
+      "name": "Tabletop Silkscreen Printing Setup",
+      "capability": "screen_printing",
+      "url": "https://www.makehaven.org/i/12821",
+      "requires": {
+        "badge": "Tabletop Printing with Water Based Inks"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment?page=1",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-10099",
+      "name": "Function Generator",
+      "capability": "electronics_bench",
+      "url": "https://www.makehaven.org/i/10099",
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment?page=1",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-10042",
+      "name": "Tube Roller",
+      "capability": "metalworking_machine",
+      "url": "https://www.makehaven.org/i/10042",
+      "requires": {
+        "badge": "Tube Roller"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment?page=1",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-9370",
+      "name": "Anvil",
+      "capability": "blacksmithing",
+      "url": "https://www.makehaven.org/i/9370",
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment?page=1",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-9338",
+      "name": "Belt and Disc Sander",
+      "capability": "woodworking_machine",
+      "url": "https://www.makehaven.org/i/9338",
+      "requires": {
+        "badge": "Belt and Disc Sander"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment?page=1",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-8646",
+      "name": "Precious Plastics Compression Oven",
+      "capability": "plastics_forming",
+      "url": "https://www.makehaven.org/i/8646",
+      "requires": {
+        "badge": "Precious Plastics Oven"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment?page=1",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-6270",
+      "name": "Tufting Gun",
+      "capability": "weaving_fiber",
+      "url": "https://www.makehaven.org/i/6270",
+      "requires": {
+        "badge": "Tufting Gun"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment?page=1",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-4433",
+      "name": "6\" x 48\" Belt Grinder",
+      "capability": "metalworking_machine",
+      "url": "https://www.makehaven.org/i/4433",
+      "requires": {
+        "badge": "Belt Grinder Large (6\" x 48\")"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment?page=1",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-4419",
+      "name": "Kalamazoo Belt Grinder, Small (1\"x42\")",
+      "capability": "metalworking_machine",
+      "url": "https://www.makehaven.org/i/4419",
+      "requires": {
+        "badge": "Belt Grinder Small (1' x 42\")"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment?page=1",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-2761",
+      "name": "Spray Booth / Fume Hood",
+      "capability": "painting_finishing",
+      "url": "https://www.makehaven.org/i/2761",
+      "requires": {
+        "badge": "Fume Hood"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment?page=1",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-735",
+      "name": "Casting Pressure Pot",
+      "capability": "plastics_forming",
+      "url": "https://www.makehaven.org/i/735",
+      "requires": {
+        "badge": "Pressure Casting"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment?page=1",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-10105",
+      "name": "Vacuum Chamber",
+      "capability": "plastics_forming",
+      "url": "https://www.makehaven.org/i/10105",
+      "requires": {
+        "badge": "Pressure Casting"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment?page=1",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-36233",
+      "name": "Bio Heat Blocks",
+      "capability": "biolab",
+      "url": "https://www.makehaven.org/i/36233",
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment?page=1",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-15191",
+      "name": "Tube Notcher",
+      "capability": "metalworking_machine",
+      "url": "https://www.makehaven.org/i/15191",
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment?page=1",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-36194",
+      "name": "Magnetic Brake",
+      "capability": "sheet_metal",
+      "url": "https://www.makehaven.org/i/36194",
+      "requires": {
+        "badge": "Magnetic Brake"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment?page=1",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-21002",
+      "name": "2HP Plunge Router",
+      "capability": "woodworking_machine",
+      "url": "https://www.makehaven.org/i/21002",
+      "requires": {
+        "badge": "Power Routers"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment?page=1",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-20438",
+      "name": "Podcast Microphones",
+      "capability": "audio_recording",
+      "url": "https://www.makehaven.org/i/20438",
+      "requires": {
+        "badge": "Media Room"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment?page=1",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-7567",
+      "name": "Electrophoresis Chamber",
+      "capability": "biolab",
+      "url": "https://www.makehaven.org/i/7567",
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment?page=1",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-6579",
+      "name": "Hand Tapper",
+      "capability": "metalworking_machine",
+      "url": "https://www.makehaven.org/i/6579",
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment?page=1",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-2754",
+      "name": "Reflow Oven",
+      "capability": "electronics_bench",
+      "url": "https://www.makehaven.org/i/2754",
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment?page=1",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-1042",
+      "name": "Screen Printing Machine (Silkscreen)",
+      "capability": "screen_printing",
+      "url": "https://www.makehaven.org/i/1042",
+      "requires": {
+        "badge": "Screen Printing"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment?page=1",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-404",
+      "name": "Scroll Saw",
+      "capability": "woodworking_machine",
+      "url": "https://www.makehaven.org/i/404",
+      "requires": {
+        "badge": "Scroll Saw"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment?page=1",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-34103",
+      "name": "Heat Press",
+      "capability": "vinyl_cutting",
+      "url": "https://www.makehaven.org/i/34103",
+      "requires": {
+        "badge": "Vinyl Heat Press"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment?page=1",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-21003",
+      "name": "Large Router",
+      "capability": "woodworking_machine",
+      "url": "https://www.makehaven.org/i/21003",
+      "requires": {
+        "badge": "Power Routers"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment?page=1",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-19694",
+      "name": "Glastar Super Star II Glass Grinder with Plexi Shield",
+      "capability": "glass_work",
+      "url": "https://www.makehaven.org/i/19694",
+      "requires": {
+        "badge": "Stained Glass"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment?page=1",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-4557",
+      "name": "10\" Metal Drill Press",
+      "capability": "metalworking_machine",
+      "url": "https://www.makehaven.org/i/4557",
+      "requires": {
+        "badge": "Smaller Metal Drill Press"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment?page=1",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-3742",
+      "name": "Arbor Press",
+      "capability": "metalworking_machine",
+      "url": "https://www.makehaven.org/i/3742",
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment?page=1",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-3043",
+      "name": "Serger Sewing Machine",
+      "capability": "textiles_sewing",
+      "url": "https://www.makehaven.org/i/3043",
+      "requires": {
+        "badge": "Serger"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment?page=1",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-2778",
+      "name": "Makita Belt Sander",
+      "capability": "woodworking_machine",
+      "url": "https://www.makehaven.org/i/2778",
+      "requires": {
+        "badge": "Belt Sander"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment?page=1",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-1053",
+      "name": "Ink Printing Press",
+      "capability": "printmaking",
+      "url": "https://www.makehaven.org/i/1053",
+      "requires": {
+        "badge": "Proofing Printing Press"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment?page=1",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-395",
+      "name": "Brother Sewing Machine",
+      "capability": "textiles_sewing",
+      "url": "https://www.makehaven.org/i/395",
+      "requires": {
+        "badge": "Sewing Machine"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment?page=1",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-33571",
+      "name": "Glass Grinder and Disc",
+      "capability": "glass_work",
+      "url": "https://www.makehaven.org/i/33571",
+      "requires": {
+        "badge": "Stained Glass"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment?page=1",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-21006",
+      "name": "Circular Saw",
+      "capability": "woodworking_machine",
+      "url": "https://www.makehaven.org/i/21006",
+      "requires": {
+        "badge": "Circular Saw"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment?page=1",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-21005",
+      "name": "Hand Planer",
+      "capability": "woodworking_machine",
+      "url": "https://www.makehaven.org/i/21005",
+      "requires": {
+        "badge": "Hand Planer"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment?page=1",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-21001",
+      "name": "Random Orbital Sanders",
+      "capability": "woodworking_machine",
+      "url": "https://www.makehaven.org/i/21001",
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment?page=1",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-19693",
+      "name": "Inland Wiz Glass Grinder with Mr. Splash Shield",
+      "capability": "glass_work",
+      "url": "https://www.makehaven.org/i/19693",
+      "requires": {
+        "badge": "Stained Glass"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment?page=1",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-12566",
+      "name": "Rod and Flat Bar Bender",
+      "capability": "metalworking_machine",
+      "url": "https://www.makehaven.org/i/12566",
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment?page=1",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-10443",
+      "name": "Knew Concepts Fret Saw",
+      "capability": "woodworking_hand",
+      "url": "https://www.makehaven.org/i/10443",
+      "requires": {
+        "badge": "Fine Woodworking Hand Tools"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment?page=1",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-10114",
+      "name": "Dovetail Router Jig",
+      "capability": "woodworking_machine",
+      "url": "https://www.makehaven.org/i/10114",
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment?page=1",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-10102",
+      "name": "Hot Air Rework Station",
+      "capability": "electronics_bench",
+      "url": "https://www.makehaven.org/i/10102",
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment?page=1",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-10041",
+      "name": "#7 Stanley Jointer Plane",
+      "capability": "woodworking_hand",
+      "url": "https://www.makehaven.org/i/10041",
+      "requires": {
+        "badge": "Fine Woodworking Hand Tools"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment?page=1",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-9477",
+      "name": "Router Plane",
+      "capability": "woodworking_hand",
+      "url": "https://www.makehaven.org/i/9477",
+      "requires": {
+        "badge": "Fine Woodworking Hand Tools"
+      },
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment?page=1",
+      "checked": "2026-12-23"
+    },
+    {
+      "id": "item-8166",
+      "name": "Grommet Press Machine",
+      "capability": "textiles_sewing",
+      "url": "https://www.makehaven.org/i/8166",
+      "status": {
+        "state": "usable",
+        "label": "Operational",
+        "as_of": "2026-12-23"
+      },
+      "source": "https://www.makehaven.org/equipment?page=1",
+      "checked": "2026-12-23"
+    }
+  ],
+  "gaps": [
+    "No limits here have been confirmed by a shop lead; they are transcribed from the public tool pages.",
+    "Tolerance is not published for any tool.",
+    "Waterjet: no materials or thickness limits published.",
+    "Tormach 440: no travel or materials published.",
+    "Prusa printers: no build volume published.",
+    "Only ten tool pages were read closely; the rest come from the equipment index (name, badge, status).",
+    "Pages 3 and 4 of the equipment index have not been read.",
+    "Whether MakeHaven runs jobs for non-members is not recorded."
+  ]
+}

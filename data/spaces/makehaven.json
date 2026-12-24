@@ -60,7 +60,24 @@
     "screen_printing",
     "printmaking",
     "jewelry",
-    "computer_workstations"
+    "computer_workstations",
+    "plastics_forming",
+    "cnc_mill",
+    "waterjet",
+    "plasma_cutting",
+    "woodworking_hand",
+    "sheet_metal",
+    "blacksmithing",
+    "foundry_casting",
+    "embroidery_machine",
+    "weaving_fiber",
+    "large_format_printing",
+    "ceramics",
+    "glass_work",
+    "painting_finishing",
+    "audio_recording",
+    "video_production",
+    "biolab"
   ],
   "external_refs": [
     {
@@ -93,6 +110,12 @@
       "url": "https://www.makehaven.org/civicrm/event/ical?reset=1&list=1",
       "retrieved": "2026-11-18",
       "note": "MakeHaven's public CiviCRM events feed, already read nightly by the Community Calendar (ct-makerspaces), which drops member-only events."
+    },
+    {
+      "system": "space_website",
+      "url": "https://www.makehaven.org/equipment",
+      "retrieved": "2026-12-23",
+      "note": "Equipment page read for the tool profile (data/tools/makehaven.json). Adds capabilities: audio_recording, biolab, blacksmithing, ceramics, cnc_mill, embroidery_machine, foundry_casting, glass_work, large_format_printing, painting_finishing, plasma_cutting, plastics_forming, sheet_metal, video_production, waterjet, weaving_fiber, woodworking_hand."
     }
   ],
   "verification": {
