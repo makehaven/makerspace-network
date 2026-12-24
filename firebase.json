@@ -107,7 +107,21 @@
       ],
       "rewrites": [
         {
-          "source": "/mcp",
+          "source": "/.well-known/oauth-protected-resource/tools/mcp",
+          "function": {
+            "functionId": "toolSearchMcp",
+            "region": "us-central1"
+          }
+        },
+        {
+          "source": "/.well-known/oauth-authorization-server/tools/mcp",
+          "function": {
+            "functionId": "toolSearchMcp",
+            "region": "us-central1"
+          }
+        },
+        {
+          "source": "/tools/mcp",
           "function": {
             "functionId": "toolSearchMcp",
             "region": "us-central1"
@@ -152,6 +166,76 @@
           "source": "/api/events/stripe-webhook",
           "function": {
             "functionId": "eventStripeWebhook",
+            "region": "us-central1"
+          }
+        },
+        {
+          "source": "/api/sso/providers",
+          "function": {
+            "functionId": "ssoProviders",
+            "region": "us-central1"
+          }
+        },
+        {
+          "source": "/api/sso/exchange",
+          "function": {
+            "functionId": "ssoExchange",
+            "region": "us-central1"
+          }
+        },
+        {
+          "source": "/api/sso/unlink",
+          "function": {
+            "functionId": "ssoUnlink",
+            "region": "us-central1"
+          }
+        },
+        {
+          "source": "/mcp",
+          "function": {
+            "functionId": "assistant",
+            "region": "us-central1"
+          }
+        },
+        {
+          "source": "/oauth/**",
+          "function": {
+            "functionId": "assistant",
+            "region": "us-central1"
+          }
+        },
+        {
+          "source": "/api/assistant",
+          "function": {
+            "functionId": "assistant",
+            "region": "us-central1"
+          }
+        },
+        {
+          "source": "/.well-known/oauth-protected-resource",
+          "function": {
+            "functionId": "assistant",
+            "region": "us-central1"
+          }
+        },
+        {
+          "source": "/.well-known/oauth-protected-resource/**",
+          "function": {
+            "functionId": "assistant",
+            "region": "us-central1"
+          }
+        },
+        {
+          "source": "/.well-known/oauth-authorization-server",
+          "function": {
+            "functionId": "assistant",
+            "region": "us-central1"
+          }
+        },
+        {
+          "source": "/.well-known/oauth-authorization-server/**",
+          "function": {
+            "functionId": "assistant",
             "region": "us-central1"
           }
         },

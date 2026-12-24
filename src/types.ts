@@ -47,8 +47,12 @@ export interface Space {
   logo_url?: string; photo_url?: string;
   operations?: Operations;
   capabilities?: string[];
-  /** Capability id → CapabilityLevel id (basic, equipped, full_shop), where known. */
+  /** Deprecated (enums 0.9.0): capability id → CapabilityLevel id. Use key_machines. */
   capability_levels?: Record<string, string>;
+  /** KeyMachine ids: the machines that show how deep a space goes in each area. */
+  key_machines?: string[];
+  /** Notable equipment outside the key-machine lists, in the space's words. */
+  other_equipment?: string;
   equipment?: { capability: string; brand?: string; model?: string; count?: number; notes?: string }[];
   endpoints?: { spaceapi?: string; tools?: string; tool_mcp?: string; ical?: string; rss?: string };
   external_refs?: { system: string; id: string; url?: string }[];
@@ -70,6 +74,8 @@ export interface Region {
 
 export interface EnumEntry {
   id: string; label: string; domain?: string; parent?: string; description?: string;
+  /** KeyMachine only: a short card label, its making areas, and the capability it implies. */
+  short?: string; areas?: string[]; capability?: string;
   deprecated?: boolean; replaced_by?: string[];
   okw?: string; fablabs_io?: string; nexus?: string;
   url?: string; license?: string;

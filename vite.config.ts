@@ -7,6 +7,17 @@ export default defineConfig({
     port: 3100,
     // Hosting's /api/events/* rewrites, for `npm run dev:emulated`.
     proxy: {
+      // Sign in with your space (docs/SPACE-SIGN-IN.md).
+      '/api/sso': {
+        target: 'http://127.0.0.1:5101',
+        changeOrigin: false,
+        rewrite: (p) => {
+          const fn: Record<string, string> = { providers: 'ssoProviders', exchange: 'ssoExchange', unlink: 'ssoUnlink' };
+          return `/makerspace-net/us-central1/${fn[p.split('/').pop() ?? '']}`;
+        },
+      },
+      // The assistant page (docs/ASSISTANTS.md).
+      '/api/assistant': { target: 'http://127.0.0.1:5101', changeOrigin: false, rewrite: (p) => `/makerspace-net/us-central1/assistant${p}` },
       '/api/events': {
         target: 'http://127.0.0.1:5101',
         changeOrigin: false,

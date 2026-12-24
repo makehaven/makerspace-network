@@ -31,6 +31,16 @@ the site.
   carries a one-click unsubscribe that switches to site only, never removes
   the member.
 
+## The group's own page
+
+A group named in `src/peerGroups.ts` (such as Large makerspaces) has a public page at
+`/{id}`. The people in it are `groups/{id}` with the same id, so that page and the
+mailing list at `?page=group&g={id}` share one membership; nothing is kept twice.
+Signed in, someone in the group sees its people first, and the explanation of the
+yearly numbers on a second tab (`src/network/GroupHome.tsx`). Whoever manages the
+group adds people from the roster there; network admins and stewards can also invite
+by email. Until a network admin presses **Start the list**, the page is public only.
+
 ## How mail flows
 
 **Out.** A post (from the site, or from email) is written with status

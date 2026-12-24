@@ -46,14 +46,30 @@ test('navigation and sign-in explain maker, organiser, invitation and event jour
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/?page=home');
   const nav = page.getByRole('navigation', { name: 'Main navigation' });
-  for (const name of ['Find a space', 'Events', 'For organisers', 'Sign in']) await expect(nav.getByRole('link', { name, exact: true })).toBeVisible();
+  for (const name of ['Find a space', 'Events', 'For makerspaces', 'Groups', 'Sign in']) await expect(nav.getByRole('link', { name, exact: true })).toBeVisible();
   await expect(page.getByText('Use any email address you check regularly.')).toBeVisible();
   await expect(page.getByLabel('Email address')).toHaveAttribute('autocomplete', 'email');
   await expect(page.getByText('Your network account is free.', { exact: false })).toBeVisible();
   await page.screenshot({ path: '/tmp/network-signin-mobile.png', fullPage: true });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
-  await nav.getByRole('link', { name: 'For organisers' }).click();
+  await nav.getByRole('link', { name: 'For makerspaces' }).click();
   await expect(page.getByRole('link', { name: 'Space and partner roster', exact: true })).toBeVisible();
+  await nav.getByRole('link', { name: 'Groups', exact: true }).click();
+  await expect(page).toHaveURL(/\/groups$/);
+  await expect(page).toHaveTitle(/^Groups/);
+  await page.getByRole('main').getByRole('link', { name: /Large makerspaces/ }).click();
+  await expect(page).toHaveURL(/\/large-makerspaces$/);
+  await expect(page.getByRole('heading', { name: 'See how your makerspace compares' })).toBeVisible();
+  await expect(nav.locator('[aria-current=page]')).toHaveText('Groups');
+  await nav.getByRole('link', { name: 'Events' }).click();
+  await expect(page).toHaveURL(/\/\?page=events$/);
+  await page.goto('/');
+  await page.getByRole('region', { name: 'Browse by group' }).getByRole('link', { name: /Large makerspaces/ }).click();
+  await expect(page).toHaveURL(/\/large-makerspaces$/);
+  // The members' mailing lists keep their own address.
+  await page.goto('/?page=groups');
+  await expect(page.getByRole('heading', { name: 'Groups', exact: true })).toBeVisible();
+  await expect(page.getByText('Mailing lists with an archive.', { exact: false })).toBeVisible();
   await page.goto('/?page=join');
   await expect(page.getByText('If your space or organisation gives you an email address,', { exact: false })).toBeVisible();
   await page.goto('/?page=join&invite=fixture');
@@ -121,7 +137,7 @@ test('activity filters work by keyboard, persist, and leave mobile search access
   await textiles.focus(); await page.keyboard.press('Enter');
   await expect(textiles).toHaveAttribute('aria-pressed', 'true');
   await expect(page).toHaveURL(/domain=textiles/);
-  await expect(page.locator('.space-list-card').filter({ hasText: 'MakeHaven' })).toContainText('Sewing and textiles');
+  await expect(page.locator('.space-list-card').filter({ hasText: 'MakeHaven' }).locator('.key-machines')).toContainText('Longarm');
   await expect(page.locator('.space-list-card').filter({ hasText: 'Danbury Makerspace' })).toHaveCount(0);
   await page.reload();
   await expect(textiles).toHaveAttribute('aria-pressed', 'true');
@@ -160,7 +176,7 @@ test('a Google photo replaces the initial; any other address is ignored', async 
   await expect(account.locator('.avatar')).toHaveText('J');
 });
 
-test('the listing reads old access answers in the new terms and records how much of each capability', async ({ page }) => {
+test('the listing reads old access answers in the new terms and records key machines', async ({ page }) => {
   // Keep it off Google's servers; module paths containing "firebase" must still load.
   await page.route(/^https:\/\/[^/]*(googleapis|gstatic|firebaseapp)\.com\//, (r) => r.abort());
   await page.goto('/test/browser/network-flow.html?view=listing');
@@ -170,19 +186,54 @@ test('the listing reads old access answers in the new terms and records how much
   await expect(page.getByText('Monthly membership')).toHaveCount(0);
   await expect(page.getByText('Sponsored / corporate funded')).toHaveCount(0);
   await expect(page.getByRole('radio', { name: /Only an affiliated group/ })).toBeChecked();
-  // A level per ticked capability, explained once above the list.
-  await expect(page.getByText('For bike repair: a bag of tools.', { exact: false })).toBeVisible();
-  await page.getByLabel('How much Woodshop — table saw, jointer, planer, bandsaw').selectOption('full_shop');
-  await page.getByLabel('How much 3D printing — FDM').selectOption('basic');
-  // Unticking a capability takes its level with it.
-  await page.getByRole('checkbox', { name: '3D printing — FDM' }).uncheck();
-  await expect(page.getByLabel('How much 3D printing — FDM')).toHaveCount(0);
+  // No how-much levels any more: key machines per area instead.
+  await expect(page.getByText('For bike repair: a bag of tools.', { exact: false })).toHaveCount(0);
+  const metal = page.getByRole('group', { name: 'Metal', exact: true });
+  await metal.getByRole('checkbox', { name: 'TIG welder' }).check();
+  // The capability a machine implies isn't asked again; sending includes it.
+  await expect(metal.getByRole('checkbox', { name: 'Welding — MIG, TIG, stick or gas' })).toHaveCount(0);
+  // An old capability tick stays visible until a ticked machine says it.
+  const wood = page.getByRole('group', { name: 'Wood', exact: true });
+  await expect(wood.getByRole('checkbox', { name: /^Woodshop/ })).toBeChecked();
+  await wood.getByRole('checkbox', { name: 'Jointer', exact: true }).check();
+  await expect(wood.getByRole('checkbox', { name: /^Woodshop/ })).toHaveCount(0);
+  // A machine in two areas is one answer, shown in both.
+  await page.getByRole('group', { name: 'Wood', exact: true }).getByRole('checkbox', { name: 'Full-sheet CNC router (4×8)' }).check();
+  await expect(page.getByRole('group', { name: 'Digital fabrication', exact: true }).getByRole('checkbox', { name: 'Full-sheet CNC router (4×8)' })).toBeChecked();
+  await page.getByLabel(/Other notable equipment/).fill('English wheel');
+  await page.getByLabel(/Size in square feet/).fill('6000');
   await page.getByRole('button', { name: 'Send listing' }).click();
   await expect.poll(() => page.evaluate(() => (window as any).__sent)).toBeTruthy();
   const sent = await page.evaluate(() => (window as any).__sent);
-  expect(sent.capability_levels).toEqual({ woodworking_machine: 'full_shop' });
+  expect(sent.key_machines.sort()).toEqual(['cnc_router_full_sheet', 'jointer', 'tig_welder']);
+  expect(sent.capabilities.sort()).toEqual(['cnc_router', 'three_d_printing_fdm', 'welding_mig_tig', 'woodworking_machine']);
+  expect(sent.other_equipment).toBe('English wheel');
+  expect(sent.square_feet).toBe(6000);
+  expect(sent.capability_levels).toBeUndefined();
   expect(sent.membership_models.sort()).toEqual(['free_access', 'membership']);
   expect(sent.eligibility).toBe('affiliated_only');
+});
+
+test('browsing one area ranks spaces by its key machines and lists them on the cards', async ({ page }) => {
+  await page.goto('/?region=us-ct');
+  await page.getByRole('button', { name: 'Metal', exact: true }).click();
+  const cards = page.locator('.space-list-card');
+  // MakeHaven lists all ten key metal machines, MakerspaceCT nine.
+  await expect(cards.nth(0)).toContainText('MakeHaven');
+  await expect(cards.nth(1)).toContainText('MakerspaceCT');
+  await expect(cards.nth(1)).toContainText('28,000 sq ft');
+  await expect(cards.nth(1).locator('.key-machines')).toContainText('TIG');
+  await expect(cards.nth(1).locator('.key-machines')).not.toContainText('Waterjet');
+  await expect(page.getByText('Spaces listing more of the key metal machines come first.')).toBeVisible();
+  // Equipment outside the lists is searchable, not a filter.
+  await page.getByRole('button', { name: 'Clear filters', exact: true }).click();
+  await page.getByRole('searchbox', { name: 'Search spaces' }).fill('English wheel');
+  await expect(cards).toHaveCount(1);
+  await expect(cards.first()).toContainText('MakerspaceCT');
+  // The space's page lists its key machines by area, then anything else.
+  await page.goto('/?page=space&space=wallingford-collaboratory');
+  await expect(page.locator('.cap-domain', { hasText: 'Textiles' })).toContainText('Longarm quilter');
+  await expect(page.locator('.other-equipment')).toContainText('needle felting machine');
 });
 
 
@@ -233,4 +284,51 @@ test('the directory photo is a slideshow you can step through, and it stays put 
   await show.getByRole('button', { name: /Photo 3 of 4/ }).click();
   await expect(show.locator('figcaption')).toHaveText('Welding at MakeHaven, New Haven');
   await expect(show.locator('.slide.on img')).toHaveAttribute('src', '/photos/makehaven-welding.webp');
+});
+
+test('an assistant reply is checked before it reaches the annual data form', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/test/browser/network-flow.html?view=annual-import');
+  await page.getByText('Paste answers from an AI assistant instead').click();
+  const paste = page.getByLabel("Paste the assistant's reply");
+  await paste.fill('{"year": 2024, "answers": {"membersEnd": 5}}');
+  await page.getByRole('button', { name: 'Check the answers' }).click();
+  await expect(page.getByRole('alert')).toContainText('2024');
+  await paste.fill('Here you go:\n```json\n{"year": 2025, "answers": {"membersEnd": {"value": 120}, "expenses": {"value": 500000, "source": "P&L 2025"}, "revEarned": {"value": 0.7}, "nope": 1}}\n```');
+  await page.getByRole('button', { name: 'Check the answers' }).click();
+  // An answer on file, and a doubtful one, wait for the person to tick them.
+  await expect(page.getByRole('checkbox', { name: /Paying members on December 31/ })).not.toBeChecked();
+  await expect(page.getByText('Replaces your current answer: 100')).toBeVisible();
+  await expect(page.getByRole('checkbox', { name: /Earned income/ })).not.toBeChecked();
+  await expect(page.getByText('Source given: P&L 2025')).toBeVisible();
+  await expect(page.getByText(/“nope”/)).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  await page.screenshot({ path: test.info().outputPath('annual-import.png'), fullPage: true });
+  await page.getByRole('button', { name: 'Add 1 answer' }).click();
+  const sent = await page.evaluate(() => (window as any).__sent);
+  expect(sent.map((a: any) => [a.field.key, a.value])).toEqual([['expenses', 500000]]);
+  await expect(page.getByText('Added 1 answer to the form below.')).toBeVisible();
+});
+
+test('connecting an assistant says what it can do, and can be undone', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const url = '/test/browser/network-flow.html?view=assistant';
+  await page.goto(url);
+  await expect(page.getByText('https://makerspace.network/mcp')).toBeVisible();
+  await page.screenshot({ path: test.info().outputPath('assistant.png'), fullPage: true });
+  await page.getByRole('button', { name: 'Disconnect' }).click();
+  await expect(page.getByText('Nothing connected yet.')).toBeVisible();
+
+  const ask = (r: string) => page.goto(`${url}&client_id=x&state=s1&redirect_uri=${encodeURIComponent(r)}`);
+  await ask('https://claude.ai/api/mcp/auth_callback');
+  await expect(page.getByRole('heading', { name: "Let Claude work on your makerspace's answers?" })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  await page.screenshot({ path: test.info().outputPath('assistant-allow.png'), fullPage: true });
+  await page.getByRole('button', { name: "Don't allow" }).click();
+  expect(await page.evaluate(() => (window as any).__to)).toContain('error=access_denied');
+  await page.getByRole('button', { name: 'Allow', exact: true }).click();
+  await expect.poll(() => page.evaluate(() => (window as any).__to)).toContain('code=x');
+  await ask('https://evil.example/cb');
+  await expect(page.getByRole('alert')).toContainText('Nothing was shared');
+  await expect(page.getByRole('button', { name: 'Allow', exact: true })).toHaveCount(0);
 });

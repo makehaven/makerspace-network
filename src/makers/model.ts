@@ -33,6 +33,8 @@ export interface MakerDoc {
   cover_url: string | null;
   work_count: number;
   work_pending: number;
+  /** Space id → when that space last confirmed the membership. Functions only (docs/SPACE-SIGN-IN.md). */
+  member_of?: Record<string, string>;
   created_at: string;
   updated_at: string;
 }

@@ -224,7 +224,21 @@
         "$comment": "enum: CapabilityLevel"
       },
       "$comment": "keys: Capability, each also in capabilities[]",
-      "description": "How much of each capability the space has, where known: basic, equipped or full_shop. A capability with no level is simply unrated."
+      "description": "Deprecated in enums 0.9.0; use key_machines. How much of each capability the space has: basic, equipped or full_shop."
+    },
+    "key_machines": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true,
+      "$comment": "enum: KeyMachine",
+      "description": "The key machines the space has, from its own list. Each implies its KeyMachine.capability, which must also be in capabilities[]. How many a space has in an area is how the directory shows depth."
+    },
+    "other_equipment": {
+      "type": "string",
+      "maxLength": 500,
+      "description": "Notable equipment outside the key-machine lists, in the space's words: a waterjet, an English wheel, a bio lab. Searchable, not a filter."
     },
     "equipment": {
       "type": "array",

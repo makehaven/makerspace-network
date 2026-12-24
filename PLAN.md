@@ -38,7 +38,7 @@ meetings, but a person can see and reach a verified person in any state.
 | SpaceAPI consume / publish | **Not started** |
 | OKW export | **Not started** |
 | Events: tickets, sponsors, network follow-through (`docs/EVENTS.md`) | **Live Stripe configured 2026-11-14; sales closed.** Full sandbox checkout/refund/email tests passed; live checkout creation/expiry and local signature checks passed without charging. Bonanza times, terms and publication remain pending |
-| Events from other makerspaces | **Live 2026-11-18** — the Events tab lists classes and open events at Connecticut makerspaces and craft studios, by topic, from the Community Calendar's `ct-makerspaces` calendar (~/development/Community-Calendar: consenting sources only, links go to each organisation). Refreshed nightly at 04:15 by a systemd user timer on JR's workstation (scripts/nightly.sh there); a server schedule needs the Community Calendar project on Blaze plus an Anthropic key |
+| Events from other makerspaces | **Live 2026-11-18** — the Events tab lists classes and open events at Connecticut makerspaces and craft studios, by topic, from the Community Calendar's `ct-makerspaces` calendar (~/development/makehaven/Community-Calendar: consenting sources only, links go to each organisation). Refreshed nightly at 04:15 by a systemd user timer on JR's workstation (scripts/nightly.sh there); a server schedule needs the Community Calendar project on Blaze plus an Anthropic key |
 | Makers: profiles for anyone who makes things (`docs/GOVERNANCE.md` §Makers) | **Functions deployed 2026-11-14.** Production photo upload / Storage setup still needs verification |
 | Reciprocity architecture (`docs/RECIPROCITY.md`) | **Designed, not started** — Open Badges 3.0, member-carried |
 | Network achievement framework | **Not started** — the scarce work in phase 3 |
@@ -137,12 +137,26 @@ Three things it has to do, in order of why anyone asked for it:
       folded; last year's answers and the listing offered as suggestions to
       accept; "we don't track this" and "estimate" recorded as answers; "Ask a
       colleague" emails a link to one section
+- [x] Annual data from an AI assistant (built 2026-12-23): copy a prompt, work
+      from the space's own reports in any assistant, paste the reply back,
+      check each figure, add it. `functions/src/annualLogic.ts`.
+- [x] Assistant server (MCP, live 2026-12-23): staff connect
+      Claude, ChatGPT or Perplexity once and it keeps the annual data current
+      from their own records. `docs/ASSISTANTS.md`. Sharing figures within a
+      group still waits on the large-makerspace group
 - [x] Clearer questions (2026-11-18, enums 0.7.0): staffing counts each person
       once (employees full- and part-time, instructors, other contractors);
       each capability can say how much (basic, equipped, full shop); and the
       old ways-to-use list is split into how people get access, who may use
       it, and (moved to annual data) who pays. Old values are deprecated, not
       removed, and records were migrated
+- [x] Key machines (2026-11-18, enums 0.9.0): depth in each making area is
+      shown by which of a short list of machines a space has (jointer,
+      planer, TIG, serger, oscilloscope…), not by basic/equipped/full shop,
+      which is deprecated. The listing form asks per area, with optional
+      "other notable equipment" and square feet; the directory ranks spaces
+      by key machines within the chosen area and lists them on the cards.
+      Seven spaces were filled in from their own equipment pages
 - [x] Meetings: a steward turns a roster filter into a meeting with a frozen
       invitation list; invitees answer and add it to their calendar on the
       People page; the steward records attendance and sees how many spaces
@@ -169,7 +183,9 @@ Three things it has to do, in order of why anyone asked for it:
 - [ ] "Join with your space's account" — OIDC against a space's own member
       system, reusing Nexus's `makehaven-sso-plan.md` flow, so members arrive
       verified instead of waiting for a space admin to confirm each one.
-      MakeHaven first. Spec before code, shared with Nexus
+      MakeHaven first. Built 2026-11-19, not live: docs/SPACE-SIGN-IN.md
+      §Turning it on (MakeHaven module deploy, OAuth consumer, Functions
+      deploy, register). Grants no roster role; a member is not staff
 - [ ] Rate limits on messages and proposals before opening sign-up to members
 
 Once this exists the Standards tool can save an assessment against a space
@@ -228,7 +244,7 @@ Spec: `docs/TOOLS.md`.
 - [ ] Tool lists for Hand Made (Madison) and NCHIC
 - [ ] Records for the Connecticut library makerspaces not in the directory
 - [ ] First fabrication partners, with their agreement
-- [ ] Signed-in tools for spaces to enter and correct their own profile
+- [ ] Let staff enter and correct their tool profile through the staff assistant (`/mcp`)
 
 ### Phase 1 — Standards of Excellence *(done; moved into the site)*
 

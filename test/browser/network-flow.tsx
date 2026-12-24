@@ -6,6 +6,8 @@ import EventsPage from '../../src/events/EventsPage';
 import { ListingEditor } from '../../src/network/pages/SpaceData';
 import { blankMaker } from '../../src/makers/model';
 import { ConnectSpaceView } from '../../src/network/pages/ConnectSpace';
+import AnnualImport from '../../src/network/pages/AnnualImport';
+import { AssistantView } from '../../src/network/pages/Assistant';
 import type { EventDoc } from '../../src/events/model';
 import seed from '../../data/events/maker-bonanza-2027.json';
 import '../../src/styles.css';
@@ -29,9 +31,18 @@ const oldSubmission = async () => ({
   status: 'submitted' as const, submitted_by: 'u1', submitted_name: 'Jo', updated_at: '2026-11-01T12:00:00Z',
 });
 const sent = async (f: unknown) => { (window as unknown as { __sent: unknown }).__sent = f; };
+// Stands in for /api/assistant: one connection until it is disconnected.
+let connections = [{ id: 'c1', app: 'Claude', created_at: '2026-12-01T12:00:00Z', last_used_at: '2026-12-20T12:00:00Z' }];
+const assistantCall = async (b: Record<string, unknown>) => {
+  if (b.action === 'approve') return { redirect: `https://claude.ai/api/mcp/auth_callback?code=x&state=${b.state}` };
+  if (b.action === 'disconnect') connections = [];
+  return { connections };
+};
 const view = q.get('view');
 const saveSpace = async (id: string) => { (window as unknown as { __space: string }).__space = id; };
 createRoot(document.getElementById('root')!).render(view === 'connect' ? <main className="wrap narrow"><ConnectSpaceView save={saveSpace} /></main>
   : view === 'events' ? <EventsPage load={loadEvents} loadCommunity={loadCommunity} />
+  : view === 'assistant' ? <main className="wrap narrow"><AssistantView spaces={[{ id: 'makehaven', name: 'MakeHaven' }]} call={assistantCall} go={(u) => { (window as unknown as { __to: string }).__to = u; }} /></main>
+  : view === 'annual-import' ? <main className="wrap narrow annual"><AnnualImport year={2025} current={{ membersEnd: 100 }} untracked={[]} show={(_f, v) => String(v)} onAdd={sent} /></main>
   : view === 'listing' ? <main className="wrap narrow"><ListingEditor spaceId="fixture" canEdit load={oldSubmission} submit={sent} /></main>
   : <MakerDirectory load={loadMakers} />);

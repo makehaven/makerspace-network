@@ -1,10 +1,12 @@
-import { useId, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { useSession } from '../session';
 import { href, navigate } from '../../App';
 import enumsJson from '../../../data/schema/enums.json';
 import type { EnumEntry } from '../../types';
 import { REGIONS } from '../../data';
 import type { Stewardship } from '../model';
+import { spaceProviders, startSpaceSignIn, type SpaceProvider } from '../spaceSignIn';
+import { consentLine } from '../../../functions/src/spaceSignInShared';
 
 /** Regions a steward can act for. A network admin acts for every region, so
  *  they are offered all of them rather than only the ones on their record. */
@@ -60,6 +62,7 @@ export function SignIn({ why, context = 'maker' }: { why?: string; context?: 'ma
           finally { setBusy(false); }
         }}>Continue with Google</button>
       </div>
+      <SpaceButtons disabled={busy} />
       <div className="or">or</div>
       {sent ? (
         <div className="notice info" role="status">
@@ -82,6 +85,28 @@ export function SignIn({ why, context = 'maker' }: { why?: string; context?: 'ma
         </form>
       )}
       {(error || s.error) && <p id={errorId} className="error" role="alert">{error || s.error}</p>}
+    </div>
+  );
+}
+
+/** "Sign in with MakeHaven", for each makerspace that signs its own members in
+ *  (docs/SPACE-SIGN-IN.md). Shows nothing if there are none or the list fails. */
+function SpaceButtons({ disabled }: { disabled: boolean }) {
+  const [list, setList] = useState<SpaceProvider[]>([]);
+  const [going, setGoing] = useState<string | null>(null);
+  useEffect(() => { let live = true; void spaceProviders().then((p) => { if (live) setList(p); }); return () => { live = false; }; }, []);
+  if (!list.length) return null;
+  const back = `${window.location.pathname}${window.location.search}`;
+  return (
+    <div className="space-signin">
+      {list.map((p) => (
+        <div key={p.id}>
+          <button className="btn ghost" disabled={disabled || !!going} onClick={() => { setGoing(p.id); void startSpaceSignIn(p, 'signin', back); }}>
+            {going === p.id ? `Going to ${p.display_name}…` : `Member of ${p.display_name}? Sign in with ${p.display_name}`}
+          </button>
+          <p className="muted small-print">{consentLine(p.display_name)}</p>
+        </div>
+      ))}
     </div>
   );
 }

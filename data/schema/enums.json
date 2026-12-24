@@ -1,6 +1,6 @@
 {
   "$comment": "Controlled vocabularies for the Makerspace Network directory. Versioned: adding a value is a minor bump, removing or renaming one is a major bump. okw and fablabs_io keys record the crosswalk to those standards; see docs/INTEROP.md.",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "$comment_people": "Vocabularies for the people layer (phase 0b, docs/GOVERNANCE.md). NetworkRole maps onto Nexus SystemRole so a person in both systems has one obvious mapping.",
   "NetworkRole": [
     { "id": "network_admin", "label": "Network admin", "nexus": "platform_admin" },
@@ -62,7 +62,7 @@
     { "id": "print", "label": "Print" },
     { "id": "craft", "label": "Other crafts" },
     { "id": "media", "label": "Photo, video and audio" },
-    { "id": "repair", "label": "Repair" },
+    { "id": "repair", "label": "Repair and reuse" },
     { "id": "science", "label": "Science" }
   ],
   "MakerOpenTo": [
@@ -295,7 +295,7 @@
     },
     {
       "id": "welding_mig_tig",
-      "label": "Welding — MIG / TIG",
+      "label": "Welding — MIG, TIG, stick or gas",
       "domain": "metalworking"
     },
     {
@@ -409,20 +409,23 @@
       "domain": "science"
     }
   ],
-  "$comment_capability_levels": "How much of a capability a space has, from things a visitor could see, so answers agree between spaces. Optional, per capability, in capability_levels. No existing standard records degree: Open Know-Where lists individual equipment (our equipment[]) and fablabs.io records presence only, so exports carry the capability and drop the level.",
+  "$comment_capability_levels": "How much of a capability a space has, from things a visitor could see, so answers agree between spaces. Optional, per capability, in capability_levels. No existing standard records degree: Open Know-Where lists individual equipment (our equipment[]) and fablabs.io records presence only, so exports carry the capability and drop the level. Deprecated in 0.9.0: basic, equipped and full shop did not mean the same thing from one area to the next, and a shared room says nothing about depth. Degree is now shown by which KeyMachine entries a space has. The values stay so older records validate.",
   "CapabilityLevel": [
     {
       "id": "basic",
+      "deprecated": true,
       "label": "Basic",
       "description": "Hand tools or one entry-level machine, for small jobs. For bike repair: a bag of tools."
     },
     {
       "id": "equipped",
+      "deprecated": true,
       "label": "Equipped",
       "description": "A dedicated station with the standard tools, for most projects. For bike repair: a repair stand and a full tool wall."
     },
     {
       "id": "full_shop",
+      "deprecated": true,
       "label": "Full shop",
       "description": "A room of its own, or several or industrial machines, for big or production work. For bike repair: several stands, a truing stand and wheel building."
     }
@@ -470,6 +473,52 @@
     { "id": "job_shop", "label": "Local fabrication shop" },
     { "id": "online_service", "label": "Online fabrication service" },
     { "id": "material_supplier", "label": "Material supplier that cuts to size" }
+  ],
+  "$comment_key_machines": "The machines that show how deep a space goes in each making area, from what its own equipment list names. Near-universal tools (miter saw, drill press) are left out because every shop has them. areas uses the directory's six making areas (woodworking, metalworking, textiles, electronics, digital_fabrication, craft); a machine in two areas counts toward both. capability is the Capability a space with this machine has, so a ticked machine implies its capability. Open Know-Where records individual equipment and fablabs.io records presence only; neither has a list like this, so exports carry the capability. Chosen 2026-11-18 from MakeHaven's equipment list and the published lists of MakerspaceCT, SPARK, FirstBuild, NESIT, Fairfield County Makers' Guild, Danbury Hackerspace and four library makerspaces.",
+  "KeyMachine": [
+    {"id": "table_saw", "label": "Table saw", "short": "Table saw", "areas": ["woodworking"], "capability": "woodworking_machine"},
+    {"id": "bandsaw", "label": "Bandsaw", "short": "Bandsaw", "areas": ["woodworking"], "capability": "woodworking_machine"},
+    {"id": "jointer", "label": "Jointer", "short": "Jointer", "areas": ["woodworking"], "capability": "woodworking_machine"},
+    {"id": "planer", "label": "Planer", "short": "Planer", "areas": ["woodworking"], "capability": "woodworking_machine"},
+    {"id": "wood_lathe", "label": "Wood lathe", "short": "Lathe", "areas": ["woodworking"], "capability": "wood_turning"},
+    {"id": "drum_sander", "label": "Drum or wide-belt sander", "short": "Drum sander", "areas": ["woodworking"], "capability": "woodworking_machine"},
+    {"id": "cnc_router_full_sheet", "label": "Full-sheet CNC router (4×8)", "short": "CNC router", "areas": ["woodworking", "digital_fabrication"], "capability": "cnc_router"},
+    {"id": "dust_collection", "label": "Dust collection system", "short": "Dust collection", "areas": ["woodworking"], "capability": "woodworking_machine"},
+    {"id": "mig_welder", "label": "MIG welder", "short": "MIG", "areas": ["metalworking"], "capability": "welding_mig_tig"},
+    {"id": "tig_welder", "label": "TIG welder", "short": "TIG", "areas": ["metalworking"], "capability": "welding_mig_tig"},
+    {"id": "stick_or_oxy", "label": "Stick welder or oxy-acetylene", "short": "Stick / oxy", "areas": ["metalworking"], "capability": "welding_mig_tig"},
+    {"id": "plasma_cutter", "label": "Plasma cutter", "short": "Plasma", "areas": ["metalworking"], "capability": "plasma_cutting"},
+    {"id": "manual_mill", "label": "Manual mill", "short": "Mill", "areas": ["metalworking"], "capability": "metalworking_machine"},
+    {"id": "metal_lathe", "label": "Metal lathe", "short": "Metal lathe", "areas": ["metalworking"], "capability": "metalworking_machine"},
+    {"id": "cnc_mill", "label": "CNC mill", "short": "CNC mill", "areas": ["metalworking"], "capability": "cnc_mill"},
+    {"id": "brake_shear", "label": "Sheet-metal brake or shear", "short": "Brake / shear", "areas": ["metalworking"], "capability": "sheet_metal"},
+    {"id": "forge", "label": "Forge", "short": "Forge", "areas": ["metalworking"], "capability": "blacksmithing"},
+    {"id": "waterjet", "label": "Waterjet", "short": "Waterjet", "areas": ["metalworking", "digital_fabrication"], "capability": "waterjet"},
+    {"id": "sewing_machines", "label": "Sewing machines", "short": "Sewing", "areas": ["textiles"], "capability": "textiles_sewing"},
+    {"id": "industrial_sewing", "label": "Industrial sewing machine", "short": "Industrial sewing", "areas": ["textiles"], "capability": "textiles_sewing"},
+    {"id": "serger", "label": "Serger", "short": "Serger", "areas": ["textiles"], "capability": "textiles_sewing"},
+    {"id": "embroidery_machine", "label": "Embroidery machine", "short": "Embroidery", "areas": ["textiles"], "capability": "embroidery_machine"},
+    {"id": "longarm_quilter", "label": "Longarm quilter", "short": "Longarm", "areas": ["textiles"], "capability": "textiles_sewing"},
+    {"id": "knitting_machine", "label": "Knitting machine", "short": "Knitting machine", "areas": ["textiles"], "capability": "weaving_fiber"},
+    {"id": "soldering_stations", "label": "Soldering stations", "short": "Soldering", "areas": ["electronics"], "capability": "electronics_bench"},
+    {"id": "oscilloscope", "label": "Oscilloscope", "short": "Oscilloscope", "areas": ["electronics"], "capability": "electronics_bench"},
+    {"id": "hot_air_rework", "label": "Hot-air rework station", "short": "Hot-air rework", "areas": ["electronics"], "capability": "electronics_bench"},
+    {"id": "reflow_oven", "label": "Reflow oven", "short": "Reflow", "areas": ["electronics"], "capability": "electronics_bench"},
+    {"id": "fdm_printers", "label": "3D printers (filament)", "short": "3D printers", "areas": ["digital_fabrication"], "capability": "three_d_printing_fdm"},
+    {"id": "resin_printer", "label": "Resin 3D printer", "short": "Resin printer", "areas": ["digital_fabrication"], "capability": "three_d_printing_resin"},
+    {"id": "laser_cutter", "label": "Laser cutter", "short": "Laser", "areas": ["digital_fabrication"], "capability": "laser_cutting"},
+    {"id": "vinyl_cutter", "label": "Vinyl cutter or Cricut", "short": "Vinyl / Cricut", "areas": ["digital_fabrication"], "capability": "vinyl_cutting"},
+    {"id": "desktop_cnc", "label": "Desktop CNC", "short": "Desktop CNC", "areas": ["digital_fabrication"], "capability": "cnc_router"},
+    {"id": "three_d_scanner", "label": "3D scanner", "short": "3D scanner", "areas": ["digital_fabrication"], "capability": "three_d_scanning"},
+    {"id": "vacuum_former", "label": "Vacuum former", "short": "Vacuum former", "areas": ["digital_fabrication"]},
+    {"id": "large_format_printer", "label": "Large-format printer", "short": "Large-format printer", "areas": ["digital_fabrication"], "capability": "large_format_printing"},
+    {"id": "kiln_wheel", "label": "Kiln and pottery wheel", "short": "Kiln & wheel", "areas": ["craft"], "capability": "ceramics"},
+    {"id": "screen_printing", "label": "Screen printing", "short": "Screen printing", "areas": ["craft"], "capability": "screen_printing"},
+    {"id": "printing_press", "label": "Printing press", "short": "Press", "areas": ["craft"], "capability": "printmaking"},
+    {"id": "jewelry_bench", "label": "Jewellery bench and torch", "short": "Jewellery bench", "areas": ["craft"], "capability": "jewelry"},
+    {"id": "glass_studio", "label": "Stained or fused glass", "short": "Glass", "areas": ["craft"], "capability": "glass_work"},
+    {"id": "heat_press", "label": "Heat press or sublimation", "short": "Heat press", "areas": ["craft"]},
+    {"id": "media_studio", "label": "Media or podcast studio", "short": "Media studio", "areas": ["craft"], "capability": "audio_recording"}
   ],
   "$comment_access": "The single most useful field the current Google Site lacks, and the one that changes what half of the safety standards mean. See STANDARDS_GAPS.md module F in tools/standards.",
   "AccessModel": [

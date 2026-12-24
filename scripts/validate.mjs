@@ -35,6 +35,7 @@ const ENUM_FIELDS = [
   ['sources[].system', 'SourceSystem', (s) => (s.sources ?? []).map((x) => x.system)],
   ['external_refs[].system', 'SourceSystem', (s) => (s.external_refs ?? []).map((x) => x.system)],
   ['equipment[].capability', 'Capability', (s) => (s.equipment ?? []).map((x) => x.capability)],
+  ['key_machines', 'KeyMachine', (s) => s.key_machines ?? []],
 ];
 
 const regionIds = new Set(
@@ -45,6 +46,13 @@ const regionIds = new Set(
 
 const errors = [];
 const warnings = [];
+
+// The key-machine list points into Capability and the directory's six areas.
+const AREAS = new Set(['woodworking', 'metalworking', 'textiles', 'electronics', 'digital_fabrication', 'craft']);
+for (const m of enums.KeyMachine ?? []) {
+  if (m.capability && !ids('Capability').has(m.capability)) errors.push(`enums KeyMachine ${m.id}: capability "${m.capability}" is not in Capability`);
+  if (!(m.areas ?? []).length || m.areas.some((a) => !AREAS.has(a))) errors.push(`enums KeyMachine ${m.id}: areas must be some of ${[...AREAS].join(', ')}`);
+}
 const spaceIds = new Set();
 let count = 0;
 
@@ -73,6 +81,13 @@ for (const file of readdirSync(join(root, 'data/spaces')).filter((f) => f.endsWi
   }
   for (const c of Object.keys(s.capability_levels ?? {})) {
     if (!(s.capabilities ?? []).includes(c)) at(`capability_levels: "${c}" has a level but is not in capabilities`);
+  }
+  // A ticked machine implies its capability, so the directory's capability
+  // filters and its key-machine ranking never disagree about a space.
+  const machineCap = new Map((enums.KeyMachine ?? []).map((m) => [m.id, m.capability]));
+  for (const m of s.key_machines ?? []) {
+    const c = machineCap.get(m);
+    if (c && !(s.capabilities ?? []).includes(c)) at(`key_machines: "${m}" implies capability "${c}", which is not in capabilities`);
   }
 
   for (const r of s.region_ids ?? []) {

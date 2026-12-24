@@ -5,7 +5,7 @@ import { href, navigate, internalClick } from '../App';
 import { useUrlFilters, setQueryValues } from '../useUrlFilters';
 import { checkPart, currentState, missingFacts, score, SHEET, VOLUME, type Tool, type Unit, type Verdict } from '../../functions/src/toolLogic';
 
-const MCP_URL = 'https://makerspace.network/mcp';
+const MCP_URL = 'https://makerspace.network/tools/mcp';
 
 interface Filters { q: string; capability: string; material: string; l: string; w: string; t: string; unit: Unit }
 const read = (p: URLSearchParams): Filters => ({

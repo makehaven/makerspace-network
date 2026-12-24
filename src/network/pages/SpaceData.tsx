@@ -6,12 +6,14 @@
 
 import { useEffect, useState } from 'react';
 import { useSession } from '../session';
-import { CAPABILITIES, CAPABILITY_DOMAINS, VOCAB, spaceById } from '../../data';
+import { CAPABILITIES, CAPABILITY_DOMAINS, KEY_MACHINES, MAKING_AREAS, VOCAB, spaceById } from '../../data';
+import { getSpaceIndex } from '../db';
 import { STAFF_ROLES } from '../model';
 import { getListingSubmission, listingFromRecord, submitListing, upgradeListing, type ListingAnswers, type ListingSubmission } from '../spaceData';
 import { PageLink, SignIn } from './shared';
 import StandardsAssessment from './StandardsAssessment';
 import AnnualData from './AnnualData';
+import Basics from './Basics';
 import NumberInput from './NumberInput';
 
 const options = (vocab: keyof typeof VOCAB) => [...VOCAB[vocab].values()].filter((v) => v.id !== 'unknown' && !v.deprecated);
@@ -37,13 +39,24 @@ export default function SpaceData({ spaceId }: { spaceId?: string }) {
     s.refresh().finally(() => setFresh(true));
   }, [s.status, fresh]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  if (s.status === 'loading' || (s.status === 'signed_in' && !fresh)) return <div className="wrap" style={{ paddingTop: 40 }}><p>Loading…</p></div>;
+  // A member space outside the directory's regions: no public listing to edit,
+  // but it answers the annual data and the Standards like any other.
+  const listed = !!spaceId && !!spaceById(spaceId);
+  const [outside, setOutside] = useState<{ id: string; name: string } | null | undefined>(undefined);
+  useEffect(() => {
+    if (s.status !== 'signed_in' || !spaceId || listed) return;
+    getSpaceIndex(spaceId).then((x) => setOutside(x && x.kind !== 'partner' ? { id: spaceId, name: x.name } : null)).catch(() => setOutside(null));
+  }, [s.status, spaceId, listed]);
+  useEffect(() => { if (outside && tab === 'listing') show('annual'); }, [outside]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  if (s.status === 'loading' || (s.status === 'signed_in' && (!fresh || (!!spaceId && !listed && outside === undefined)))) return <div className="wrap" style={{ paddingTop: 40 }}><p>Loading…</p></div>;
   if (s.status === 'signed_out') return <div className="wrap narrow" style={{ paddingTop: 30 }}><SignIn context="organisation" /></div>;
 
-  const space = spaceId ? spaceById(spaceId) : undefined;
+  const record = spaceId ? spaceById(spaceId) : undefined;
+  const space = record ?? outside ?? undefined;
   const mine = s.memberships.find((m) => m.space_id === spaceId && m.status === 'active' && STAFF_ROLES.includes(m.role));
   const steward = !!s.stewardship && (s.stewardship.network_admin
-    || (!!space?.region_ids?.[0] && s.stewardship.region_ids.includes(space.region_ids[0])));
+    || (!!record?.region_ids?.[0] && s.stewardship.region_ids.includes(record.region_ids[0])));
   const here = s.memberships.find((m) => m.space_id === spaceId);
   // Where a colleague sent by "Ask a colleague" should come back to after joining.
   const q = new URLSearchParams(window.location.search);
@@ -57,8 +70,8 @@ export default function SpaceData({ spaceId }: { spaceId?: string }) {
           <h1>{space?.name ?? 'Space data'}</h1>
           <p className="lede">
             Three parts. The <strong>listing</strong> is what the public directory says about you.
-            The <strong>annual data</strong> is how the network understands its spaces — never shown
-            attributed to you, only in totals and ranges. The <strong>Standards self-assessment</strong> is
+            The <strong>annual data</strong> lets you see how you compare. Other spaces see only middle
+            figures, rounded, never yours by name. The <strong>Standards self-assessment</strong> is
             for your own improvement and stays with your staff. Answer what you can and come back for
             the rest — anyone on your staff can pick it up.
           </p>
@@ -84,14 +97,17 @@ export default function SpaceData({ spaceId }: { spaceId?: string }) {
         {space && (mine || steward) && (
           <>
             <div className="tabs" role="tablist">
-              <button role="tab" aria-selected={tab === 'listing'} className={tab === 'listing' ? 'on' : ''} onClick={() => show('listing')}>Public listing</button>
+              {listed && <button role="tab" aria-selected={tab === 'listing'} className={tab === 'listing' ? 'on' : ''} onClick={() => show('listing')}>Public listing</button>}
               <button role="tab" aria-selected={tab === 'annual'} className={tab === 'annual' ? 'on' : ''} onClick={() => show('annual')}>Annual data — members, sq ft, finances</button>
               <button role="tab" aria-selected={tab === 'standards'} className={tab === 'standards' ? 'on' : ''} onClick={() => show('standards')}>Standards self-assessment</button>
             </div>
-            {seen.has('listing') && <div role="tabpanel" hidden={tab !== 'listing'}><ListingForm spaceId={space.id} canEdit={!!mine} /></div>}
-            {seen.has('annual') && <div role="tabpanel" hidden={tab !== 'annual'}><AnnualData spaceId={space.id} canEdit={!!mine} /></div>}
+            {listed && seen.has('listing') && <div role="tabpanel" hidden={tab !== 'listing'}><ListingForm spaceId={space.id} canEdit={!!mine} /></div>}
+            {seen.has('annual') && <div role="tabpanel" hidden={tab !== 'annual'}><AnnualData spaceId={space.id} canEdit={!!mine} name={space.name} /></div>}
             {seen.has('standards') && <div role="tabpanel" hidden={tab !== 'standards'}>{mine
-              ? <StandardsAssessment spaceId={space.id} canEdit />
+              ? <><Basics spaceId={space.id} />
+                <h2 style={{ marginTop: 34 }}>The longer self-assessment</h2>
+                <p className="muted">Optional. The first version of the Standards, for spaces that want to go further now. It is being revised.</p>
+                <StandardsAssessment spaceId={space.id} canEdit /></>
               : <p className="notice">A space's self-assessment is private to its staff. Stewards only see a summary if the space shares one.</p>}</div>}
           </>
         )}
@@ -137,18 +153,29 @@ export function ListingEditor({ spaceId, canEdit, load, submit }: {
 
   if (!f) return <p>{msg ?? 'Loading…'}</p>;
   const set = (patch: Partial<ListingAnswers>) => { setF({ ...f, ...patch }); setMsg(null); setDirty(true); };
+  const machineCap = (m: string) => VOCAB.KeyMachine.get(m)?.capability;
   const toggle = (key: 'capabilities' | 'membership_models', id: string, on: boolean) => {
     const next: Partial<ListingAnswers> = { [key]: on ? [...(f[key] ?? []), id] : (f[key] ?? []).filter((x) => x !== id) };
-    // A capability taken away takes its level with it.
-    if (key === 'capabilities' && !on && f.capability_levels?.[id]) {
-      const { [id]: _gone, ...rest } = f.capability_levels;
-      next.capability_levels = rest;
-    }
+    // Taking a capability away takes away the machines that imply it.
+    if (key === 'capabilities' && !on) next.key_machines = (f.key_machines ?? []).filter((m) => machineCap(m) !== id);
     set(next);
   };
-  const setLevel = (id: string, level: string) => {
-    const { [id]: _old, ...rest } = f.capability_levels ?? {};
-    set({ capability_levels: level ? { ...rest, [id]: level } : rest });
+  // A machine implies its capability, so ticking one ticks that too.
+  const toggleMachine = (id: string, on: boolean) => {
+    const cap = machineCap(id);
+    set({
+      key_machines: on ? [...(f.key_machines ?? []), id] : (f.key_machines ?? []).filter((x) => x !== id),
+      ...(on && cap && !f.capabilities?.includes(cap) ? { capabilities: [...(f.capabilities ?? []), cap] } : {}),
+    });
+  };
+  const capCheck = (c: { id: string; label: string }) => {
+    const on = !!f.capabilities?.includes(c.id);
+    return (
+      <label key={c.id} className={`check ${on ? 'on' : ''}`}>
+        <input type="checkbox" checked={on} onChange={(e) => toggle('capabilities', c.id, e.target.checked)} />
+        {c.label}
+      </label>
+    );
   };
 
   return (
@@ -170,38 +197,50 @@ export function ListingEditor({ spaceId, canEdit, load, submit }: {
         <input maxLength={300} value={f.summary ?? ''} onChange={(e) => set({ summary: e.target.value })} /></label>
 
       <h3>What can people make here?</h3>
-      <div className="notice info level-key">
-        <p style={{ margin: '0 0 6px' }}>Tick what you have, then say how much of it, if you like:</p>
-        <ul>{options('CapabilityLevel').map((o) => <li key={o.id}><strong>{o.label}</strong>: {o.description}</li>)}</ul>
-      </div>
-      {CAPABILITY_DOMAINS.map((d) => {
-        const caps = CAPABILITIES.filter((c) => (c as { domain?: string }).domain === d.id);
-        if (!caps.length) return null;
+      <p className="muted">
+        Tick the key machines you have in each area. They show how far a space goes in that area,
+        and the directory lists spaces with more of them first. Nobody is expected to have them all.
+      </p>
+      {MAKING_AREAS.map((a) => {
+        const machines = KEY_MACHINES.filter((m) => (m.areas ?? []).includes(a.id));
+        const implied = new Set(machines.map((m) => m.capability));
+        const saidByMachine = new Set((f.key_machines ?? []).map(machineCap));
+        // Capabilities no key machine stands for, like hand tools or PCB making, and any
+        // capability ticked before the machine lists existed that no ticked machine says yet.
+        const caps = CAPABILITIES.filter((c) => a.domains.includes(c.domain ?? '')
+          && (!implied.has(c.id) || (f.capabilities?.includes(c.id) && !saidByMachine.has(c.id))));
         return (
-          <div key={d.id}>
-            <h4>{d.label}</h4>
+          <fieldset key={a.id} className="area-fields">
+            <legend>{a.label}</legend>
             <div className="checks">
-              {caps.map((c) => {
-                const on = !!f.capabilities?.includes(c.id);
+              {machines.map((m) => {
+                const on = !!f.key_machines?.includes(m.id);
                 return (
-                  <span key={c.id} className={`check-with-level ${on ? 'on' : ''}`}>
-                    <label className={`check ${on ? 'on' : ''}`}>
-                      <input type="checkbox" checked={on} onChange={(e) => toggle('capabilities', c.id, e.target.checked)} />
-                      {c.label}
-                    </label>
-                    {on && (
-                      <select className="level" aria-label={`How much ${c.label}`} value={f.capability_levels?.[c.id] ?? ''} onChange={(e) => setLevel(c.id, e.target.value)}>
-                        <option value="">How much?</option>
-                        {options('CapabilityLevel').map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}
-                      </select>
-                    )}
-                  </span>
+                  <label key={m.id} className={`check ${on ? 'on' : ''}`}>
+                    <input type="checkbox" checked={on} onChange={(e) => toggleMachine(m.id, e.target.checked)} />
+                    {m.label}
+                  </label>
                 );
               })}
             </div>
-          </div>
+            {caps.length > 0 && <>
+              <p className="muted small">Also:</p>
+              <div className="checks">{caps.map(capCheck)}</div>
+            </>}
+          </fieldset>
         );
       })}
+      {CAPABILITY_DOMAINS.filter((d) => !MAKING_AREAS.some((a) => a.domains.includes(d.id))).map((d) => (
+        <fieldset key={d.id} className="area-fields">
+          <legend>{d.label}</legend>
+          <div className="checks">{CAPABILITIES.filter((c) => c.domain === d.id).map(capCheck)}</div>
+        </fieldset>
+      ))}
+      <label className="field"><span>Other notable equipment <span className="muted">(optional)</span></span>
+        <input maxLength={500} value={f.other_equipment ?? ''} placeholder="e.g. English wheel, injection moulder, robot combat arena"
+          onChange={(e) => set({ other_equipment: e.target.value })} /></label>
+      <label className="field"><span>Size in square feet <span className="muted">(optional)</span></span>
+        <NumberInput value={f.square_feet} onChange={(v) => set({ square_feet: v })} /></label>
 
       <h3>Access and cost</h3>
       <label className="field"><span>How members get in</span>

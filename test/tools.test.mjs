@@ -153,19 +153,27 @@ test('MCP: a fabrication partner is a host too, and says if it has not agreed', 
   assert.match(r.machines[0].note, /has not joined/);
 });
 
+test('the staff assistant keeps /mcp, and ours has its own address', () => {
+  const site = JSON.parse(readFileSync(new URL('../firebase.json', import.meta.url), 'utf8')).hosting.find((h) => h.target === 'site');
+  const to = (source) => site.rewrites.find((r) => r.source === source)?.function?.functionId;
+  assert.equal(to('/mcp'), 'assistant');
+  assert.equal(to('/tools/mcp'), 'toolSearchMcp');
+});
+
 test('MCP over HTTP, as it is deployed', async () => {
   const express = require('express');
   const app = express();
   app.use(express.json({ verify: (req, _res, buf) => { req.rawBody = buf; } }));
-  app.all('/mcp', (req, res) => M.toolSearchMcp(req, res));
+  app.use((req, res) => M.toolSearchMcp(req, res));
   const srv = http(app); await new Promise((r) => srv.listen(0, r));
-  const base = `http://127.0.0.1:${srv.address().port}/mcp`;
+  const base = `http://127.0.0.1:${srv.address().port}/tools/mcp`;
   try {
     const client = new Client({ name: 'test', version: '1' });
     await client.connect(new StreamableHTTPClientTransport(new URL(base)));
     const r = await client.callTool({ name: 'find_hosts', arguments: { capability: 'waterjet' } });
     assert.ok(JSON.parse(r.content[0].text).hosts.length >= 3);
     await client.close();
+    assert.equal((await fetch(new URL('/.well-known/oauth-protected-resource/tools/mcp', base))).status, 404, 'no sign-in advertised');
     const page = await fetch(base, { headers: { Accept: 'text/html' }, redirect: 'manual' });
     assert.equal(page.status, 302);
     assert.equal((await fetch(base, { headers: { Accept: 'text/event-stream' } })).status, 405);

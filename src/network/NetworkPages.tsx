@@ -10,6 +10,8 @@ import SpaceData from './pages/SpaceData';
 import EventAdmin from './pages/EventAdmin';
 import MakerEdit from './pages/MakerEdit';
 import Home from './pages/Home';
+import SsoCallback from './pages/SsoCallback';
+import Assistant from './pages/Assistant';
 
 export default function NetworkPages({ page, spaceId }: { page: string; spaceId?: string }) {
   return (
@@ -23,6 +25,8 @@ export default function NetworkPages({ page, spaceId }: { page: string; spaceId?
       {page === 'event-admin' && <EventAdmin />}
       {page === 'maker-edit' && <MakerEdit />}
       {page === 'home' && <Home />}
+      {page === 'sso-callback' && <SsoCallback />}
+      {page === 'assistant' && <Assistant />}
     </SessionProvider>
   );
 }

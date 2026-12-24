@@ -8,7 +8,7 @@ import { REGIONS, SPACES, VOCAB, label, spaceById } from '../../data';
 import { listListingSubmissions, listingFromRecord, markListingMerged, upgradeListing, type ListingAnswers, type ListingSubmission } from '../spaceData';
 import {
   listMembershipsVisibleTo, listRoster, loadPeople, listSpaceIndex, setMembership, setSizeTier, syncSpaceIndex,
-  listStewardships, findPersonByEmail, grantStewardship, addPartnerOrg, addGroupMembers, listGroups, mergeOrganisation,
+  listStewardships, findPersonByEmail, grantStewardship, addPartnerOrg, addGroupMembers, listGroups, mergeOrganisation, acceptSpace,
 } from '../db';
 import { normalizeUrl, stateName, US_STATES, type Group, type Membership, type PartnerType, type Person, type SpaceIndex, type Stewardship, type SizeTier, type SpaceRole } from '../model';
 import { MakersReviewTab } from './MakerEdit';
@@ -278,6 +278,10 @@ function SpacesTab() {
                 <tr key={sp.id} className={n < 2 && !sp.proposed && sp.kind !== 'partner' ? 'warn-row' : ''}>
                   <td><strong>{sp.name}</strong>{sp.proposed && <span className="pill flag" style={{ marginLeft: 6 }}>proposed</span>}<br />
                       <span className="muted">{sp.city}{sp.website ? ` · ${sp.website.replace(/^https?:\/\//, '')}` : ''}</span>
+                      {sp.proposed && sp.kind !== 'partner' && s.stewardship?.network_admin && (
+                        <AcceptControl space={sp} asker={rows?.find((r) => r.space_id === sp.id && r.person_id === sp.proposed_by)}
+                                       onAccepted={async (msg) => { setMsg(msg); await reload(); }} />
+                      )}
                       {sp.proposed && s.stewardship?.network_admin && (
                         <MergeControl from={sp} options={list.filter((x) => !x.proposed && (x.kind ?? 'makerspace') === (sp.kind ?? 'makerspace'))}
                                       onMerged={async (msg) => { setMsg(msg); await reload(); }} />
@@ -352,6 +356,30 @@ function PartnerForm({ onAdded }: { onAdded: () => Promise<void> }) {
   );
 }
 
+/** A makerspace someone added while joining, usually from outside the directory's regions. */
+function AcceptControl({ space, asker, onAccepted }: {
+  space: SpaceIndex & { id: string }; asker?: Row; onAccepted: (msg: string) => Promise<void>;
+}) {
+  const s = useSession();
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+  if (!asker?.person) return null;
+  const who = `${asker.person.name} (${asker.person.email})`;
+  return (
+    <div className="merge">
+      <span className="muted">Added by {who}</span>
+      <button className="btn small" disabled={busy} onClick={async () => {
+        if (!window.confirm(`Accept "${space.name}"? ${who} becomes its admin and can answer its annual data. Check first that this person works there.`)) return;
+        setBusy(true); setErr(null);
+        try { await acceptSpace(s.user!.uid, space, asker, asker.person!); await onAccepted(`Accepted ${space.name}. ${asker.person!.name} gets an email saying so.`); }
+        catch (e) { setErr(e instanceof Error ? e.message : String(e)); }
+        setBusy(false);
+      }}>{busy ? 'Accepting…' : 'Accept'}</button>
+      {err && <span className="error">{err}</span>}
+    </div>
+  );
+}
+
 /** A proposed organisation that turns out to be one already listed. */
 function MergeControl({ from, options, onMerged }: {
   from: SpaceIndex & { id: string }; options: (SpaceIndex & { id: string })[]; onMerged: (msg: string) => Promise<void>;
@@ -395,7 +423,7 @@ function ListingsTab() {
   return (
     <div style={{ marginTop: 14 }}>
       <p className="muted">
-        A space's staff answer their listing under Your space; it reaches the public directory once it is
+        A space's staff send their listing from "Update this listing" on its page or their space card in My network; it reaches the public directory once it is
         merged into <code>data/spaces/&lt;id&gt;.json</code> with the space as the source. Ask Claude to merge a
         submission, or make the change as a pull request, then mark it merged here.
       </p>
@@ -405,12 +433,12 @@ function ListingsTab() {
 }
 
 const LISTING_LABELS: Record<keyof ListingAnswers, string> = {
-  summary: 'Summary', capabilities: 'What people can make', capability_levels: 'How much of each', access_model: 'Access', public_access: 'Open to non-members',
+  summary: 'Summary', capabilities: 'What people can make', key_machines: 'Key machines', other_equipment: 'Other notable equipment', square_feet: 'Square feet', access_model: 'Access', public_access: 'Open to non-members',
   membership_models: 'How people get access', eligibility: 'Who can use it', monthly_cost_min: 'Monthly cost from', monthly_cost_max: 'Monthly cost up to',
   day_pass_usd: 'Day pass', minor_policy: 'Young people', hours_note: 'Hours', email: 'Email', phone: 'Phone', notes: 'Note to the steward',
 };
 const VOCAB_FOR: Partial<Record<keyof ListingAnswers, keyof typeof VOCAB>> = {
-  capabilities: 'Capability', access_model: 'AccessModel', membership_models: 'MembershipModel', eligibility: 'Eligibility', minor_policy: 'MinorPolicy',
+  capabilities: 'Capability', key_machines: 'KeyMachine', access_model: 'AccessModel', membership_models: 'MembershipModel', eligibility: 'Eligibility', minor_policy: 'MinorPolicy',
 };
 
 function ListingDiff({ sub, onMerged }: { sub: ListingSubmission & { id: string }; onMerged: () => Promise<unknown> }) {
@@ -418,10 +446,6 @@ function ListingDiff({ sub, onMerged }: { sub: ListingSubmission & { id: string 
   const theirs = upgradeListing(sub.listing);
   const say = (k: keyof ListingAnswers, v: unknown): string => {
     if (v === null || v === undefined || v === '' || (Array.isArray(v) && !v.length)) return '—';
-    if (k === 'capability_levels') {
-      const e = Object.entries(v as Record<string, string>);
-      return e.length ? e.map(([c, l]) => `${label('Capability', c)}: ${label('CapabilityLevel', l)}`).join('; ') : '—';
-    }
     const voc = VOCAB_FOR[k];
     if (Array.isArray(v)) return v.map((x) => (voc ? label(voc, x) : x)).join(', ');
     if (typeof v === 'boolean') return v ? 'Yes' : 'No';
@@ -441,11 +465,11 @@ function ListingDiff({ sub, onMerged }: { sub: ListingSubmission & { id: string 
       </div>
       {changes.length === 0 ? <p className="muted">Nothing differs from the record on file.</p> : (
         <div className="scroll-x">
-          <table className="data">
-            <thead><tr><th>Field</th><th>On file</th><th>They say</th></tr></thead>
+          <table className="data listing-diff">
+            <thead><tr><th>Field</th><th>Change</th></tr></thead>
             <tbody>
               {changes.map((k) => (
-                <tr key={k}><td>{LISTING_LABELS[k]}</td><td className="muted">{say(k, onFile[k])}</td><td><strong>{say(k, theirs[k])}</strong></td></tr>
+                <tr key={k}><td>{LISTING_LABELS[k]}</td><td><FieldChange k={k} was={onFile[k]} now={theirs[k]} say={say} /></td></tr>
               ))}
             </tbody>
           </table>
@@ -456,6 +480,47 @@ function ListingDiff({ sub, onMerged }: { sub: ListingSubmission & { id: string 
           <button className="btn ghost small" onClick={async () => { await markListingMerged(sub.id); await onMerged(); }}>Mark merged</button>
         </div>
       )}
+    </div>
+  );
+}
+
+/** One changed field, shown as the difference rather than both versions in
+ *  full: lists become what was added and what was dropped, with the unchanged
+ *  remainder folded away; a blank answer is shown as blank, not as a request
+ *  to delete everything on file. */
+function FieldChange({ k, was, now, say }: {
+  k: keyof ListingAnswers; was: unknown; now: unknown; say: (k: keyof ListingAnswers, v: unknown) => string;
+}) {
+  const blank = (v: unknown) => v === null || v === undefined || v === '' || (Array.isArray(v) && !v.length);
+  const kept = (items: unknown[]) => items.length > 0 && (
+    <details className="diff-kept"><summary>{items.length} unchanged</summary>{say(k, items)}</details>
+  );
+  if (blank(now)) {
+    const n = Array.isArray(was) ? was.length : 0;
+    return (
+      <div>
+        <span className="muted">Left blank. On file: </span>
+        {n > 3 ? kept(was as unknown[]) : <span className="muted">{say(k, was)}</span>}
+      </div>
+    );
+  }
+  if (Array.isArray(was) || Array.isArray(now)) {
+    const a = (Array.isArray(was) ? was : []) as unknown[];
+    const b = (Array.isArray(now) ? now : []) as unknown[];
+    const added = b.filter((x) => !a.includes(x));
+    const dropped = a.filter((x) => !b.includes(x));
+    return (
+      <div className="diff-list">
+        {added.length > 0 && <div><span className="diff-tag add">Adds</span>{added.map((x) => <span key={String(x)} className="chip add">{say(k, [x])}</span>)}</div>}
+        {dropped.length > 0 && <div><span className="diff-tag drop">Drops</span>{dropped.map((x) => <span key={String(x)} className="chip drop">{say(k, [x])}</span>)}</div>}
+        {kept(a.filter((x) => b.includes(x)))}
+      </div>
+    );
+  }
+  return (
+    <div>
+      {!blank(was) && <><s className="muted">{say(k, was)}</s> → </>}
+      <strong>{say(k, now)}</strong>
     </div>
   );
 }

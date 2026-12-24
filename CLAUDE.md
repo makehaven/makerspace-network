@@ -23,8 +23,8 @@ standards. INTEROP is not background reading — it contains the decisions.
 - **An unpublished tool limit is "unknown".** Never fill in a bed size, thickness
   or safe material from general knowledge of a machine: people cut real material
   on the strength of `data/tools/`. See `docs/TOOLS.md`.
-- **The public MCP server never opens Firestore** and never writes. Tools for
-  people who run spaces go on a separate, signed-in server.
+- **The public tool search (`/tools/mcp`) never opens Firestore** and never
+  writes. Tools for people who run spaces go on the staff assistant (`/mcp`).
 - **Vocabularies are versioned.** Adding a value to `data/schema/enums.json` is
   a minor bump; removing or renaming one is a major bump and breaks consumers.
 - **Don't invent a seventh standard.** Where Open Know-Where, SpaceAPI, or the

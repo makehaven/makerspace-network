@@ -10,9 +10,3 @@ const paths: Record<string, React.ReactNode> = {
 export default function MakingIcon({ domain }: { domain: string }) {
   return <svg viewBox="0 0 44 44" width="36" height="36" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[domain] ?? paths.craft}</svg>;
 }
-
-export const MAKING_CATEGORIES = [
-  { id: 'woodworking', label: 'Wood' }, { id: 'metalworking', label: 'Metal' },
-  { id: 'textiles', label: 'Textiles' }, { id: 'electronics', label: 'Electronics' },
-  { id: 'digital_fabrication', label: 'Digital fabrication' }, { id: 'craft', label: 'Art & craft' },
-];

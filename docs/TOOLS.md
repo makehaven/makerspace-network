@@ -4,18 +4,23 @@ Makers, and the AI assistants they design with, can ask the network which
 machines can make a part. This page covers the public tool search, the file a
 host publishes, and how to fill in a host's tools.
 
-## Two audiences, two servers, one set of data
+## Two audiences, two servers
 
-| | Tool search (built) | Space tools (not built) |
+| | Tool search (this page) | Staff assistant ([ASSISTANTS.md](ASSISTANTS.md)) |
 |---|---|---|
 | For | Makers and their AI assistants | People who run a space |
-| Address | `https://makerspace.network/mcp` | To be decided |
-| Sign-in | None | Network account, with the space roles in GOVERNANCE |
-| Can change data | No | Yes: a space's own tools, as submissions a steward merges |
+| Address | `https://makerspace.network/tools/mcp` | `https://makerspace.network/mcp` |
+| Sign-in | None | Network account |
+| Does | Finds tools, checks whether a part can be made | Annual data and the 12 basics |
+| Can change data | No | Yes, for that person's own spaces |
 
 They stay separate so that the open one has no way to change anything, however
-it is asked, and so that a maker's assistant sees six tools rather than thirty.
-Both use the same tool profile format.
+it is asked, and so that a maker's assistant sees only the tools it needs.
+Entering a space's machines and their limits belongs on the staff one, in the same
+tool profile format. That part is not built: the staff one cannot edit tools yet.
+
+`key_machines` on a space record says which of a short list of machines a space has,
+for comparing spaces. A tool profile says what each machine can take.
 
 ## Where the facts live
 
@@ -104,10 +109,10 @@ Treat it as evidence, not votes: an assistant may check the same part ten times.
 npm run validate      # data/tools and data/fabricators included
 npm run test:tools    # matching rules, and the server through a real MCP client
 npm run deploy:mcp    # the function
-npm run deploy:site   # the page, the JSON files and the /mcp address
+npm run deploy:site   # the page, the JSON files and the /tools/mcp address
 ```
 
-Deploy the function first: the site's `/mcp` address points at it. After a change
+Deploy the function first: the site's `/tools/mcp` address points at it. After a change
 in `data/`, deploy both.
 
 Plain files, for anything that does not speak MCP: `/data/v1/hosts.json`,

@@ -14,8 +14,10 @@ const now = () => new Date().toISOString();
 export interface ListingAnswers {
   summary?: string;
   capabilities?: string[];
-  /** Capability id → CapabilityLevel id, for those the space rated. */
-  capability_levels?: Record<string, string>;
+  /** KeyMachine ids. Each implies its capability, which the form ticks too. */
+  key_machines?: string[];
+  other_equipment?: string;
+  square_feet?: number | null;
   access_model?: string;
   public_access?: boolean | null;
   membership_models?: string[];
@@ -49,7 +51,9 @@ export function upgradeListing(l: ListingAnswers): ListingAnswers {
   };
   const models = [...new Set(old.map((m) => (m in map ? map[m] : m)).filter((m): m is string => !!m))];
   const eligibility = l.eligibility || (old.includes('free_gated') ? 'affiliated_only' : old.includes('free_open') ? 'anyone' : '');
-  return { ...l, membership_models: models, eligibility, capability_levels: l.capability_levels ?? {} };
+  // Enums 0.9.0 replaced how-much levels with key machines; an old answer's levels are dropped.
+  const { capability_levels: _levels, ...rest } = l as ListingAnswers & { capability_levels?: unknown };
+  return { ...rest, membership_models: models, eligibility, key_machines: l.key_machines ?? [], other_equipment: l.other_equipment ?? '', square_feet: l.square_feet ?? null };
 }
 
 /** Start from what the directory already says, so people correct rather than retype. */
@@ -58,7 +62,9 @@ export function listingFromRecord(s?: Space): ListingAnswers {
   return {
     summary: s?.summary ?? '',
     capabilities: s?.capabilities ?? [],
-    capability_levels: s?.capability_levels ?? {},
+    key_machines: s?.key_machines ?? [],
+    other_equipment: s?.other_equipment ?? '',
+    square_feet: o.square_feet ?? null,
     access_model: o.access_model ?? '',
     public_access: o.public_access ?? null,
     membership_models: o.membership_models ?? [],
@@ -97,88 +103,13 @@ export async function markListingMerged(spaceId: string) {
 
 // ---------- annual network data ----------
 
-export type MetricKind = 'number' | 'percent' | 'money' | 'yesno' | 'text' | 'choice';
-/** `core` marks the questions asked first, under "Start here" (the count may change): the figures that say most about a space
- *  and that nearly every space can answer without digging. */
-export interface MetricField { key: string; label: string; kind: MetricKind; hint?: string; choices?: string[]; core?: boolean;
-  /** May be below zero: a deficit. Every other figure is a count, an amount or a share. */
-  signed?: boolean }
-export interface MetricSection { title: string; fields: MetricField[] }
+// The questions live beside the assistant server, which asks the same ones.
+export {
+  METRIC_SECTIONS, REFERRAL_CAPABILITIES, reportingYear,
+  type MetricField, type MetricKind, type MetricSection, type MetricValue,
+} from '../../functions/src/annualLogic';
+import type { MetricValue } from '../../functions/src/annualLogic';
 
-export const METRIC_SECTIONS: MetricSection[] = [
-  { title: 'Structure and access', fields: [
-    { key: 'structure', label: 'Legal structure', kind: 'choice',
-      choices: ['501(c)(3) nonprofit', 'For-profit', 'Institution-based', 'Grassroots / unincorporated'], core: true },
-    { key: 'weeklyHours', label: 'Average weekly open hours', kind: 'number', core: true },
-    { key: 'access247', label: '24/7 access for trusted members?', kind: 'yesno' },
-    { key: 'acBuilding', label: 'Electronic access control — building', kind: 'yesno', hint: 'card / fob / PIN entry system' },
-    { key: 'acTools', label: 'Electronic access control — tools', kind: 'yesno', hint: 'per-tool interlocks or badge readers' },
-    { key: 'affilFabLab', label: 'Fab Lab Network member', kind: 'yesno', hint: 'listed on fablabs.io' },
-    { key: 'affilNOM', label: 'Nation of Makers member', kind: 'yesno' },
-    { key: 'affilOther', label: 'Other network affiliations', kind: 'text' },
-  ] },
-  { title: 'Staffing and people', fields: [
-    // Count each person once, in the first of these that fits.
-    { key: 'staffFT', label: 'Employees — full-time', kind: 'number', core: true,
-      hint: 'On payroll, 30 or more hours a week.' },
-    { key: 'staffPT', label: 'Employees — part-time', kind: 'number', core: true,
-      hint: 'On payroll, under 30 hours a week.' },
-    { key: 'instructors', label: 'Instructors', kind: 'number', core: true,
-      hint: "People paid to teach at least one class this year, however they were paid. Don't count employees already counted above." },
-    { key: 'contractors', label: 'Other contractors', kind: 'number',
-      hint: 'Paid regularly for other work during the year: shop techs, cleaning, bookkeeping. Not instructors.' },
-    { key: 'contractorExpense', label: 'Contractor expense', kind: 'money',
-      hint: 'Everything paid to contractors, instructors included.' },
-    { key: 'volunteers', label: 'Titled regular volunteers', kind: 'number', core: true },
-    { key: 'volunteerHours', label: 'Estimated volunteer hours (annual)', kind: 'number' },
-  ] },
-  { title: 'Finances', fields: [
-    { key: 'expenses', label: 'Total operating expenses', kind: 'money', core: true },
-    { key: 'surplus', label: 'Year surplus / deficit', kind: 'money', signed: true, hint: 'A deficit is a negative number, e.g. -4200.' },
-    { key: 'revEarned', label: 'Earned income as a share of revenue (memberships, classes, services, rent)', kind: 'percent', core: true },
-    { key: 'revContributed', label: 'Contributed income (grants, donations, sponsorships)', kind: 'percent' },
-    { key: 'revInstitutional', label: 'Institutional support (university / library / town)', kind: 'percent' },
-  ] },
-  { title: 'Facility (square feet)', fields: [
-    { key: 'sqftTotal', label: 'Total facility, square feet', kind: 'number', core: true },
-    { key: 'sqftShops', label: 'Shops / work areas', kind: 'number' },
-    { key: 'sqftStorage', label: 'Storage', kind: 'number' },
-    { key: 'sqftClass', label: 'Classrooms / event space', kind: 'number' },
-    { key: 'sqftOther', label: 'Other', kind: 'number' },
-  ] },
-  { title: 'Membership and engagement', fields: [
-    { key: 'membersEnd', label: 'Active paying members (year end)', kind: 'number', core: true },
-    { key: 'membersNew', label: 'New members joined (during year)', kind: 'number', core: true },
-    { key: 'membersLost', label: 'Members lost / churned (during year)', kind: 'number' },
-    { key: 'eventRegs', label: 'Total event registrations (all types)', kind: 'number' },
-    { key: 'publicEvents', label: 'Free / low-cost public events held', kind: 'number',
-      hint: 'Open houses, tours, demo nights, repair cafés. Count events, not attendees.' },
-    { key: 'coachingSessions', label: 'Individual coaching / skill sessions', kind: 'number' },
-  ] },
-  { title: 'Impact and reach', fields: [
-    { key: 'authIssued', label: 'Tool authorizations issued', kind: 'number', hint: 'Count each authorization, not each person.' },
-    { key: 'guestWaivers', label: 'Guest / visitor waivers signed', kind: 'number' },
-    { key: 'reducedMembers', label: 'Members on need-based reduced dues', kind: 'number' },
-    { key: 'reducedDollars', label: 'Need-based discounts given', kind: 'money', hint: 'Standard price minus what was paid, summed for the year.' },
-    { key: 'incidents', label: 'Incident reports recorded', kind: 'number', hint: 'Injuries plus near misses. Zero is only valid if you keep a log.' },
-    { key: 'pctBIPOC', label: 'Members identifying as BIPOC — optional', kind: 'percent', hint: 'Only from collected data. Leave blank rather than estimate.' },
-    { key: 'pctWomenNB', label: 'Women / non-binary members — optional', kind: 'percent', hint: 'Only from collected data.' },
-    { key: 'pctActive90', label: 'Members active in past 90 days — optional', kind: 'percent', hint: 'Needs an access-control or sign-in system.' },
-  ] },
-];
-
-/** The Standards tool's capability referral map — coarser than the directory's vocabulary. */
-export const REFERRAL_CAPABILITIES: [string, string, string][] = [
-  ['wood', 'Woodshop', 'saws, sanders, drill press'],
-  ['metal', 'Metalshop', 'welding, milling, lathe, sheet metal'],
-  ['digifab', 'Digital fabrication', '3D printers, laser cutters, CNC routers'],
-  ['electronics', 'Electronics / robotics', 'soldering, oscilloscopes, PCB mill'],
-  ['textiles', 'Textiles / soft goods', 'sewing, embroidery, vinyl'],
-  ['lab', 'Clean lab / bio / science', 'vent hoods, microscopes, wet lab'],
-  ['computer', 'Computer lab / design', 'CAD stations, VR/AR'],
-];
-
-export type MetricValue = string | number | boolean;
 export interface SpaceMetrics {
   space_id: string;
   year: number;
@@ -191,9 +122,6 @@ export interface SpaceMetrics {
   updated_by: string;
   updated_at: string;
 }
-
-/** Reporting covers the last full calendar year (due January 31), so 2025 is reported during 2026. */
-export const reportingYear = (d = new Date()) => d.getFullYear() - 1;
 
 export const metricsId = (spaceId: string, year: number) => `${spaceId}~${year}`;
 

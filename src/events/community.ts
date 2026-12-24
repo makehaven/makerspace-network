@@ -1,5 +1,5 @@
 // Events at Connecticut makerspaces and craft studios, from the Community
-// Calendar (~/development/Community-Calendar, calendar `ct-makerspaces`). It
+// Calendar (~/development/makehaven/Community-Calendar, calendar `ct-makerspaces`). It
 // pulls each organisation's own calendar nightly, only from places that agreed
 // to be listed, and every link goes to the organisation's own page to sign up.
 

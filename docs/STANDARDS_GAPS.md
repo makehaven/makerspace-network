@@ -2,7 +2,7 @@
 
 **Draft, 2026-08-14. Nothing in `app/index.html` has been changed.**
 
-Method: every row of the MakeHaven Process Registry (`~/development/Process-Registry`,
+Method: every row of the MakeHaven Process Registry (`~/development/makehaven/Process-Registry`,
 186 operational processes across 13 groups, roughly half of them answered by
 staff rather than inferred) was mapped to the standards it implements. The full
 mapping is at `Process-Registry/docs/STANDARDS_CROSSWALK.md`.

@@ -8,6 +8,7 @@ import { getStorage } from 'firebase-admin/storage';
 import { logger } from 'firebase-functions/v2';
 import { onDocumentCreated, onDocumentDeleted, onDocumentWritten } from 'firebase-functions/v2/firestore';
 import { POSTMARK_FROM_EMAIL, POSTMARK_SERVER_TOKEN, SITE } from './postmark';
+import { applySpaceLinks } from './spaceSignIn';
 
 const REGION = 'us-central1';
 const db = () => getFirestore();
@@ -64,6 +65,9 @@ export const makerCreated = onDocumentCreated(
   { document: 'makers/{uid}', secrets: [POSTMARK_SERVER_TOKEN, POSTMARK_FROM_EMAIL], region: REGION },
   async (e) => {
     const uid = e.params.uid;
+    // Someone their own makerspace vouches for (docs/SPACE-SIGN-IN.md) gets the
+    // "Member of …" mark and skips review, for the same reason a ticket holder does.
+    const vouched = await applySpaceLinks(uid);
     const user = await getAuth().getUser(uid).catch(() => null);
     const email = user?.emailVerified ? user.email?.toLowerCase() : undefined;
     const regs = email
@@ -73,6 +77,7 @@ export const makerCreated = onDocumentCreated(
       await applyAttendance(uid, regs.docs.map((d) => ({ id: d.get('event_id') as string, attended: d.get('attended') === true })));
       return;
     }
+    if (vouched) return;
     // A hidden profile (often just a home makerspace, from My network) is not
     // shown to anyone, so there is nothing to review until its owner shows it.
     if (e.data?.get('visibility') === 'hidden') return;

@@ -34,12 +34,21 @@
     "amateur_radio",
     "leatherwork",
     "metalworking_machine",
-    "cnc_router",
-    "woodworking_machine",
     "welding_mig_tig",
+    "cnc_router",
     "blacksmithing",
+    "screen_printing",
+    "woodworking_machine"
+  ],
+  "key_machines": [
+    "manual_mill",
+    "forge",
+    "soldering_stations",
+    "fdm_printers",
+    "laser_cutter",
     "screen_printing"
   ],
+  "other_equipment": "Two Epilog lasers (45W and 60W, 36×24 bed), several CNC routers and milling machines (sizes not given), pad printer, gritblaster, desoldering station",
   "sources": [
     {
       "system": "ct_google_site",
@@ -68,6 +77,12 @@
     {
       "system": "space_website",
       "url": "https://nesit.org/index.php/hardware-at-the-nesit-makerspace-and-how-to-use-it/",
+      "retrieved": "2026-11-18",
+      "note": "Own hardware page: metal shop with \"welders, grinders, saws, gritblasting, drilling, milling, forging\"; Weller soldering stations; six 3D printers; Epilog Mini Helix and Legend 36 EXT lasers; \"several CNC routers and milling machines\"; silk screening and pad printing."
+    },
+    {
+      "system": "space_website",
+      "url": "https://nesit.org/index.php/hardware-at-the-nesit-makerspace-and-how-to-use-it/",
       "retrieved": "2026-12-24",
       "note": "Equipment page read for the tool profile (data/tools/nesit.json). Adds capabilities: blacksmithing, cnc_router, screen_printing, welding_mig_tig, woodworking_machine."
     }
@@ -83,9 +98,10 @@
       "membership_models",
       "monthly_cost_usd",
       "minor_policy",
-      "capabilities are inferred from prose on the superseded Google Site and are not confirmed",
       "membership prices and member access hours are not published on their site",
-      "NESIT announced an equipment refresh for 2026 — recheck the capability list after it lands"
+      "NESIT announced an equipment refresh for 2026 — recheck the capability list after it lands",
+      "the wood shop names no machines, the welders are not said to be MIG, TIG or stick, and the CNC routers' sizes are not given",
+      "pcb_fabrication, amateur_radio and leatherwork rest on blog category names only"
     ]
   },
   "endpoints": {

@@ -73,7 +73,7 @@ reading as MakeHaven's.
   their details are shared with Redwood Endeavors for this event, and that it may
   follow up about the event.
 - **Sponsors are tracked here only as far as the event needs.** Outreach belongs in
-  the MakeHaven sponsorship pipeline (`~/development/Sponsorship-Tool`), and CiviCRM
+  the MakeHaven sponsorship pipeline (`~/development/makehaven/Sponsorship-Tool`), and CiviCRM
   stays the record of confirmed sponsors. There is no sync between them.
 - **The rate limit is a speed bump.** It keys on a header that someone calling the
   Function's own URL could forge. Someone determined could hold seats with fake

@@ -1,5 +1,5 @@
 // The public MCP server: makers, and the AI assistants they use, finding out
-// what can be made where. https://makerspace.network/mcp
+// what can be made where. https://makerspace.network/tools/mcp
 //
 // Read-only and with no sign-in, on purpose. Spaces entering or correcting
 // their tools is a different job with a different audience, and belongs on a
@@ -272,6 +272,9 @@ export const toolSearchMcp = onRequest({ region: 'us-central1', invoker: 'public
   res.set('Access-Control-Allow-Headers', 'Content-Type, Accept, Mcp-Protocol-Version, Mcp-Session-Id');
   res.set('Access-Control-Allow-Methods', 'POST, OPTIONS');
   res.set('Cache-Control', 'no-store');
+  // The staff assistant answers for the rest of /.well-known/oauth-*. This server
+  // has no sign-in, and must say so or assistants would send makers to one.
+  if (req.path.startsWith('/.well-known/')) { res.status(404).json({ error: 'not_found' }); return; }
   if (req.method === 'OPTIONS') { res.status(204).end(); return; }
   if (req.method !== 'POST') {
     // A person who opens the address in a browser wants the explanation.
