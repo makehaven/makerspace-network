@@ -28,7 +28,10 @@ for comparing spaces. A tool profile says what each machine can take.
    (cached for ten minutes) and outranks everything else.
 2. **`data/tools/<host>.json`**, our copy, for hosts that publish nothing yet. It
    also fills in fields a host's file leaves out, including banned materials.
-3. **`capabilities[]`** on the space record, when there is no tool list at all.
+3. **`data/machines.json`**, the maker's specifications for that model, when the tool
+   names one in `machine`. Used only for facts the host has not published, and every
+   answer that uses one says so. Never outranks the host.
+4. **`capabilities[]`** on the space record, when there is no tool list at all.
 
 `equipment[]` on the space record predates this. Put new detail in a tool profile.
 
@@ -38,9 +41,10 @@ not relay it.
 
 ## The rule: a missing fact is "unknown"
 
-Never "no", and never "yes". `check_part` answers `fits`, `does_not_fit` or
-`unknown`, and lists what to ask the host. `fits` needs every fact it was asked
-about to be published. A status more than a week old is also unknown.
+Never "no", and never "yes". `check_part` answers `fits`,
+`fits_maker_spec`, `does_not_fit` or `unknown`, and lists what to ask the host. `fits`
+needs the host to have published every fact asked about; `fits_maker_spec` rests on the
+manufacturer for at least one. A status more than a week old is also unknown.
 
 ## Publish a tool profile
 
@@ -79,6 +83,8 @@ process names are in [`enums.json`](../data/schema/enums.json).
   not know.
 - Give the largest part the tool really takes, and the accuracy a trained member can
   expect. Not the figures from the brochure.
+- `materials` is what the tool can work, not what your store sells. Put stock in
+  `cost_note`.
 - `materials_prohibited` matters most. List anything that is a hazard.
 - `needs` is equipment you are looking for. It shows in `get_host`.
 - List every tool. Once we read your file, a tool that is not in it is gone.

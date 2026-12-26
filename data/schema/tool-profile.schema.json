@@ -47,6 +47,7 @@
         "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "Stable within the host. Never reused." },
         "name": { "type": "string" },
         "capability": { "type": "string", "$comment": "enum: Capability" },
+        "machine": { "type": "string", "description": "Id in the network's data/machines.json, when the model is known. Fills in the maker's limits for facts this tool leaves out." },
         "brand": { "type": "string" },
         "model": { "type": "string" },
         "count": { "type": "integer", "minimum": 1 },

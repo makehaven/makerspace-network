@@ -33,6 +33,7 @@
       "id": "elegoo-neptune-4",
       "name": "Elegoo Neptune 4",
       "capability": "three_d_printing_fdm",
+      "machine": "elegoo-neptune-4",
       "brand": "Elegoo",
       "model": "Neptune 4",
       "requires": {
@@ -45,6 +46,7 @@
       "id": "prusa-mk4",
       "name": "Prusa MK4",
       "capability": "three_d_printing_fdm",
+      "machine": "prusa-mk4",
       "brand": "Prusa",
       "model": "MK4",
       "requires": {

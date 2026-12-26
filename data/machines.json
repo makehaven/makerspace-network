@@ -1,0 +1,292 @@
+{
+  "$comment": "What each machine model can take, from the maker's published specifications. A tool points here with machine. The space's own facts always win; these fill in what the space has not published, and every answer that uses one says so. Read the source before adding a model: never from memory. See docs/TOOLS.md.",
+  "machines": [
+    {
+      "id": "tormach-pcnc-440",
+      "brand": "Tormach",
+      "model": "PCNC 440",
+      "capability": "cnc_mill",
+      "work_area": {
+        "x": 10,
+        "y": 6.25,
+        "z": 10,
+        "unit": "in"
+      },
+      "notes": "Axis travels, not the largest stock that can be clamped.",
+      "source": "https://knowledgebase.tormach.com/pcnc-440/machine-specifications",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "tormach-1100mx",
+      "brand": "Tormach",
+      "model": "1100MX",
+      "capability": "cnc_mill",
+      "work_area": {
+        "x": 18,
+        "y": 11,
+        "z": 16.25,
+        "unit": "in"
+      },
+      "notes": "Axis travels, not the largest stock that can be clamped.",
+      "source": "https://tormach.com/support/mill/1100mx-technical-specifications",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "haas-tm-1p",
+      "brand": "Haas",
+      "model": "TM-1P",
+      "capability": "cnc_mill",
+      "work_area": {
+        "x": 30,
+        "y": 12,
+        "z": 16,
+        "unit": "in"
+      },
+      "notes": "Haas gives Y travel as 12 in on older machines and 16 in on current ones. The smaller is used until the machine's age is known.",
+      "source": "https://www.haascnc.com/content/dam/haascnc/machines/vertical-mills/toolroom/assets/Vertical_ToolroomSeries.pdf",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "omax-protomax",
+      "brand": "OMAX",
+      "model": "ProtoMAX",
+      "capability": "waterjet",
+      "work_area": {
+        "x": 12,
+        "y": 12,
+        "unit": "in"
+      },
+      "materials": [
+        "metal",
+        "stone",
+        "glass",
+        "plastic"
+      ],
+      "max_thickness": [
+        {
+          "material": "metal",
+          "value": 1,
+          "unit": "in",
+          "note": "up to this, over a variety of materials"
+        },
+        {
+          "material": "stone",
+          "value": 1,
+          "unit": "in",
+          "note": "up to this, over a variety of materials"
+        },
+        {
+          "material": "glass",
+          "value": 1,
+          "unit": "in",
+          "note": "up to this, over a variety of materials"
+        },
+        {
+          "material": "plastic",
+          "value": 1,
+          "unit": "in",
+          "note": "up to this, over a variety of materials"
+        }
+      ],
+      "notes": "Positional accuracy of the machine is 0.005 in; parts are usually looser.",
+      "source": "https://www.omax.com/us/protomax-waterjet",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "prusa-xl",
+      "brand": "Prusa",
+      "model": "XL",
+      "capability": "three_d_printing_fdm",
+      "work_area": {
+        "x": 360,
+        "y": 360,
+        "z": 360,
+        "unit": "mm"
+      },
+      "source": "https://www.prusa3d.com/p/prusa-xl-business/",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "prusa-i3-mk3",
+      "brand": "Prusa",
+      "model": "i3 MK3, MK3S, MK3S+",
+      "capability": "three_d_printing_fdm",
+      "work_area": {
+        "x": 250,
+        "y": 210,
+        "z": 210,
+        "unit": "mm"
+      },
+      "materials": [
+        "pla",
+        "petg",
+        "abs",
+        "nylon"
+      ],
+      "notes": "From a university lab's page, not Prusa's own.",
+      "source": "https://www.csustan.edu/prusa-i3-mk3s",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "prusa-mk4",
+      "brand": "Prusa",
+      "model": "MK4",
+      "capability": "three_d_printing_fdm",
+      "work_area": {
+        "x": 250,
+        "y": 210,
+        "z": 220,
+        "unit": "mm"
+      },
+      "source": "https://help.prusa3d.com/article/faq-frequently-asked-questions_1932?product=xl",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "elegoo-neptune-4",
+      "brand": "Elegoo",
+      "model": "Neptune 4",
+      "capability": "three_d_printing_fdm",
+      "work_area": {
+        "x": 225,
+        "y": 225,
+        "z": 265,
+        "unit": "mm"
+      },
+      "materials": [
+        "pla",
+        "petg",
+        "abs",
+        "nylon"
+      ],
+      "source": "https://www.elegoo.com/collections/mars-series/products/elegoo-neptune-4-fdm-3d-printer",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "bambu-x1-carbon",
+      "brand": "Bambu Lab",
+      "model": "X1 Carbon",
+      "capability": "three_d_printing_fdm",
+      "work_area": {
+        "x": 256,
+        "y": 256,
+        "z": 256,
+        "unit": "mm"
+      },
+      "materials": [
+        "pla",
+        "petg",
+        "abs",
+        "nylon",
+        "polycarbonate"
+      ],
+      "notes": "Bambu Lab data sheet, from a reseller's copy.",
+      "source": "https://st.robu.in/wp-content/uploads/2024/04/Datasheet.pdf",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "stratasys-f170",
+      "brand": "Stratasys",
+      "model": "F170",
+      "capability": "three_d_printing_fdm",
+      "work_area": {
+        "x": 254,
+        "y": 254,
+        "z": 254,
+        "unit": "mm"
+      },
+      "materials": [
+        "pla",
+        "abs"
+      ],
+      "source": "https://stratasys.com/en/3d-printers/printer-catalog/fdm-printers/f123-series-printers/",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "formlabs-form-2",
+      "brand": "Formlabs",
+      "model": "Form 2",
+      "capability": "three_d_printing_resin",
+      "work_area": {
+        "x": 145,
+        "y": 145,
+        "z": 175,
+        "unit": "mm"
+      },
+      "materials": [
+        "photopolymer"
+      ],
+      "source": "https://formlabs.com/global/products/printers/",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "roland-gs-24",
+      "brand": "Roland",
+      "model": "CAMM-1 GS-24",
+      "capability": "vinyl_cutting",
+      "work_area": {
+        "x": 25000,
+        "y": 584,
+        "unit": "mm"
+      },
+      "materials": [
+        "pvc"
+      ],
+      "max_thickness": [
+        {
+          "material": "pvc",
+          "value": 0.3,
+          "unit": "mm",
+          "note": "including the backing paper"
+        }
+      ],
+      "source": "https://downloadcenter.rolanddg.com/contents/manuals/GS-24_Win_Manual_EN/GS-24_USE_EN_13.html",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "xtool-p2",
+      "brand": "xTool",
+      "model": "P2",
+      "capability": "laser_cutting",
+      "work_area": {
+        "x": 600,
+        "y": 305,
+        "unit": "mm"
+      },
+      "materials": [
+        "wood",
+        "acrylic"
+      ],
+      "max_thickness": [
+        {
+          "material": "acrylic",
+          "value": 20,
+          "unit": "mm",
+          "note": "one pass"
+        },
+        {
+          "material": "wood",
+          "value": 18,
+          "unit": "mm",
+          "note": "black walnut, one pass; other woods differ"
+        }
+      ],
+      "source": "https://support.xtool.com/article/86",
+      "checked": "2026-12-25"
+    },
+    {
+      "id": "makera-carvera",
+      "brand": "Makera",
+      "model": "Carvera",
+      "capability": "cnc_router",
+      "work_area": {
+        "x": 360,
+        "y": 240,
+        "z": 120,
+        "unit": "mm"
+      },
+      "notes": "Z axis moves 140 mm but clearance under the gantry is 120 mm.",
+      "source": "https://global.makera.com/zh/products/carvera",
+      "checked": "2026-12-25"
+    }
+  ]
+}

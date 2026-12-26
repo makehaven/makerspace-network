@@ -42,6 +42,7 @@
       "id": "protomax-waterjet",
       "name": "ProtoMAX waterjet",
       "capability": "waterjet",
+      "machine": "omax-protomax",
       "model": "ProtoMAX",
       "source": "https://sacredheart.smartcatalogiq.com/en/2025-2026/2025-2026-graduate-catalog/student-services/maker-space",
       "checked": "2026-12-24"

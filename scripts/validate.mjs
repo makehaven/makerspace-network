@@ -216,6 +216,17 @@ for (const file of existsSync(fabDir) ? readdirSync(fabDir).filter((f) => f.ends
   fabIds.add(f.id);
 }
 
+// --- Machine models ---
+const machines = new Map();
+for (const x of read('data/machines.json').machines) {
+  const at = (msg) => errors.push(`machines.json ${x.id}: ${msg}`);
+  for (const req of ['id', 'brand', 'model', 'capability', 'source', 'checked']) if (!x[req]) at(`missing "${req}"`);
+  if (machines.has(x.id)) at('duplicate id');
+  if (!ids('Capability').has(x.capability)) at(`capability "${x.capability}" is not in the vocabulary`);
+  for (const c of [...(x.materials ?? []), ...(x.max_thickness ?? []).map((l) => l.material)]) if (!ids('MaterialClass').has(c)) at(`material "${c}" is not in the vocabulary`);
+  machines.set(x.id, x);
+}
+
 // --- Tool profiles ---
 // Machines get cut into real material on the strength of these, so every tool
 // must say where its facts came from, and no material may be both allowed and banned.
@@ -249,6 +260,7 @@ for (const file of readdirSync(join(root, 'data/tools')).filter((f) => f.endsWit
     if (t.status && !ids('ToolState').has(t.status.state)) on(`status "${t.status.state}" is not in the vocabulary`);
     if (!t.source && !t.confirmed_by) on('no source, and nobody at the host has confirmed it');
     if (!t.checked) on('no checked date');
+    if (t.machine && machines.get(t.machine)?.capability !== t.capability) on(`machine "${t.machine}" is not in machines.json under "${t.capability}"`);
   }
 }
 

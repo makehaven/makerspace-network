@@ -8,6 +8,7 @@
       "id": "xtool-p2-laser",
       "name": "xTool P2 laser",
       "capability": "laser_cutting",
+      "machine": "xtool-p2",
       "brand": "xTool",
       "model": "P2",
       "requires": {

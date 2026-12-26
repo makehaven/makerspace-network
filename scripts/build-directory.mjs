@@ -53,7 +53,7 @@ export function buildDirectory(now = new Date()) {
   const zips = {};
   for (const [z, ll] of Object.entries(read('data/geo/us-ct-zcta.json').points)) zips[z] = ll;
   const vocab = (name) => enums[name].map(({ id, label: l, parent }) => strip({ id, label: l, parent }));
-  return { built: now.toISOString(), hosts, profiles, capabilities: vocab('Capability'), materials: vocab('MaterialClass'), zips };
+  return { built: now.toISOString(), hosts, profiles, capabilities: vocab('Capability'), materials: vocab('MaterialClass'), machines: read('data/machines.json').machines, zips };
 }
 
 function write(path, value) {
@@ -70,6 +70,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
     const licence = { license: 'CC BY-SA 4.0', attribution: 'Makerspace Network, https://makerspace.network', built: d.built };
     write('dist/data/v1/hosts.json', { ...licence, hosts: d.hosts.map((h) => ({ ...h, tool_count: d.profiles[h.id]?.tools.length ?? 0, tools: d.profiles[h.id] ? `${SITE}/data/v1/tools/${h.id}.json` : null })) });
     write('dist/data/v1/vocabularies.json', { ...licence, capabilities: d.capabilities, materials: d.materials });
+    write('dist/data/v1/machines.json', { built: d.built, machines: d.machines });
     for (const [id, p] of Object.entries(d.profiles)) write(`dist/data/v1/tools/${id}.json`, p);
     write('dist/schema/tool-profile/0.1.0.json', read('data/schema/tool-profile.schema.json'));
   } else { console.error('usage: build-directory.mjs functions|site'); process.exit(1); }

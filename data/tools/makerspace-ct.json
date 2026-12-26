@@ -211,6 +211,7 @@
       "id": "haas-tm-1p-cnc-mill",
       "name": "Haas TM-1P CNC mill",
       "capability": "cnc_mill",
+      "machine": "haas-tm-1p",
       "brand": "Haas",
       "model": "TM-1P",
       "notes": "10-tool changer.",
@@ -449,6 +450,7 @@
       "id": "prusa-i3-mk3-printers",
       "name": "Prusa i3 MK3 printers",
       "capability": "three_d_printing_fdm",
+      "machine": "prusa-i3-mk3",
       "brand": "Prusa",
       "model": "i3 MK3",
       "count": 6,
@@ -491,6 +493,7 @@
       "id": "formlabs-form-2",
       "name": "Formlabs Form 2",
       "capability": "three_d_printing_resin",
+      "machine": "formlabs-form-2",
       "brand": "Formlabs",
       "model": "Form 2",
       "materials": [

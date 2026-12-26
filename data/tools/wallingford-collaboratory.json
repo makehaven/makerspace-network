@@ -101,6 +101,7 @@
       "id": "bambu-x1-carbon-3d-printer",
       "name": "Bambu X1 Carbon 3D printer",
       "capability": "three_d_printing_fdm",
+      "machine": "bambu-x1-carbon",
       "brand": "Bambu Lab",
       "model": "X1 Carbon",
       "requires": {
@@ -113,6 +114,7 @@
       "id": "carvera-desktop-cnc",
       "name": "Carvera desktop CNC",
       "capability": "cnc_router",
+      "machine": "makera-carvera",
       "brand": "Makera",
       "model": "Carvera",
       "materials": [

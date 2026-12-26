@@ -48,6 +48,7 @@
       "id": "prusa-i3-mk3s",
       "name": "Prusa i3 MK3S",
       "capability": "three_d_printing_fdm",
+      "machine": "prusa-i3-mk3",
       "notes": "One of a fleet of six printers.",
       "source": "https://nesit.org/index.php/hardware-at-the-nesit-makerspace-and-how-to-use-it/",
       "checked": "2026-12-24"

@@ -237,6 +237,8 @@ Spec: `docs/TOOLS.md`.
 - [x] Public MCP server: find hosts and tools, check a part against real limits
 - [x] "Find a tool" page and tool lists on space pages
 - [x] First data: 17 Connecticut spaces, from their own pages
+- [x] Maker specifications for 14 machine models, used where a space has published nothing (`data/machines.json`)
+- [ ] MakeHaven's waterjet: make and model, then its maker limits
 - [ ] Deploy the function, then the site
 - [ ] MakeHaven shop leads confirm limits for the waterjet, lasers, routers, Tormach and printers
 - [ ] MakeHaven publishes its own file (`asset_status`), then set `endpoints.tools`

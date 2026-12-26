@@ -15,7 +15,7 @@ const { StreamableHTTPClientTransport } = require('@modelcontextprotocol/sdk/cli
 
 const d = JSON.parse(readFileSync(new URL('../functions/data/directory.json', import.meta.url), 'utf8'));
 const mh = (id) => d.profiles.makehaven.tools.find((t) => t.id === id);
-const check = (t, p) => L.checkPart(t, p, d.materials);
+const check = (t, p) => L.checkPart(t, p, d.materials, d.machines);
 const NOW = Date.parse('2026-12-24T20:00:00Z');
 
 test('laser: bed, thickness and banned materials', () => {
@@ -34,12 +34,23 @@ test('a missing fact is unknown, never yes', () => {
   const wj = check(mh('item-4553'), { material: 'aluminum', length: 20, width: 20, thickness: 0.5, unit: 'in' });
   assert.equal(wj.verdict, 'unknown');
   assert.equal(wj.unknown.length, 2);
-  assert.equal(check(mh('item-589'), { material: 'aluminum', length: 2, width: 2, thickness: 1, unit: 'in' }).verdict, 'unknown');
   const laser = mh('item-424');
   assert.equal(check(laser, { material: 'acrylic', unit: 'in' }).verdict, 'unknown', 'no size given');
   assert.equal(check(laser, { material: 'acrylic', length: 5, unit: 'in' }).verdict, 'unknown');
   assert.equal(check(laser, { material: 'acrylic', length: 5, width: 5, thickness: 0.1, unit: 'in', tolerance: 0.005 }).verdict, 'unknown', 'tolerance asked, not published');
   assert.equal(check(mh('item-3740'), { material: 'steel', length: 1, width: 1, thickness: 1, unit: 'in' }).verdict, 'unknown', 'manual lathe');
+});
+
+test('maker specs fill gaps, say so, and never outrank the host', () => {
+  const mill = check(mh('item-589'), { material: 'aluminum', length: 6, width: 5, thickness: 2, unit: 'in' });
+  assert.equal(mill.verdict, 'fits_maker_spec');
+  assert.match(mill.maker[0], /Tormach's figure for the PCNC 440, not confirmed by the host/);
+  assert.equal(check(mh('item-589'), { material: 'aluminum', length: 12, width: 5, thickness: 2, unit: 'in' }).verdict, 'does_not_fit');
+  const jet = d.profiles['unh-schaub-makerspace'].tools.find((t) => t.machine === 'omax-protomax');
+  assert.equal(check(jet, { material: 'aluminum', length: 10, width: 10, thickness: 0.5, unit: 'in' }).verdict, 'fits_maker_spec');
+  assert.equal(check({ ...jet, work_area: { x: 6, y: 6, unit: 'in' } }, { material: 'aluminum', length: 10, width: 10, thickness: 0.5, unit: 'in' }).verdict, 'does_not_fit', 'the host says smaller');
+  assert.equal(check({ ...jet, materials_prohibited: ['aluminum'], materials: undefined }, { material: 'aluminum', length: 1, width: 1, thickness: 0.5, unit: 'in' }).verdict, 'does_not_fit', 'a host ban wins');
+  assert.equal(check(mh('item-25299'), { material: 'petg', length: 300, width: 300, thickness: 300, unit: 'mm' }).verdict, 'unknown', 'what the store stocks is not a limit, and nobody lists PETG');
 });
 
 test('printers: any way up, in millimetres', () => {

@@ -11,6 +11,8 @@ export interface Length { value: number; unit: Unit }
 export interface WorkArea { x?: number; y?: number; z?: number; unit: Unit }
 export interface Tool {
   id: string; name: string; capability: string;
+  /** Id in data/machines.json. */
+  machine?: string;
   brand?: string; model?: string; count?: number; url?: string;
   work_area?: WorkArea;
   materials?: string[]; materials_prohibited?: string[]; materials_note?: string;
@@ -21,6 +23,12 @@ export interface Tool {
   cost_note?: string; jobs_for_others?: boolean;
   status?: { state: string; label?: string; as_of?: string };
   notes?: string; source?: string; checked?: string; confirmed_by?: string;
+}
+/** A machine model, with its maker's published limits. */
+export interface Machine {
+  id: string; brand: string; model: string; capability: string;
+  work_area?: WorkArea; materials?: string[]; max_thickness?: Tool['max_thickness'];
+  notes?: string; source: string; checked: string;
 }
 export interface Need { name: string; capability?: string; note?: string; url?: string }
 export interface Profile { schema: string; host: string; updated: string; license?: string; tools: Tool[]; needs?: Need[]; gaps?: string[] }
@@ -37,7 +45,7 @@ export interface Host {
 export interface Vocab { id: string; label: string; parent?: string }
 export interface Directory {
   built: string; hosts: Host[]; profiles: Record<string, Profile>;
-  capabilities: Vocab[]; materials: Vocab[]; zips: Record<string, [number, number]>;
+  capabilities: Vocab[]; materials: Vocab[]; machines: Machine[]; zips: Record<string, [number, number]>;
 }
 
 export const SCHEMA_ID = 'https://makerspace.network/schema/tool-profile/0.1.0.json';
@@ -97,7 +105,7 @@ export function parseProfile(raw: unknown, hostId: string, capabilities: Set<str
     }) : [];
     tools.push(clean({
       id, name, capability,
-      brand: str(t.brand, 120), model: str(t.model, 120),
+      machine: str(t.machine, 80), brand: str(t.brand, 120), model: str(t.model, 120),
       count: Number.isInteger(t.count) ? num(t.count) : undefined, url: url(t.url),
       work_area: area && (area.x || area.y || area.z) ? area : undefined,
       materials: list(t.materials, materials), materials_prohibited: list(t.materials_prohibited, materials),
@@ -179,13 +187,19 @@ export const SHEET = new Set(['laser_cutting', 'laser_fiber', 'waterjet', 'plasm
 export const VOLUME = new Set(['three_d_printing_fdm', 'three_d_printing_resin', 'three_d_printing_powder', 'cnc_mill']);
 
 export interface Part { material?: string; length?: number; width?: number; thickness?: number; unit: Unit; tolerance?: number }
-export type Verdict = 'fits' | 'does_not_fit' | 'unknown';
-export interface Check { verdict: Verdict; blocks: string[]; unknown: string[]; ok: string[] }
+/** fits_maker_spec: nothing rules it out, but at least one limit is the maker's
+ *  figure for that model and the host has not said it holds for theirs. */
+export type Verdict = 'fits' | 'fits_maker_spec' | 'unknown' | 'does_not_fit';
+export interface Check { verdict: Verdict; blocks: string[]; unknown: string[]; ok: string[]; maker: string[] }
 
 const show = (mm: number, u: Unit) => (u === 'in' ? `${Math.round((mm / 25.4) * 1000) / 1000} in` : `${Math.round(mm * 100) / 100} mm`);
 
-export function checkPart(t: Tool, p: Part, materials: Vocab[]): Check {
-  const blocks: string[] = []; const unknown: string[] = []; const ok: string[] = [];
+export function checkPart(t: Tool, p: Part, materials: Vocab[], machines: Machine[] = []): Check {
+  const blocks: string[] = []; const unknown: string[] = []; const ok: string[] = []; const maker: string[] = [];
+  const spec = machines.find((x) => x.id === t.machine);
+  // Every use of the maker's figure is marked, so nobody takes it for the host's word.
+  const by_maker = spec ? ` (${spec.brand}'s figure for the ${spec.model}, not confirmed by the host)` : '';
+  const pass = (msg: string, fromMaker: boolean) => (fromMaker ? maker.push(msg.replace(/\.$/, `${by_maker}.`)) : ok.push(msg));
   const mm = (v: number | undefined) => (v === undefined ? undefined : toMm(v, p.unit));
   const by = new Map(materials.map((m) => [m.id, m]));
   const name = (id: string) => by.get(id)?.label ?? id;
@@ -201,11 +215,14 @@ export function checkPart(t: Tool, p: Part, materials: Vocab[]): Check {
       unknown.push(`Some kinds of ${name(m).toLowerCase()} are prohibited (${banned.filter((b) => children.includes(b)).map(name).join(', ')}); say which kind.`);
     } else if (t.materials?.includes(m)) ok.push(`Takes ${name(m).toLowerCase()}.`);
     else if (parent && t.materials?.includes(parent)) ok.push(`Takes ${name(parent).toLowerCase()} generally; confirm for ${name(m).toLowerCase()}.`);
+    else if (spec?.materials?.includes(m)) pass(`Takes ${name(m).toLowerCase()}.`, true);
+    else if (parent && spec?.materials?.includes(parent)) pass(`Takes ${name(parent).toLowerCase()} generally; confirm for ${name(m).toLowerCase()}.`, true);
     else unknown.push(t.materials ? `${name(m)} is not on the host's list for this tool, and not prohibited either.` : 'The host has not published which materials this tool takes.');
   } else unknown.push('No material given, so material was not checked.');
 
   const L = mm(p.length); const W = mm(p.width); const T = mm(p.thickness);
-  const a = t.work_area;
+  const a = t.work_area ?? spec?.work_area; const areaByMaker = !t.work_area;
+  const says = areaByMaker ? by_maker : '';
   const ax = a?.x && toMm(a.x, a.unit); const ay = a?.y && toMm(a.y, a.unit); const az = a?.z && toMm(a.z, a.unit);
   if (SHEET.has(t.capability)) {
     if (L || W) {
@@ -213,19 +230,20 @@ export function checkPart(t: Tool, p: Part, materials: Vocab[]): Check {
         const part = [L ?? 0, W ?? 0].sort((x, y) => y - x); const bed = [ax, ay].sort((x, y) => y - x);
         const bedText = `${show(bed[0], a!.unit)} × ${show(bed[1], a!.unit)}`;
         // A longer piece may still pass through or be cut in sections, so say "in one piece".
-        if (part[0] > bed[0] + EPS || part[1] > bed[1] + EPS) blocks.push(`Too big to cut in one piece: the bed is ${bedText}.`);
+        if (part[0] > bed[0] + EPS || part[1] > bed[1] + EPS) blocks.push(`Too big to cut in one piece: the bed is ${bedText}${says}.`);
         else if (!L || !W) unknown.push('Give both length and width to check the bed size.');
-        else ok.push(`Fits the ${bedText} bed.`);
+        else pass(`Fits the ${bedText} bed.`, areaByMaker);
       } else unknown.push('Bed size is not published.');
     } else unknown.push('No length and width given, so size was not checked.');
     if (T) {
-      const limits = (t.max_thickness ?? []).filter((x) => x.material === p.material || x.material === by.get(p.material ?? '')?.parent);
-      if (az && T > az + EPS) blocks.push(`Thicker than the ${show(az, a!.unit)} clearance.`);
+      const about = (list: Tool['max_thickness']) => (list ?? []).filter((x) => x.material === p.material || x.material === by.get(p.material ?? '')?.parent);
+      const own = about(t.max_thickness); const limits = own.length ? own : about(spec?.max_thickness); const limitByMaker = !own.length;
+      if (az && T > az + EPS) blocks.push(`Thicker than the ${show(az, a!.unit)} clearance${says}.`);
       else if (limits.length) {
         const exact = limits.find((x) => x.material === p.material) ?? limits[0];
         const max = toMm(exact.value, exact.unit);
-        if (T > max + EPS) blocks.push(`Published limit for ${name(exact.material).toLowerCase()} is ${show(max, exact.unit)}${exact.note ? ` (${exact.note})` : ''}.`);
-        else ok.push(`Within the published ${show(max, exact.unit)} limit for ${name(exact.material).toLowerCase()}${exact.note ? ` (${exact.note})` : ''}.`);
+        if (T > max + EPS) blocks.push(`Published limit for ${name(exact.material).toLowerCase()} is ${show(max, exact.unit)}${exact.note ? ` (${exact.note})` : ''}${limitByMaker ? by_maker : ''}.`);
+        else pass(`Within the published ${show(max, exact.unit)} limit for ${name(exact.material).toLowerCase()}${exact.note ? ` (${exact.note})` : ''}.`, limitByMaker);
       } else unknown.push('No published thickness limit for this material.');
     } else unknown.push('No thickness given, so thickness was not checked.');
   } else if (VOLUME.has(t.capability)) {
@@ -235,9 +253,9 @@ export function checkPart(t: Tool, p: Part, materials: Vocab[]): Check {
     else if (box.length < 3) unknown.push('Working volume is not published.');
     else {
       const text = box.map((b) => show(b, a!.unit)).join(' × ');
-      if (part.some((d, i) => d > box[i] + EPS)) blocks.push(`Too big in one piece: the working volume is ${text}.`);
+      if (part.some((d, i) => d > box[i] + EPS)) blocks.push(`Too big in one piece: the working volume is ${text}${says}.`);
       else if (part.length < 3) unknown.push('Give length, width and thickness to check the working volume.');
-      else ok.push(`Fits the ${text} volume.`);
+      else pass(`Fits the ${text} volume.`, areaByMaker);
     }
   } else unknown.push('Manual or mixed tool: whether a part can be made here depends on setup and skill, so ask the host.');
 
@@ -249,7 +267,7 @@ export function checkPart(t: Tool, p: Part, materials: Vocab[]): Check {
       else ok.push(`Expect about ±${show(got, t.tolerance.unit)}.`);
     }
   }
-  return { verdict: blocks.length ? 'does_not_fit' : unknown.length ? 'unknown' : 'fits', blocks, unknown, ok };
+  return { verdict: blocks.length ? 'does_not_fit' : unknown.length ? 'unknown' : maker.length ? 'fits_maker_spec' : 'fits', blocks, unknown, ok, maker };
 }
 
 // ---------- text search ----------

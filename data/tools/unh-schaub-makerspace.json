@@ -8,6 +8,7 @@
       "id": "stratasys-f170",
       "name": "Stratasys F170",
       "capability": "three_d_printing_fdm",
+      "machine": "stratasys-f170",
       "brand": "Stratasys",
       "model": "F170",
       "count": 1,
@@ -84,6 +85,7 @@
       "id": "roland-camm-1-gs-24",
       "name": "Roland CAMM-1 GS-24",
       "capability": "vinyl_cutting",
+      "machine": "roland-gs-24",
       "brand": "Roland",
       "model": "CAMM-1 GS-24",
       "source": "https://www.newhaven.edu/academics/makerspace/index.php",
@@ -212,6 +214,7 @@
       "id": "protomax-waterjet",
       "name": "ProtoMAX waterjet",
       "capability": "waterjet",
+      "machine": "omax-protomax",
       "model": "ProtoMAX",
       "work_area": {
         "x": 12,

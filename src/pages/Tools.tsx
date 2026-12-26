@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { CAPABILITIES, SPACES, VOCAB, MATERIALS, label } from '../data';
-import { TOOL_PROFILES } from '../toolData';
+import { MACHINES, TOOL_PROFILES } from '../toolData';
 import { href, navigate, internalClick } from '../App';
 import { useUrlFilters, setQueryValues } from '../useUrlFilters';
 import { checkPart, currentState, missingFacts, score, SHEET, VOLUME, type Tool, type Unit, type Verdict } from '../../functions/src/toolLogic';
@@ -17,7 +17,7 @@ const write = (p: URLSearchParams, f: Filters) => {
 };
 const size = (s: string) => { const n = Number(s); return s.trim() && Number.isFinite(n) && n > 0 ? n : undefined; };
 
-const VERDICT: Record<Verdict, string> = { fits: 'Within published limits', unknown: 'Ask the host', does_not_fit: 'Will not fit' };
+const VERDICT: Record<Verdict, string> = { fits: 'Within published limits', fits_maker_spec: 'Within the maker’s specs', unknown: 'Ask the host', does_not_fit: 'Will not fit' };
 
 const areaText = (t: Tool) => {
   const a = t.work_area;
@@ -32,12 +32,12 @@ export default function Tools() {
   const sized = SHEET.has(f.capability) || VOLUME.has(f.capability);
 
   const rows = useMemo(() => {
-    const order: Record<Verdict, number> = { fits: 0, unknown: 1, does_not_fit: 2 };
+    const order: Record<Verdict, number> = { fits: 0, fits_maker_spec: 1, unknown: 2, does_not_fit: 3 };
     return SPACES.filter((s) => s.status !== 'closed').flatMap((s) => (TOOL_PROFILES[s.id]?.tools ?? []).flatMap((t) => {
       if (f.capability && t.capability !== f.capability) return [];
       const n = score(t, f.q, CAPABILITIES, MATERIALS);
       if (!n) return [];
-      return [{ s, t, n, check: checking ? checkPart(t, part, MATERIALS) : null }];
+      return [{ s, t, n, check: checking ? checkPart(t, part, MATERIALS, MACHINES) : null }];
     })).sort((a, b) => (a.check && b.check ? order[a.check.verdict] - order[b.check.verdict] : 0) || b.n - a.n);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [f]);
@@ -104,7 +104,7 @@ export default function Tools() {
                         .filter(Boolean).join(' · ')}
                     </p>
                     {check
-                      ? <ul className="plain">{[...check.blocks, ...check.ok, ...check.unknown].map((x) => <li key={x}>{x}</li>)}</ul>
+                      ? <ul className="plain">{[...check.blocks, ...check.ok, ...check.maker, ...check.unknown].map((x) => <li key={x}>{x}</li>)}</ul>
                       : missingFacts(t).length > 0 && (SHEET.has(t.capability) || VOLUME.has(t.capability)) && <p className="muted">Not published: {missingFacts(t).join(', ')}.</p>}
                   </article>
                 );
@@ -115,7 +115,7 @@ export default function Tools() {
               <p>Also has {VOCAB.Capability.get(f.capability)?.label.toLowerCase()}, but we have no tool list: {unlisted.map((s) => s.name).join(', ')}.</p>
             )}
             <p className="muted">
-              Limits come from each host's public pages and most have not been confirmed by the host. Check before you buy material.
+              Limits come from each host's public pages, or from the maker's specifications where it says so, and most have not been confirmed by the host. Check before you buy material.
             </p>
           </section>
         )}
