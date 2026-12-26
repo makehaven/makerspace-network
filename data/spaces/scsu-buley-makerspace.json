@@ -50,6 +50,12 @@
       "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=501+Crescent+Street,+New+Haven,+CT+06515&benchmark=Public_AR_Current",
       "retrieved": "2026-11-18",
       "note": "Coordinates: the Census geocoder's match for the library's street address."
+    },
+    {
+      "system": "space_website",
+      "url": "https://libguides.southernct.edu/makerspace/3dprinting",
+      "retrieved": "2026-12-24",
+      "note": "Read for the tool profile (data/tools/scsu-buley-makerspace.json); each tool names its own page."
     }
   ],
   "verification": {

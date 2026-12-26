@@ -25,6 +25,8 @@ const NETWORK_PAGES = new Set(['join', 'people', 'steward', 'groups', 'group', '
 const EventsPage = lazy(() => import('./events/EventsPage'));
 const EventPage = lazy(() => import('./events/EventPage'));
 // Likewise makers: browsing them needs no sign-in, on any host.
+// Every tool at every space is a lot of JSON for a visitor who came to browse spaces.
+const Tools = lazy(() => import('./pages/Tools'));
 const MakerPages = lazy(() => import('./makers/MakerPages'));
 
 // Query-string routing, no router library — same convention as the sibling
@@ -85,6 +87,13 @@ export function navigate(page: string, params: Record<string, string> = {}) {
   window.history.pushState({}, '', qs ? `${path}?${qs}` : path);
   window.dispatchEvent(new PopStateEvent('popstate'));
   window.scrollTo(0, 0);
+}
+
+/** Follow a link inside the app, unless the person asked for a new tab. */
+export function internalClick(e: React.MouseEvent, go: () => void) {
+  if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+  e.preventDefault();
+  go();
 }
 
 export const href = (page: string, params: Record<string, string> = {}) => {
@@ -172,6 +181,7 @@ export default function App() {
           </a>
           <nav className="nav" aria-label="Main navigation">
             <Link page="directory">Find a space</Link>
+            <Link page="tools">Find a tool</Link>
             {SHOW_MAKERS_DIRECTORY && <Link page="makers">Meet makers</Link>}
             <Link page="events">Events</Link>
             <Link page="for-spaces">For makerspaces</Link>
@@ -184,6 +194,9 @@ export default function App() {
       <main>
         {route.page === 'directory' && (region ? <Directory region={region} /> : <Home />)}
         {route.page === 'space' && route.id && <SpacePage id={route.id} />}
+        {route.page === 'tools' && (
+          <Suspense fallback={<div className="wrap" role="status"><p>Loading tools…</p></div>}><Tools /></Suspense>
+        )}
         {route.page === 'for-spaces' && <ForSpaces />}
         {route.page === 'browse-groups' && <BrowseGroups />}
         {peerGroup(route.page) && <Compare group={peerGroup(route.page)} />}

@@ -44,6 +44,19 @@
           ]
         },
         {
+          "source": "/@(data|schema)/**/*.json",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "public, max-age=3600"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            }
+          ]
+        },
+        {
           "source": "/achievements/**/*.json",
           "headers": [
             {
@@ -93,6 +106,27 @@
         }
       ],
       "rewrites": [
+        {
+          "source": "/.well-known/oauth-protected-resource/tools/mcp",
+          "function": {
+            "functionId": "toolSearchMcp",
+            "region": "us-central1"
+          }
+        },
+        {
+          "source": "/.well-known/oauth-authorization-server/tools/mcp",
+          "function": {
+            "functionId": "toolSearchMcp",
+            "region": "us-central1"
+          }
+        },
+        {
+          "source": "/tools/mcp",
+          "function": {
+            "functionId": "toolSearchMcp",
+            "region": "us-central1"
+          }
+        },
         {
           "source": "/api/events/mine",
           "function": {
@@ -253,6 +287,7 @@
         "*.log"
       ],
       "predeploy": [
+        "npm --prefix \"$PROJECT_DIR\" run build:directory",
         "npm --prefix \"$RESOURCE_DIR\" run build"
       ]
     }

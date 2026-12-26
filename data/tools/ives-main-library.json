@@ -1,0 +1,83 @@
+{
+  "schema": "https://makerspace.network/schema/tool-profile/0.1.0.json",
+  "host": "ives-main-library",
+  "updated": "2026-12-24",
+  "license": "CC BY-SA 4.0",
+  "tools": [
+    {
+      "id": "epilog-zing-laser-cutter",
+      "name": "Epilog Zing laser cutter",
+      "capability": "laser_cutting",
+      "brand": "Epilog",
+      "model": "Zing",
+      "work_area": {
+        "x": 24,
+        "y": 12,
+        "unit": "in"
+      },
+      "materials": [
+        "wood",
+        "acrylic",
+        "paper_card"
+      ],
+      "materials_note": "The page also names glass, slate and cork, without saying which are only engraved.",
+      "power_w": 60,
+      "requires": {
+        "badge": "Tinker Lab certification"
+      },
+      "notes": "In summer 2026 new certifications were paused while the library replaced it with an xTool P3.",
+      "source": "https://nhfpl.org/programs/ives-squared/tinker-lab/",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "elegoo-neptune-4",
+      "name": "Elegoo Neptune 4",
+      "capability": "three_d_printing_fdm",
+      "machine": "elegoo-neptune-4",
+      "brand": "Elegoo",
+      "model": "Neptune 4",
+      "requires": {
+        "badge": "Tinker Lab certification"
+      },
+      "source": "https://nhfpl.org/programs/ives-squared/tinker-lab/",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "prusa-mk4",
+      "name": "Prusa MK4",
+      "capability": "three_d_printing_fdm",
+      "machine": "prusa-mk4",
+      "brand": "Prusa",
+      "model": "MK4",
+      "requires": {
+        "badge": "Tinker Lab certification"
+      },
+      "source": "https://nhfpl.org/programs/ives-squared/tinker-lab/",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "cnc-routing-machine",
+      "name": "CNC routing machine",
+      "capability": "cnc_router",
+      "requires": {
+        "badge": "Tinker Lab certification"
+      },
+      "source": "https://nhfpl.org/programs/ives-squared/tinker-lab/",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "vinyl-cutter",
+      "name": "Vinyl cutter",
+      "capability": "vinyl_cutting",
+      "requires": {
+        "badge": "Tinker Lab certification"
+      },
+      "source": "https://nhfpl.org/wp-content/uploads/2025/02/Ives-Squared-Tinker-Lab-Resources-Updated-2025.pdf",
+      "checked": "2026-12-24"
+    }
+  ],
+  "gaps": [
+    "Read from search results for the library's own pages, not the full pages.",
+    "Whether the replacement laser is running is not known."
+  ]
+}

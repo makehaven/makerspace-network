@@ -1,6 +1,6 @@
 {
   "$comment": "Controlled vocabularies for the Makerspace Network directory. Versioned: adding a value is a minor bump, removing or renaming one is a major bump. okw and fablabs_io keys record the crosswalk to those standards; see docs/INTEROP.md.",
-  "version": "0.9.1",
+  "version": "0.10.0",
   "$comment_people": "Vocabularies for the people layer (phase 0b, docs/GOVERNANCE.md). NetworkRole maps onto Nexus SystemRole so a person in both systems has one obvious mapping.",
   "NetworkRole": [
     { "id": "network_admin", "label": "Network admin", "nexus": "platform_admin" },
@@ -182,6 +182,11 @@
   ],
   "$comment_capabilities": "Deliberately granular. fablabs.io's six-value vocabulary does not discriminate — every lab checks all six — so the fablabs_io key maps our values UP to theirs for export, not the reverse.",
   "Capability": [
+    {
+      "id": "plastics_forming",
+      "label": "Plastics forming and casting (injection, vacuum, resin)",
+      "domain": "digital_fabrication"
+    },
     {
       "id": "three_d_printing_fdm",
       "label": "3D printing — FDM",
@@ -424,6 +429,50 @@
       "label": "Full shop",
       "description": "A room of its own, or several or industrial machines, for big or production work. For bike repair: several stands, a truing stand and wheel building."
     }
+  ],
+  "$comment_tools": "Vocabularies for tool profiles (docs/TOOLS.md). MaterialClass is deliberately coarse: it answers 'may this go in the machine', not 'which alloy'. parent lets a tool that lists metal match a part in aluminum. Open Know-Where's Material Type is a Wikipedia URL; okw records the crosswalk.",
+  "MaterialClass": [
+    { "id": "wood", "label": "Wood and plywood", "okw": "https://en.wikipedia.org/wiki/Wood" },
+    { "id": "paper_card", "label": "Paper and cardboard", "okw": "https://en.wikipedia.org/wiki/Paper" },
+    { "id": "textile", "label": "Fabric", "okw": "https://en.wikipedia.org/wiki/Textile" },
+    { "id": "leather", "label": "Leather", "okw": "https://en.wikipedia.org/wiki/Leather" },
+    { "id": "rubber", "label": "Rubber", "okw": "https://en.wikipedia.org/wiki/Rubber" },
+    { "id": "foam", "label": "Foam", "okw": "https://en.wikipedia.org/wiki/Foam" },
+    { "id": "stone", "label": "Stone", "okw": "https://en.wikipedia.org/wiki/Stone" },
+    { "id": "glass", "label": "Glass", "okw": "https://en.wikipedia.org/wiki/Glass" },
+    { "id": "ceramic", "label": "Ceramic and clay", "okw": "https://en.wikipedia.org/wiki/Ceramic" },
+    { "id": "metal", "label": "Metal, any", "okw": "https://en.wikipedia.org/wiki/Metal" },
+    { "id": "aluminum", "label": "Aluminum", "parent": "metal", "okw": "https://en.wikipedia.org/wiki/Aluminium" },
+    { "id": "steel", "label": "Steel", "parent": "metal", "okw": "https://en.wikipedia.org/wiki/Steel" },
+    { "id": "stainless_steel", "label": "Stainless steel", "parent": "metal", "okw": "https://en.wikipedia.org/wiki/Stainless_steel" },
+    { "id": "copper_alloy", "label": "Copper, brass and bronze", "parent": "metal", "okw": "https://en.wikipedia.org/wiki/Copper" },
+    { "id": "precious_metal", "label": "Silver and gold", "parent": "metal", "okw": "https://en.wikipedia.org/wiki/Precious_metal" },
+    { "id": "plastic", "label": "Plastic, any", "okw": "https://en.wikipedia.org/wiki/Plastic" },
+    { "id": "acrylic", "label": "Acrylic", "parent": "plastic", "okw": "https://en.wikipedia.org/wiki/Poly(methyl_methacrylate)" },
+    { "id": "polycarbonate", "label": "Polycarbonate", "parent": "plastic", "okw": "https://en.wikipedia.org/wiki/Polycarbonate" },
+    { "id": "pvc", "label": "PVC and vinyl", "parent": "plastic", "okw": "https://en.wikipedia.org/wiki/Polyvinyl_chloride" },
+    { "id": "abs", "label": "ABS", "parent": "plastic", "okw": "https://en.wikipedia.org/wiki/Acrylonitrile_butadiene_styrene" },
+    { "id": "acetal", "label": "Acetal (Delrin)", "parent": "plastic", "okw": "https://en.wikipedia.org/wiki/Polyoxymethylene" },
+    { "id": "hdpe", "label": "HDPE", "parent": "plastic", "okw": "https://en.wikipedia.org/wiki/High-density_polyethylene" },
+    { "id": "polystyrene", "label": "Polystyrene", "parent": "plastic", "okw": "https://en.wikipedia.org/wiki/Polystyrene" },
+    { "id": "polypropylene", "label": "Polypropylene", "parent": "plastic", "okw": "https://en.wikipedia.org/wiki/Polypropylene" },
+    { "id": "pla", "label": "PLA", "parent": "plastic", "okw": "https://en.wikipedia.org/wiki/Polylactic_acid" },
+    { "id": "petg", "label": "PETG", "parent": "plastic", "okw": "https://en.wikipedia.org/wiki/Polyethylene_terephthalate" },
+    { "id": "nylon", "label": "Nylon", "parent": "plastic", "okw": "https://en.wikipedia.org/wiki/Nylon" },
+    { "id": "photopolymer", "label": "UV-cured resin", "parent": "plastic", "okw": "https://en.wikipedia.org/wiki/Photopolymer" },
+    { "id": "fiberglass", "label": "Fiberglass", "okw": "https://en.wikipedia.org/wiki/Fiberglass" },
+    { "id": "carbon_fiber", "label": "Carbon fiber", "okw": "https://en.wikipedia.org/wiki/Carbon_fiber_reinforced_polymer" }
+  ],
+  "ToolState": [
+    { "id": "usable", "label": "Working" },
+    { "id": "reported_problem", "label": "Working, problem reported" },
+    { "id": "down", "label": "Not working" },
+    { "id": "unknown", "label": "Not known" }
+  ],
+  "FabricatorKind": [
+    { "id": "job_shop", "label": "Local fabrication shop" },
+    { "id": "online_service", "label": "Online fabrication service" },
+    { "id": "material_supplier", "label": "Material supplier that cuts to size" }
   ],
   "$comment_key_machines": "The machines that show how deep a space goes in each making area, from what its own equipment list names. Near-universal tools (miter saw, drill press) are left out because every shop has them. areas uses the directory's six making areas (woodworking, metalworking, textiles, electronics, digital_fabrication, craft); a machine in two areas counts toward both. capability is the Capability a space with this machine has, so a ticked machine implies its capability. Open Know-Where records individual equipment and fablabs.io records presence only; neither has a list like this, so exports carry the capability. Chosen 2026-11-18 from MakeHaven's equipment list and the published lists of MakerspaceCT, SPARK, FirstBuild, NESIT, Fairfield County Makers' Guild, Danbury Hackerspace and four library makerspaces.",
   "KeyMachine": [

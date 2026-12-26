@@ -98,6 +98,12 @@
       "url": "https://www.stamfordcocreate.com/firstbuild/",
       "retrieved": "2026-11-18",
       "note": "Own equipment lists, read 2026-11-18: SawStop table saw, bandsaw, jointer, planer, lathe, ShopBot 4×8 CNC router; Bridgeport mill, metal lathe, Tormach MX1100 CNC mill, finger brake, waterjet; CNC embroidery machine, soldering, oscilloscope, Bambu printers, Universal laser, US Cutter and Cricut, Canon large-format printer, heat press. The metal and fabrication lists say they \"include, but are not limited to\" these."
+    },
+    {
+      "system": "space_website",
+      "url": "https://www.stamfordcocreate.com/firstbuild/",
+      "retrieved": "2026-12-24",
+      "note": "Equipment page read for the tool profile (data/tools/firstbuild-cocreate.json). Adds capabilities: cnc_mill, cnc_router, electronics_bench, embroidery_machine, large_format_printing, sheet_metal, vinyl_cutting, wood_turning."
     }
   ],
   "verification": {

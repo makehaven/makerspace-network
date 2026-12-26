@@ -1,0 +1,56 @@
+{
+  "schema": "https://makerspace.network/schema/tool-profile/0.1.0.json",
+  "host": "wilton-library",
+  "updated": "2026-12-24",
+  "license": "CC BY-SA 4.0",
+  "tools": [
+    {
+      "id": "lulzbot-3d-printer",
+      "name": "LulzBot 3D printer",
+      "capability": "three_d_printing_fdm",
+      "brand": "LulzBot",
+      "requires": {
+        "badge": "Innovation Station training",
+        "note": "Needs a Connecticut library card registered with Wilton Library. Grade 7 and up; grade 6 with a certified adult."
+      },
+      "cost_note": "Free; some materials have a small fee.",
+      "source": "https://www.wiltonlibrary.org/innovation-station/",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "janome-embroidery-machine",
+      "name": "Janome embroidery machine",
+      "capability": "embroidery_machine",
+      "brand": "Janome",
+      "requires": {
+        "badge": "Innovation Station training",
+        "note": "Needs a Connecticut library card registered with Wilton Library. Grade 7 and up; grade 6 with a certified adult."
+      },
+      "cost_note": "Free; some materials have a small fee.",
+      "notes": "Preset patterns.",
+      "source": "https://www.wiltonlibrary.org/innovation-station/",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "cricut-die-cutter",
+      "name": "Cricut die cutter",
+      "capability": "vinyl_cutting",
+      "brand": "Cricut",
+      "materials": [
+        "paper_card",
+        "pvc"
+      ],
+      "materials_note": "Also etches glass.",
+      "requires": {
+        "badge": "Innovation Station training",
+        "note": "Needs a Connecticut library card registered with Wilton Library. Grade 7 and up; grade 6 with a certified adult."
+      },
+      "cost_note": "Free; some materials have a small fee.",
+      "source": "https://www.wiltonlibrary.org/innovation-station/",
+      "checked": "2026-12-24"
+    }
+  ],
+  "gaps": [
+    "Models and sizes are not published."
+  ]
+}

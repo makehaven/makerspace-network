@@ -31,6 +31,7 @@ export const VOCAB = {
 };
 
 export const CAPABILITIES = enums.Capability ?? [];
+export const MATERIALS = enums.MaterialClass ?? [];
 export const ACCESS_MODELS = enums.AccessModel ?? [];
 export const SPACE_KINDS = enums.SpaceKind ?? [];
 export const KEY_MACHINES = enums.KeyMachine ?? [];

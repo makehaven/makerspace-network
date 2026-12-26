@@ -104,6 +104,12 @@
       "system": "direct_contact",
       "retrieved": "2026-08-29",
       "note": "Regional steward (MakeHaven) reports the organisation is officially changing its name to Danbury Makerspace, and that it grew out of Mad Hatter Hackers. The display name follows the steward; legal_name keeps 'Danbury Hackerspace, Inc.' until the entity itself is renamed. Their site, domain and logo still say Hackerspace."
+    },
+    {
+      "system": "space_website",
+      "url": "https://danburyhackerspace.com/equipment/",
+      "retrieved": "2026-12-24",
+      "note": "Equipment page read for the tool profile (data/tools/danbury-makerspace.json). Its Bridgeport mill is listed as out of order, so no metalworking capability is added."
     }
   ],
   "verification": {

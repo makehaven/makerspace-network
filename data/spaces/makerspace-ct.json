@@ -53,7 +53,8 @@
     "electronics_bench",
     "three_d_printing_resin",
     "vinyl_cutting",
-    "three_d_scanning"
+    "three_d_scanning",
+    "plastics_forming"
   ],
   "key_machines": [
     "table_saw",
@@ -155,6 +156,12 @@
       "url": "https://makerspacect.com/digitalfab/",
       "retrieved": "2026-11-18",
       "note": "Own Electronics & Digital Fab page: Weller soldering stations, oscilloscopes, X-Tronic hot-air rework, IR IC heater, CO2 lasers, Shapeoko desktop CNC, US Cutter vinyl cutter, EinScan 3D scanner. The shop pages are undated and on the older .com domain."
+    },
+    {
+      "system": "space_website",
+      "url": "https://makerspacect.com/digitalfab/",
+      "retrieved": "2026-12-24",
+      "note": "Read for the tool profile (data/tools/makerspace-ct.json); each tool names its own page. Adds capabilities: plastics_forming, three_d_printing_resin, three_d_scanning, plasma_cutting, vinyl_cutting, electronics_bench, blacksmithing."
     }
   ],
   "verification": {

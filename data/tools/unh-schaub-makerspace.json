@@ -1,0 +1,395 @@
+{
+  "schema": "https://makerspace.network/schema/tool-profile/0.1.0.json",
+  "host": "unh-schaub-makerspace",
+  "updated": "2026-12-24",
+  "license": "CC BY-SA 4.0",
+  "tools": [
+    {
+      "id": "stratasys-f170",
+      "name": "Stratasys F170",
+      "capability": "three_d_printing_fdm",
+      "machine": "stratasys-f170",
+      "brand": "Stratasys",
+      "model": "F170",
+      "count": 1,
+      "source": "https://www.newhaven.edu/academics/makerspace/index.php",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "dimension-sst-100es",
+      "name": "Dimension SST 100es",
+      "capability": "three_d_printing_fdm",
+      "brand": "Dimension",
+      "model": "SST 100es",
+      "count": 1,
+      "source": "https://www.newhaven.edu/academics/makerspace/index.php",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "ultimaker-s5",
+      "name": "Ultimaker S5",
+      "capability": "three_d_printing_fdm",
+      "brand": "Ultimaker",
+      "model": "S5",
+      "count": 2,
+      "source": "https://www.newhaven.edu/academics/makerspace/index.php",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "makerbot-replicator",
+      "name": "MakerBot Replicator",
+      "capability": "three_d_printing_fdm",
+      "brand": "MakerBot",
+      "model": "Replicator",
+      "count": 5,
+      "source": "https://www.newhaven.edu/academics/makerspace/index.php",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "formlabs-3",
+      "name": "Formlabs 3+",
+      "capability": "three_d_printing_resin",
+      "brand": "Formlabs",
+      "model": "Form 3+",
+      "count": 1,
+      "materials": [
+        "photopolymer"
+      ],
+      "source": "https://www.newhaven.edu/academics/makerspace/index.php",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "artec-spider-ii-3d-scanner",
+      "name": "Artec Spider II 3D scanner",
+      "capability": "three_d_scanning",
+      "brand": "Artec",
+      "model": "Spider II",
+      "count": 1,
+      "source": "https://www.newhaven.edu/academics/makerspace/index.php",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "sharebot-metal-one",
+      "name": "Sharebot Metal One",
+      "capability": "three_d_printing_powder",
+      "brand": "Sharebot",
+      "model": "Metal One",
+      "materials": [
+        "metal"
+      ],
+      "notes": "DMLS metal printer.",
+      "source": "https://www.newhaven.edu/academics/makerspace/index.php",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "roland-camm-1-gs-24",
+      "name": "Roland CAMM-1 GS-24",
+      "capability": "vinyl_cutting",
+      "machine": "roland-gs-24",
+      "brand": "Roland",
+      "model": "CAMM-1 GS-24",
+      "source": "https://www.newhaven.edu/academics/makerspace/index.php",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "cricut-explore-air-2",
+      "name": "Cricut Explore Air 2",
+      "capability": "vinyl_cutting",
+      "brand": "Cricut",
+      "model": "Explore Air 2",
+      "source": "https://www.newhaven.edu/academics/makerspace/index.php",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "cricut-maker",
+      "name": "Cricut Maker",
+      "capability": "vinyl_cutting",
+      "brand": "Cricut",
+      "model": "Maker",
+      "source": "https://www.newhaven.edu/academics/makerspace/index.php",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "industrial-heat-press-ch1702",
+      "name": "Industrial heat press CH1702",
+      "capability": "vinyl_cutting",
+      "model": "CH1702",
+      "source": "https://www.newhaven.edu/academics/makerspace/index.php",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "formech-450dt-vacuum-former",
+      "name": "Formech 450DT vacuum former",
+      "capability": "plastics_forming",
+      "brand": "Formech",
+      "model": "450DT",
+      "source": "https://www.newhaven.edu/academics/makerspace/index.php",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "epilog-pro-laser",
+      "name": "Epilog Pro laser",
+      "capability": "laser_cutting",
+      "brand": "Epilog",
+      "model": "Pro",
+      "work_area": {
+        "x": 32,
+        "y": 22,
+        "z": 8,
+        "unit": "in"
+      },
+      "power_w": 60,
+      "source": "https://www.newhaven.edu/academics/makerspace/index.php",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "epilog-fusion-edge-laser",
+      "name": "Epilog Fusion Edge laser",
+      "capability": "laser_cutting",
+      "brand": "Epilog",
+      "model": "Fusion Edge",
+      "work_area": {
+        "x": 24,
+        "y": 12,
+        "z": 4,
+        "unit": "in"
+      },
+      "power_w": 50,
+      "source": "https://www.newhaven.edu/academics/makerspace/index.php",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "epilog-mini-laser",
+      "name": "Epilog Mini laser",
+      "capability": "laser_cutting",
+      "brand": "Epilog",
+      "model": "Mini",
+      "work_area": {
+        "x": 18,
+        "y": 12,
+        "z": 4,
+        "unit": "in"
+      },
+      "power_w": 40,
+      "source": "https://www.newhaven.edu/academics/makerspace/index.php",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "shopbot-cnc-router",
+      "name": "ShopBot CNC router",
+      "capability": "cnc_router",
+      "brand": "ShopBot",
+      "work_area": {
+        "x": 96,
+        "y": 48,
+        "unit": "in"
+      },
+      "notes": "Has an indexer.",
+      "source": "https://www.newhaven.edu/academics/makerspace/index.php",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "inventables-carvey",
+      "name": "Inventables Carvey",
+      "capability": "cnc_router",
+      "brand": "Inventables",
+      "model": "Carvey",
+      "work_area": {
+        "x": 11.5,
+        "y": 8,
+        "unit": "in"
+      },
+      "source": "https://www.newhaven.edu/academics/makerspace/index.php",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "othermill-desktop-pcb-mill",
+      "name": "Othermill desktop PCB mill",
+      "capability": "pcb_fabrication",
+      "brand": "Othermill",
+      "source": "https://www.newhaven.edu/academics/makerspace/index.php",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "protomax-waterjet",
+      "name": "ProtoMAX waterjet",
+      "capability": "waterjet",
+      "machine": "omax-protomax",
+      "model": "ProtoMAX",
+      "work_area": {
+        "x": 12,
+        "y": 12,
+        "unit": "in"
+      },
+      "materials": [
+        "metal"
+      ],
+      "source": "https://www.newhaven.edu/academics/makerspace/index.php",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "juki-ddl-8700",
+      "name": "Juki DDL-8700",
+      "capability": "textiles_sewing",
+      "brand": "Juki",
+      "model": "DDL-8700",
+      "source": "https://www.newhaven.edu/academics/makerspace/index.php",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "brother-heavy-duty-sewing-machine",
+      "name": "Brother heavy duty sewing machine",
+      "capability": "textiles_sewing",
+      "brand": "Brother",
+      "source": "https://www.newhaven.edu/academics/makerspace/index.php",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "singer-heavy-duty-sewing-machine",
+      "name": "Singer heavy duty sewing machine",
+      "capability": "textiles_sewing",
+      "brand": "Singer",
+      "source": "https://www.newhaven.edu/academics/makerspace/index.php",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "charles-brand-etching-press",
+      "name": "Charles Brand etching press",
+      "capability": "printmaking",
+      "brand": "Charles Brand",
+      "work_area": {
+        "x": 46,
+        "y": 24,
+        "unit": "in"
+      },
+      "source": "https://www.newhaven.edu/academics/makerspace/index.php",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "riley-hopkins-150-screen-printing-press",
+      "name": "Riley Hopkins 150 screen printing press",
+      "capability": "screen_printing",
+      "brand": "Riley Hopkins",
+      "model": "150",
+      "notes": "4 color.",
+      "source": "https://www.newhaven.edu/academics/makerspace/index.php",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "hp-designjet-t830",
+      "name": "HP DesignJet T830",
+      "capability": "large_format_printing",
+      "brand": "HP",
+      "model": "DesignJet T830",
+      "source": "https://www.newhaven.edu/academics/makerspace/index.php",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "hp-designjet-z6dr-v-trimmer",
+      "name": "HP DesignJet Z6dr V-Trimmer",
+      "capability": "large_format_printing",
+      "brand": "HP",
+      "model": "DesignJet Z6dr",
+      "source": "https://www.newhaven.edu/academics/makerspace/index.php",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "paasche-spray-booth",
+      "name": "Paasche spray booth",
+      "capability": "painting_finishing",
+      "brand": "Paasche",
+      "model": "FABSF-5-T3",
+      "source": "https://www.newhaven.edu/academics/makerspace/index.php",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "panel-saw",
+      "name": "Panel saw",
+      "capability": "woodworking_machine",
+      "requires": {
+        "staff_present": true
+      },
+      "source": "https://www.newhaven.edu/academics/makerspace/index.php",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "dewalt-sliding-compound-miter-saw",
+      "name": "Dewalt sliding compound miter saw",
+      "capability": "woodworking_machine",
+      "requires": {
+        "staff_present": true
+      },
+      "source": "https://www.newhaven.edu/academics/makerspace/index.php",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "general-international-14-inch-bandsaw",
+      "name": "General International 14 inch bandsaw",
+      "capability": "woodworking_machine",
+      "requires": {
+        "staff_present": true
+      },
+      "source": "https://www.newhaven.edu/academics/makerspace/index.php",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "excalibur-scroll-saws",
+      "name": "Excalibur scroll saws",
+      "capability": "woodworking_machine",
+      "requires": {
+        "staff_present": true
+      },
+      "source": "https://www.newhaven.edu/academics/makerspace/index.php",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "powermatic-1-hp-drill-press",
+      "name": "Powermatic 1 hp drill press",
+      "capability": "woodworking_machine",
+      "requires": {
+        "staff_present": true
+      },
+      "source": "https://www.newhaven.edu/academics/makerspace/index.php",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "jet-belt-sander-and-disc-grinder",
+      "name": "Jet belt sander and disc grinder",
+      "capability": "woodworking_machine",
+      "brand": "Jet",
+      "requires": {
+        "staff_present": true
+      },
+      "source": "https://www.newhaven.edu/academics/makerspace/index.php",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "jet-hand-brake",
+      "name": "Jet hand brake",
+      "capability": "sheet_metal",
+      "brand": "Jet",
+      "source": "https://www.newhaven.edu/academics/makerspace/index.php",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "jet-17-inch-drill-press",
+      "name": "Jet 17 inch drill press",
+      "capability": "metalworking_machine",
+      "brand": "Jet",
+      "source": "https://www.newhaven.edu/academics/makerspace/index.php",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "grizzly-benchtop-sandblast-cabinet",
+      "name": "Grizzly benchtop sandblast cabinet",
+      "capability": "painting_finishing",
+      "brand": "Grizzly",
+      "source": "https://www.newhaven.edu/academics/makerspace/index.php",
+      "checked": "2026-12-24"
+    }
+  ],
+  "gaps": [
+    "Materials, thickness limits and tolerances are not published for most machines.",
+    "Status is not published."
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "schema": "https://makerspace.network/schema/tool-profile/0.1.0.json",
+  "host": "shu-makerspace",
+  "updated": "2026-12-24",
+  "license": "CC BY-SA 4.0",
+  "tools": [
+    {
+      "id": "formlabs-printers",
+      "name": "Formlabs printers",
+      "capability": "three_d_printing_resin",
+      "brand": "Formlabs",
+      "materials": [
+        "photopolymer"
+      ],
+      "source": "https://sacredheart.smartcatalogiq.com/en/2025-2026/2025-2026-graduate-catalog/student-services/maker-space",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "gigabot-ultimaker-and-prusa-printers",
+      "name": "Gigabot, Ultimaker and Prusa printers",
+      "capability": "three_d_printing_fdm",
+      "notes": "Over 18 printers in all, with the Formlabs machines.",
+      "source": "https://sacredheart.smartcatalogiq.com/en/2025-2026/2025-2026-graduate-catalog/student-services/maker-space",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "cnc-routers",
+      "name": "CNC routers",
+      "capability": "cnc_router",
+      "source": "https://sacredheart.smartcatalogiq.com/en/2025-2026/2025-2026-graduate-catalog/student-services/maker-space",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "epilog-laser-cutters",
+      "name": "Epilog laser cutters",
+      "capability": "laser_cutting",
+      "brand": "Epilog",
+      "source": "https://sacredheart.smartcatalogiq.com/en/2025-2026/2025-2026-graduate-catalog/student-services/maker-space",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "protomax-waterjet",
+      "name": "ProtoMAX waterjet",
+      "capability": "waterjet",
+      "machine": "omax-protomax",
+      "model": "ProtoMAX",
+      "source": "https://sacredheart.smartcatalogiq.com/en/2025-2026/2025-2026-graduate-catalog/student-services/maker-space",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "pcb-fabrication",
+      "name": "PCB fabrication",
+      "capability": "pcb_fabrication",
+      "source": "https://sacredheart.smartcatalogiq.com/en/2025-2026/2025-2026-graduate-catalog/student-services/maker-space",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "electronics-section",
+      "name": "Electronics section",
+      "capability": "electronics_bench",
+      "source": "https://sacredheart.smartcatalogiq.com/en/2025-2026/2025-2026-graduate-catalog/student-services/maker-space",
+      "checked": "2026-12-24"
+    }
+  ],
+  "gaps": [
+    "From the 2025-2026 graduate catalog; no equipment page could be read.",
+    "No sizes, materials or limits are published."
+  ]
+}

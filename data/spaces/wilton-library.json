@@ -19,6 +19,12 @@
       "url": "https://www.google.com/maps/d/viewer?mid=1SSnuE9p2Uh0al972HHFjKRJxSZZ1GHc",
       "retrieved": "2026-08-28",
       "note": "'CT Makerspaces Map' attached to the superseded Google Site. This record is the 'Wilton Library' pin and nothing else — the pin carried a name and a location, no other detail."
+    },
+    {
+      "system": "space_website",
+      "url": "https://www.wiltonlibrary.org/innovation-station/",
+      "retrieved": "2026-12-24",
+      "note": "Read for the tool profile (data/tools/wilton-library.json); each tool names its own page. Adds capabilities: three_d_printing_fdm, vinyl_cutting, embroidery_machine."
     }
   ],
   "verification": {
@@ -29,14 +35,25 @@
       "the space kind is inferred from the pin's name and is not confirmed",
       "confirm the space still operates, and under this name",
       "street address",
-      "website",
       "email",
       "phone",
       "access_model",
-      "membership_models",
       "monthly_cost_usd",
-      "minor_policy",
-      "capabilities"
+      "minor_policy"
     ]
+  },
+  "capabilities": [
+    "three_d_printing_fdm",
+    "vinyl_cutting",
+    "embroidery_machine"
+  ],
+  "contact": {
+    "website": "https://www.wiltonlibrary.org/innovation-station/"
+  },
+  "operations": {
+    "membership_models": [
+      "free_access"
+    ],
+    "eligibility": "affiliated_only"
   }
 }

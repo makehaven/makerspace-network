@@ -4,7 +4,7 @@
 // Dependency-free on purpose: the data layer must be checkable by anyone with
 // node installed, before any of the site tooling exists.
 
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -200,6 +200,70 @@ for (const file of readdirSync(join(root, 'data/alignments')).filter((f) => f.en
   }
 }
 
+// --- Fabrication partners ---
+const fabIds = new Set();
+const fabDir = join(root, 'data/fabricators');
+for (const file of existsSync(fabDir) ? readdirSync(fabDir).filter((f) => f.endsWith('.json')) : []) {
+  const f = read(`data/fabricators/${file}`);
+  const at = (msg) => errors.push(`fabricators/${file}: ${msg}`);
+  const fs = read('data/schema/fabricator.schema.json');
+  for (const req of fs.required) if (f[req] === undefined) at(`missing required field "${req}"`);
+  for (const k of Object.keys(f)) if (!fs.properties[k]) at(`unknown field "${k}"`);
+  if (f.id !== file.replace(/\.json$/, '')) at(`id "${f.id}" does not match filename`);
+  if (spaceIds.has(f.id)) at(`id "${f.id}" is already a makerspace`);
+  if (!ids('FabricatorKind').has(f.kind)) at(`kind: "${f.kind}" is not in the FabricatorKind vocabulary`);
+  for (const c of f.capabilities ?? []) if (!ids('Capability').has(c)) at(`capabilities: "${c}" is not in the Capability vocabulary`);
+  fabIds.add(f.id);
+}
+
+// --- Machine models ---
+const machines = new Map();
+for (const x of read('data/machines.json').machines) {
+  const at = (msg) => errors.push(`machines.json ${x.id}: ${msg}`);
+  for (const req of ['id', 'brand', 'model', 'capability', 'source', 'checked']) if (!x[req]) at(`missing "${req}"`);
+  if (machines.has(x.id)) at('duplicate id');
+  if (!ids('Capability').has(x.capability)) at(`capability "${x.capability}" is not in the vocabulary`);
+  for (const c of [...(x.materials ?? []), ...(x.max_thickness ?? []).map((l) => l.material)]) if (!ids('MaterialClass').has(c)) at(`material "${c}" is not in the vocabulary`);
+  machines.set(x.id, x);
+}
+
+// --- Tool profiles ---
+// Machines get cut into real material on the strength of these, so every tool
+// must say where its facts came from, and no material may be both allowed and banned.
+const toolSchema = read('data/schema/tool-profile.schema.json');
+const toolFields = toolSchema.$defs.tool.properties;
+let toolCount = 0;
+for (const file of readdirSync(join(root, 'data/tools')).filter((f) => f.endsWith('.json'))) {
+  const p = read(`data/tools/${file}`);
+  const at = (msg) => errors.push(`tools/${file}: ${msg}`);
+  for (const req of toolSchema.required) if (p[req] === undefined) at(`missing required field "${req}"`);
+  for (const k of Object.keys(p)) if (!toolSchema.properties[k]) at(`unknown field "${k}"`);
+  if (p.schema !== toolSchema.properties.schema.const) at('wrong schema');
+  if (p.host !== file.replace(/\.json$/, '')) at(`host "${p.host}" does not match filename`);
+  if (!spaceIds.has(p.host) && !fabIds.has(p.host)) at(`host "${p.host}" is not in data/spaces or data/fabricators`);
+  const host = spaceIds.has(p.host) ? read(`data/spaces/${p.host}.json`) : fabIds.has(p.host) ? read(`data/fabricators/${p.host}.json`) : null;
+  const caps = ids('Capability'); const mats = ids('MaterialClass');
+  const seen = new Set();
+  for (const t of p.tools ?? []) {
+    toolCount++;
+    const on = (msg) => at(`${t.id ?? t.name}: ${msg}`);
+    for (const req of toolSchema.$defs.tool.required) if (!t[req]) on(`missing "${req}"`);
+    for (const k of Object.keys(t)) if (!toolFields[k]) on(`unknown field "${k}"`);
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(t.id ?? '')) on('id is not a valid slug');
+    if (seen.has(t.id)) on('duplicate id');
+    seen.add(t.id);
+    if (!caps.has(t.capability)) on(`capability "${t.capability}" is not in the vocabulary`);
+    else if (host && t.status?.state !== 'down' && !(host.capabilities ?? []).includes(t.capability)) on(`${p.host}'s record does not list the capability "${t.capability}"`);
+    for (const m of [...(t.materials ?? []), ...(t.materials_prohibited ?? []), ...(t.max_thickness ?? []).map((x) => x.material)]) if (!mats.has(m)) on(`material "${m}" is not in the vocabulary`);
+    for (const m of t.materials ?? []) if ((t.materials_prohibited ?? []).includes(m)) on(`"${m}" is both allowed and prohibited`);
+    for (const l of [t.work_area, t.tolerance, t.min_feature, ...(t.max_thickness ?? [])].filter(Boolean)) if (!['in', 'mm'].includes(l.unit)) on(`unit "${l.unit}" must be in or mm`);
+    if (t.status && !ids('ToolState').has(t.status.state)) on(`status "${t.status.state}" is not in the vocabulary`);
+    if (!t.source && !t.confirmed_by) on('no source, and nobody at the host has confirmed it');
+    if (!t.checked) on('no checked date');
+    if (t.machine && machines.get(t.machine)?.capability !== t.capability) on(`machine "${t.machine}" is not in machines.json under "${t.capability}"`);
+  }
+}
+
 // --- Standards of Excellence framework ---
 // Assessments are stored against a framework version, so a version's standard
 // ids, domains and modules must stay internally consistent.
@@ -261,6 +325,6 @@ for (const e of errors) console.error(`  ERROR ${e}`);
 
 console.log(
   `\n${count} spaces · ${regionIds.size} regions · ${achCount} achievements · ` +
-    `${alignCount} alignment files · ${stdCount} standards · ${eventCount} events · ${errors.length} errors · ${warnings.length} warnings`,
+    `${alignCount} alignment files · ${stdCount} standards · ${toolCount} tools · ${eventCount} events · ${errors.length} errors · ${warnings.length} warnings`,
 );
 process.exit(errors.length ? 1 : 0);

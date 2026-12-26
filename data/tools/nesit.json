@@ -1,0 +1,158 @@
+{
+  "schema": "https://makerspace.network/schema/tool-profile/0.1.0.json",
+  "host": "nesit",
+  "updated": "2026-12-24",
+  "license": "CC BY-SA 4.0",
+  "tools": [
+    {
+      "id": "deltamaker",
+      "name": "DeltaMaker",
+      "capability": "three_d_printing_fdm",
+      "notes": "One of a fleet of six printers.",
+      "source": "https://nesit.org/index.php/hardware-at-the-nesit-makerspace-and-how-to-use-it/",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "ender-3",
+      "name": "Ender 3",
+      "capability": "three_d_printing_fdm",
+      "notes": "One of a fleet of six printers.",
+      "source": "https://nesit.org/index.php/hardware-at-the-nesit-makerspace-and-how-to-use-it/",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "fabtotum",
+      "name": "FABtotum",
+      "capability": "three_d_printing_fdm",
+      "notes": "One of a fleet of six printers.",
+      "source": "https://nesit.org/index.php/hardware-at-the-nesit-makerspace-and-how-to-use-it/",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "aio-zeus",
+      "name": "AIO Zeus",
+      "capability": "three_d_printing_fdm",
+      "notes": "One of a fleet of six printers.",
+      "source": "https://nesit.org/index.php/hardware-at-the-nesit-makerspace-and-how-to-use-it/",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "makerbot-replicator-2",
+      "name": "MakerBot Replicator 2",
+      "capability": "three_d_printing_fdm",
+      "notes": "One of a fleet of six printers.",
+      "source": "https://nesit.org/index.php/hardware-at-the-nesit-makerspace-and-how-to-use-it/",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "prusa-i3-mk3s",
+      "name": "Prusa i3 MK3S",
+      "capability": "three_d_printing_fdm",
+      "machine": "prusa-i3-mk3",
+      "notes": "One of a fleet of six printers.",
+      "source": "https://nesit.org/index.php/hardware-at-the-nesit-makerspace-and-how-to-use-it/",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "epilog-mini-helix-laser",
+      "name": "Epilog Mini Helix laser",
+      "capability": "laser_cutting",
+      "brand": "Epilog",
+      "model": "Mini Helix",
+      "work_area": {
+        "x": 24,
+        "y": 12,
+        "unit": "in"
+      },
+      "materials": [
+        "wood",
+        "acrylic",
+        "paper_card"
+      ],
+      "power_w": 45,
+      "source": "https://nesit.org/index.php/hardware-at-the-nesit-makerspace-and-how-to-use-it/",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "epilog-legend-36ext-laser",
+      "name": "Epilog Legend 36EXT laser",
+      "capability": "laser_cutting",
+      "brand": "Epilog",
+      "model": "Legend 36EXT",
+      "work_area": {
+        "x": 36,
+        "y": 24,
+        "unit": "in"
+      },
+      "materials": [
+        "wood",
+        "acrylic",
+        "paper_card"
+      ],
+      "power_w": 60,
+      "source": "https://nesit.org/index.php/hardware-at-the-nesit-makerspace-and-how-to-use-it/",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "cnc-routers-and-milling-machines",
+      "name": "CNC routers and milling machines",
+      "capability": "cnc_router",
+      "requires": {
+        "note": "Some commercial tools: you must find someone who knows how to use them."
+      },
+      "notes": "Several machines, for materials from styrofoam to steel. Makes and sizes are not listed.",
+      "source": "https://nesit.org/index.php/hardware-at-the-nesit-makerspace-and-how-to-use-it/",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "pad-and-silk-screen-printing",
+      "name": "Pad and silk screen printing",
+      "capability": "screen_printing",
+      "source": "https://nesit.org/index.php/hardware-at-the-nesit-makerspace-and-how-to-use-it/",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "weller-soldering-stations-and-bench-instruments",
+      "name": "Weller soldering stations and bench instruments",
+      "capability": "electronics_bench",
+      "brand": "Weller",
+      "source": "https://nesit.org/index.php/hardware-at-the-nesit-makerspace-and-how-to-use-it/",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "welders",
+      "name": "Welders",
+      "capability": "welding_mig_tig",
+      "notes": "Types not listed.",
+      "source": "https://nesit.org/index.php/hardware-at-the-nesit-makerspace-and-how-to-use-it/",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "metal-shop-grinders-saws-drilling-milling-gritblasting",
+      "name": "Metal shop: grinders, saws, drilling, milling, gritblasting",
+      "capability": "metalworking_machine",
+      "source": "https://nesit.org/index.php/hardware-at-the-nesit-makerspace-and-how-to-use-it/",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "forging",
+      "name": "Forging",
+      "capability": "blacksmithing",
+      "source": "https://nesit.org/index.php/hardware-at-the-nesit-makerspace-and-how-to-use-it/",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "wood-shop",
+      "name": "Wood shop",
+      "capability": "woodworking_machine",
+      "notes": "Tools not listed.",
+      "source": "https://nesit.org/index.php/hardware-at-the-nesit-makerspace-and-how-to-use-it/",
+      "checked": "2026-12-24"
+    }
+  ],
+  "gaps": [
+    "The equipment page is undated and may be old.",
+    "No page lists prohibited materials for the lasers; do not assume a material is safe.",
+    "Status is not published."
+  ]
+}

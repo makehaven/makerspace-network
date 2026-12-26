@@ -43,7 +43,15 @@
     "woodworking_machine",
     "screen_printing",
     "textiles_sewing",
-    "large_format_printing"
+    "large_format_printing",
+    "plastics_forming",
+    "three_d_scanning",
+    "cnc_router",
+    "pcb_fabrication",
+    "metalworking_machine",
+    "sheet_metal",
+    "printmaking",
+    "painting_finishing"
   ],
   "sources": [
     {
@@ -51,6 +59,12 @@
       "url": "https://www.newhaven.edu/academics/makerspace/index.php",
       "retrieved": "2026-10-07",
       "note": "Own page: location, hours, contact, 'Undergraduates, graduate students and faculty from the University are all welcome during our open hours', and the equipment list (Stratasys, Ultimaker, MakerBot and Formlabs printers, three Epilog lasers, three CNC machines, waterjet, Sharebot Metal One, vinyl cutters, miter saw, band saw, drill press, screen printing, sewing, large-format printing)."
+    },
+    {
+      "system": "space_website",
+      "url": "https://www.newhaven.edu/academics/makerspace/index.php",
+      "retrieved": "2026-12-24",
+      "note": "Equipment page read for the tool profile (data/tools/unh-schaub-makerspace.json). Adds capabilities: cnc_router, metalworking_machine, painting_finishing, pcb_fabrication, plastics_forming, printmaking, sheet_metal, three_d_scanning."
     }
   ],
   "verification": {
@@ -58,7 +72,6 @@
     "verified_on": "2026-10-07",
     "gaps": [
       "No coordinates on file; the space does not appear on the map until it has them.",
-      "The three CNC machines are not described, so no CNC capability is listed.",
       "Whether anyone outside the university may use it is not stated; the page names only students and faculty.",
       "Minor policy and any cost are not stated."
     ]

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://makerspace.network/schema/fabricator/0.1.0",
+  "title": "Makerspace Network — Fabrication partner",
+  "description": "A business that makes parts to order, for the jobs a makerspace cannot do. Not a makerspace, so never shown in the directory of spaces. Its tools or processes go in data/tools/<id>.json like any other host's.",
+  "type": "object",
+  "required": ["id", "name", "kind", "agreed", "sources", "verification"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "name": { "type": "string" },
+    "kind": { "type": "string", "$comment": "enum: FabricatorKind" },
+    "agreed": { "type": "boolean", "description": "True only when the business has agreed to be listed. Public answers say which." },
+    "summary": { "type": "string", "maxLength": 400 },
+    "website": { "type": "string", "format": "uri" },
+    "locality": { "type": "string" },
+    "region": { "type": "string" },
+    "latitude": { "type": "number" },
+    "longitude": { "type": "number" },
+    "capabilities": { "type": "array", "items": { "type": "string" }, "uniqueItems": true, "$comment": "enum: Capability" },
+    "endpoints": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tools": { "type": "string", "format": "uri" },
+        "tool_mcp": { "type": "string", "format": "uri" }
+      }
+    },
+    "sources": { "$comment": "as in space.schema.json", "type": "array", "minItems": 1 },
+    "verification": { "$comment": "as in space.schema.json", "type": "object", "required": ["status"] }
+  }
+}

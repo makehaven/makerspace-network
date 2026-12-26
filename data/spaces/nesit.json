@@ -37,7 +37,8 @@
     "welding_mig_tig",
     "cnc_router",
     "blacksmithing",
-    "screen_printing"
+    "screen_printing",
+    "woodworking_machine"
   ],
   "key_machines": [
     "manual_mill",
@@ -78,6 +79,12 @@
       "url": "https://nesit.org/index.php/hardware-at-the-nesit-makerspace-and-how-to-use-it/",
       "retrieved": "2026-11-18",
       "note": "Own hardware page: metal shop with \"welders, grinders, saws, gritblasting, drilling, milling, forging\"; Weller soldering stations; six 3D printers; Epilog Mini Helix and Legend 36 EXT lasers; \"several CNC routers and milling machines\"; silk screening and pad printing."
+    },
+    {
+      "system": "space_website",
+      "url": "https://nesit.org/index.php/hardware-at-the-nesit-makerspace-and-how-to-use-it/",
+      "retrieved": "2026-12-24",
+      "note": "Equipment page read for the tool profile (data/tools/nesit.json). Adds capabilities: blacksmithing, cnc_router, screen_printing, welding_mig_tig, woodworking_machine."
     }
   ],
   "verification": {

@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/clean-public.mjs && tsc --noEmit && vite build && node scripts/build-achievements.mjs",
+    "build": "node scripts/clean-public.mjs && tsc --noEmit && vite build && node scripts/build-achievements.mjs && node scripts/build-directory.mjs site",
     "build:standards": "node scripts/build-standards.mjs",
     "build:all": "npm run build && npm run build:standards",
     "preview": "vite preview",
@@ -19,6 +19,9 @@
     "deploy:rules": "firebase deploy --only firestore:rules",
     "dev:emulated": "VITE_USE_EMULATORS=1 vite",
     "test:inbound": "npm --prefix functions run build && sh test/with-event-env.sh firebase emulators:exec --only firestore,functions --project makerspace-net \"node --test test/inbound.test.mjs\"",
+    "build:directory": "node scripts/build-directory.mjs functions",
+    "test:tools": "npm run build:directory && npm --prefix functions run build && node --test test/tools.test.mjs",
+    "deploy:mcp": "npm run check && npm run test:tools && firebase deploy --only functions:toolSearchMcp",
     "test:standards": "node --test test/standards.test.mjs",
     "test:annual-import": "node --test test/annual-import.test.mjs",
     "test:assistant": "npm --prefix functions run build && node --test test/assistant.test.mjs",

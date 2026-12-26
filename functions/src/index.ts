@@ -189,3 +189,4 @@ export { makerCreated, makerDeleted, makerWorkChanged } from './makers';
 export { ssoProviders, ssoExchange, ssoUnlink } from './spaceSignIn';
 export { assistant } from './assistant';
 export { spaceNotice } from './spaceNotice';
+export { toolSearchMcp } from './toolMcp';

@@ -60,6 +60,12 @@
       "url": "https://www.fcmakers.org/workshops",
       "retrieved": "2026-11-18",
       "note": "Own workshops page: laser, Shapeoko 5 Pro CNC router, 3D printing (Bambu Studio). Its woodshop, electronics bench and art area are named without machines."
+    },
+    {
+      "system": "space_website",
+      "url": "https://www.fcmakers.org/",
+      "retrieved": "2026-12-24",
+      "note": "Equipment page read for the tool profile (data/tools/fairfield-county-makers-guild.json)."
     }
   ],
   "verification": {

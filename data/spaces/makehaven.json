@@ -71,7 +71,13 @@
     "large_format_printing",
     "ceramics",
     "glass_work",
-    "audio_recording"
+    "audio_recording",
+    "plastics_forming",
+    "woodworking_hand",
+    "foundry_casting",
+    "painting_finishing",
+    "video_production",
+    "biolab"
   ],
   "key_machines": [
     "table_saw",
@@ -155,6 +161,12 @@
       "url": "https://www.makehaven.org/equipment",
       "retrieved": "2026-11-18",
       "note": "Own equipment list, all four pages (about 330 items). Key machines and the slip roll and slab roller are read from it. It does not name a 3D scanner."
+    },
+    {
+      "system": "space_website",
+      "url": "https://www.makehaven.org/equipment",
+      "retrieved": "2026-12-23",
+      "note": "Equipment page read for the tool profile (data/tools/makehaven.json). Adds capabilities: audio_recording, biolab, blacksmithing, ceramics, cnc_mill, embroidery_machine, foundry_casting, glass_work, large_format_printing, painting_finishing, plasma_cutting, plastics_forming, sheet_metal, video_production, waterjet, weaving_fiber, woodworking_hand."
     }
   ],
   "verification": {

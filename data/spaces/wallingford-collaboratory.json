@@ -41,6 +41,12 @@
       "url": "https://www.wallingfordlibrary.org/collaboratory-equipment",
       "retrieved": "2026-11-18",
       "note": "Own equipment list: 3D printer, CNC machine (a Carvera), Cricut Maker, Silhouette cutters, embroidery machines, fabric printer, heat presses, laser cutter, longarm quilting machine, music production, needle felting machine, pattern projector, popup studio, poster printer, serger, sewing machines, sublimation printer, photo and video editing."
+    },
+    {
+      "system": "space_website",
+      "url": "https://www.wallingfordlibrary.org/collaboratory-equipment",
+      "retrieved": "2026-12-24",
+      "note": "Read for the tool profile (data/tools/wallingford-collaboratory.json); each tool names its own page. Adds capabilities: three_d_printing_fdm, laser_cutting, cnc_router, vinyl_cutting, textiles_sewing, large_format_printing."
     }
   ],
   "verification": {

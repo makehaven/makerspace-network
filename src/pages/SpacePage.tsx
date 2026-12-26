@@ -1,8 +1,10 @@
 import { spaceById, label, CAPABILITY_DOMAINS, CAPABILITIES, MAKING_AREAS, completeness, institutionalAccess, keyMachinesIn, VOCAB } from '../data';
-import type { ReactNode } from 'react';
+import { Suspense, lazy, type ReactNode } from 'react';
 import { href, navigate } from '../App';
 import Logo from '../components/Logo';
 import { openFeedback } from '../components/FeedbackButton';
+
+const SpaceTools = lazy(() => import('../components/SpaceTools'));
 
 /** Straight to this space's own editor. The public pages don't load Firebase,
  *  so they can't tell staff from visitors; the editor does, and offers anyone
@@ -88,6 +90,8 @@ export default function SpacePage({ id }: { id: string }) {
                 )}
               </section>
             )}
+
+            <Suspense fallback={null}><SpaceTools id={s.id} /></Suspense>
 
             <section className="section">
               <h2>Practical detail</h2>

@@ -54,7 +54,7 @@ export interface Space {
   /** Notable equipment outside the key-machine lists, in the space's words. */
   other_equipment?: string;
   equipment?: { capability: string; brand?: string; model?: string; count?: number; notes?: string }[];
-  endpoints?: { spaceapi?: string; ical?: string; rss?: string };
+  endpoints?: { spaceapi?: string; tools?: string; tool_mcp?: string; ical?: string; rss?: string };
   external_refs?: { system: string; id: string; url?: string }[];
   standards?: { participating?: boolean; level?: string; assessed_on?: string; shared_publicly?: boolean };
   reciprocity?: Record<string, unknown>;
@@ -73,7 +73,7 @@ export interface Region {
 }
 
 export interface EnumEntry {
-  id: string; label: string; domain?: string; description?: string;
+  id: string; label: string; domain?: string; parent?: string; description?: string;
   /** KeyMachine only: a short card label, its making areas, and the capability it implies. */
   short?: string; areas?: string[]; capability?: string;
   deprecated?: boolean; replaced_by?: string[];
