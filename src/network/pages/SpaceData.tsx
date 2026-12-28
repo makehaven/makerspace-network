@@ -71,7 +71,7 @@ export default function SpaceData({ spaceId }: { spaceId?: string }) {
           <p className="lede">
             Three parts. The <strong>listing</strong> is what the public directory says about you.
             The <strong>annual data</strong> lets you see how you compare. Other spaces see only middle
-            figures, rounded, never yours by name. The <strong>Standards self-assessment</strong> is
+            figures, rounded, and never your name beside one unless your space agrees first. The <strong>Standards self-assessment</strong> is
             for your own improvement and stays with your staff. Answer what you can and come back for
             the rest — anyone on your staff can pick it up.
           </p>
